@@ -1,20 +1,19 @@
 # Tactical Strike — FPS táctico en el navegador
 
-Juego en un solo archivo (`index.html`, con HTML y Three.js). Funciona en dos modos:
+JFunciona en dos modos:
 
 - **Local:** sin configurar nada, los datos se guardan en el navegador.
 - **Nube (Firebase):** cuentas, perfiles, skins, mercado, clanes y torneos se guardan online y se comparten entre todos los jugadores.
 
 ---
 
-## 1. Publicarlo en la web con GitHub Pages (gratis)
-
+## 1. Publicarlo en la web con GitHub Pages 
 1. En GitHub crea un repositorio (por ejemplo `tactical-strike`) o usa el que ya tienes.
 2. Sube a la raíz del repositorio `index.html`, `README.md` y `firestore.rules`.
 3. Ve a **Settings › Pages**. En *Build and deployment* elige **Deploy from a branch**, luego la rama `main` y la carpeta `/ (root)`, y pulsa **Save**.
 4. En 1 o 2 minutos el juego queda en `https://TU-USUARIO.github.io/tactical-strike/`.
 
-## 2. Guardar en la nube con Firebase (plan gratuito Spark)
+## 2. Guardar en la nube con Firebase 
 
 1. Entra en <https://console.firebase.google.com> y pulsa **Crear un proyecto**. Ponle un nombre; Google Analytics no hace falta.
 2. **Añadir app web:** en la pantalla del proyecto pulsa el icono **`</>`**, ponle un nombre y pulsa *Registrar app*. **Copia el bloque `firebaseConfig`** que aparece. Esos datos no son secretos y se pueden publicar.
