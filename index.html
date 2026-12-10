@@ -303,6 +303,18 @@ select.inp{padding:9px 10px}
             <input type="color" id="cs-c2" value="#0a0a0a" style="width:40px;height:38px;background:none;border:0">
             <button class="btn" id="cs-upload">Subir skin</button>
           </div>
+          <div class="label" style="margin-top:14px">Taller de armas: crear arma nueva</div>
+          <div class="form" style="grid-template-columns:2fr 1.3fr repeat(4,1fr) auto">
+            <input class="inp" id="wp-name" maxlength="22" placeholder="Nombre del arma…">
+            <select class="inp" id="wp-model"><option value="pistol">Base: Pistola</option><option value="smg">Base: Subfusil</option><option value="rifle" selected>Base: Fusil</option><option value="shotgun">Base: Escopeta</option><option value="sniper">Base: Francotirador</option></select>
+            <input class="inp" id="wp-dmg" type="number" min="5" max="200" value="30" title="Daño por bala" placeholder="Daño">
+            <input class="inp" id="wp-rps" type="number" min="0.5" max="20" step="0.5" value="8" title="Disparos por segundo" placeholder="Disp/s">
+            <input class="inp" id="wp-mag" type="number" min="1" max="100" value="30" title="Balas por cargador" placeholder="Cargador">
+            <input class="inp" id="wp-price" type="number" min="0" max="10000" step="50" value="2500" title="Precio en partida" placeholder="Precio">
+            <button class="btn" id="wp-create">Crear arma</button>
+          </div>
+          <div class="meta" style="color:#888;font-size:12px;margin-top:4px">Daño · disparos por segundo · balas por cargador · precio en el menú de compra. La skin equipada se aplica también a las armas nuevas.</div>
+          <div class="list" id="wp-list" style="margin-top:8px;max-height:160px"></div>
           <div class="label" style="margin-top:14px">Todos los usuarios registrados y sus estadísticas</div>
           <div class="list" id="adm-users"></div>
         </div>
@@ -547,14 +559,28 @@ const RARITY = {
 };
 const skinById = id => SKINS.find(s => s.id === id) || SKINS[0];
 
+/* ===== ARMAS =====
+   Para añadir un arma nueva copia una línea y cambia la clave y los valores:
+   - model: aspecto y sonido base → 'pistol' | 'smg' | 'rifle' | 'shotgun' | 'sniper'
+   - slot: 'primary' (principal) o 'secondary' (pistola) · cat: sección del menú de compra
+   - dmg daño por bala · rate segundos entre disparos · mag cargador · res reserva · price precio ($0 = de inicio)
+   - spread precisión (menor = más preciso) · recoil retroceso · auto: true = ráfaga · speed velocidad al correr
+   También puedes crearlas sin tocar código desde PERFIL › Panel de dueño › Taller de armas. */
 const WEAPONS = {
-  pistol:  { name: 'P-12 Centinela',  slot: 'secondary', dmg: 28,  rate: 0.15, mag: 12, res: 48, spread: 0.006, move: 0.035, recoil: 0.020, auto: false, reload: 1.5, speed: 6.4, price: 0,    reward: 300, desc: 'Semiautomática fiable' },
-  smg:     { name: 'VX Corsario',     slot: 'primary',   dmg: 21,  rate: 0.075,mag: 25, res: 100,spread: 0.014, move: 0.020, recoil: 0.009, auto: true,  reload: 2.0, speed: 6.2, price: 1250, reward: 600, desc: 'Cadencia alta, buena en movimiento' },
-  rifle:   { name: 'KR-9 Vanguardia', slot: 'primary',   dmg: 33,  rate: 0.10, mag: 30, res: 90, spread: 0.005, move: 0.060, recoil: 0.012, auto: true,  reload: 2.4, speed: 5.8, price: 2700, reward: 300, desc: 'Fusil de asalto todoterreno' },
-  shotgun: { name: 'Martillo M8',     slot: 'primary',   dmg: 15,  rate: 0.85, mag: 6,  res: 24, spread: 0.065, move: 0.020, recoil: 0.050, auto: false, reload: 2.6, speed: 6.0, price: 1500, reward: 900, desc: '8 perdigones · corta distancia', pellets: 8 },
-  sniper:  { name: 'Lanza R1',        slot: 'primary',   dmg: 120, rate: 1.25, mag: 5,  res: 20, spread: 0.0,   move: 0.120, recoil: 0.060, auto: false, reload: 3.0, speed: 5.2, price: 4500, reward: 100, desc: 'Un disparo, una baja · mira x4', scope: true, hip: 0.09 }
+  pistol: { model: 'pistol', cat: 'Pistolas', name: 'P-12 Centinela',  slot: 'secondary', dmg: 28,  rate: 0.15, mag: 12, res: 48, spread: 0.006, move: 0.035, recoil: 0.020, auto: false, reload: 1.5, speed: 6.4, price: 0,    reward: 300, desc: 'Semiautomática fiable' },
+  smg: { model: 'smg', cat: 'Subfusiles', name: 'VX Corsario',     slot: 'primary',   dmg: 21,  rate: 0.075,mag: 25, res: 100,spread: 0.014, move: 0.020, recoil: 0.009, auto: true,  reload: 2.0, speed: 6.2, price: 1250, reward: 600, desc: 'Cadencia alta, buena en movimiento' },
+  rifle: { model: 'rifle', cat: 'Fusiles', name: 'KR-9 Vanguardia', slot: 'primary',   dmg: 33,  rate: 0.10, mag: 30, res: 90, spread: 0.005, move: 0.060, recoil: 0.012, auto: true,  reload: 2.4, speed: 5.8, price: 2700, reward: 300, desc: 'Fusil de asalto todoterreno' },
+  shotgun: { model: 'shotgun', cat: 'Escopetas', name: 'Martillo M8',     slot: 'primary',   dmg: 15,  rate: 0.85, mag: 6,  res: 24, spread: 0.065, move: 0.020, recoil: 0.050, auto: false, reload: 2.6, speed: 6.0, price: 1500, reward: 900, desc: '8 perdigones · corta distancia', pellets: 8 },
+  sniper: { model: 'sniper', cat: 'Francotiradores', name: 'Lanza R1',        slot: 'primary',   dmg: 120, rate: 1.25, mag: 5,  res: 20, spread: 0.0,   move: 0.120, recoil: 0.060, auto: false, reload: 3.0, speed: 5.2, price: 4500, reward: 100, desc: 'Un disparo, una baja · mira x4', scope: true, hip: 0.09 }
 };
 const GG_LADDER = ['smg', 'rifle', 'shotgun', 'sniper', 'pistol'];
+// Armas creadas desde el Taller de armas (se guardan en la nube o en el navegador)
+function registerCustomWeapons() {
+  ((typeof DB !== 'undefined' && DB && DB.customWeapons) || []).forEach(cw => {
+    const base = WEAPONS[cw.model] || WEAPONS.rifle;
+    WEAPONS[cw.id] = { ...base, name: cw.name, dmg: cw.dmg, rate: cw.rate, mag: cw.mag, res: cw.mag * 3, price: cw.price, desc: cw.desc || 'Arma creada en el taller', custom: true };
+  });
+}
 const GG_KILLS_PER = 2;
 
 const MODES = {
@@ -594,9 +620,10 @@ function mergeProfile(raw) {
 const DB_KEY = 'tstrike_db_v3';
 let DB = null;
 try { DB = JSON.parse(localStorage.getItem(DB_KEY)); } catch (e) {}
-if (!DB) DB = { accounts: {}, current: null, market: { listings: [], orders: [], last: {}, seeded: false }, clans: [], tournaments: [], customSkins: [], minted: {} };
+if (!DB) DB = { accounts: {}, current: null, market: { listings: [], orders: [], last: {}, seeded: false }, clans: [], tournaments: [], customSkins: [], customWeapons: [], minted: {} };
 try { const old = JSON.parse(localStorage.getItem(SAVE_KEY)); if (old && !DB.accounts.__guest) DB.accounts.__guest = { user: 'Invitado', role: 'JUGADOR', guest: true, created: Date.now(), profile: old }; } catch (e) {}
 DB.customSkins.forEach(cs => { if (!SKINS.find(x => x.id === cs.id)) SKINS.push(cs); });
+registerCustomWeapons();
 let P = DB.current && DB.accounts[DB.current] ? mergeProfile(DB.accounts[DB.current].profile) : defaultProfile();
 const acct = () => DB.accounts[DB.current];
 const save = () => {
@@ -920,20 +947,21 @@ function buildViewmodel(key) {
   const box = (w, h, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); g.add(o); return o; };
   const cyl = (r, l, m, x, y, z) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, 10), m); o.rotation.x = Math.PI / 2; o.position.set(x, y, z); g.add(o); return o; };
   let muzzleZ = -0.5;
-  if (key === 'pistol') {
+  const mdl = (WEAPONS[key] && WEAPONS[key].model) || key;
+  if (mdl === 'pistol') {
     box(0.05, 0.06, 0.24, body, 0, 0, -0.1); box(0.045, 0.12, 0.06, acc, 0, -0.08, -0.02); cyl(0.012, 0.06, acc, 0, 0.01, -0.24); muzzleZ = -0.28;
-  } else if (key === 'smg') {
+  } else if (mdl === 'smg') {
     box(0.06, 0.08, 0.36, body, 0, 0, -0.15); box(0.04, 0.16, 0.05, acc, 0, -0.1, -0.12); box(0.04, 0.06, 0.16, body, 0, -0.01, 0.1); cyl(0.015, 0.14, acc, 0, 0.01, -0.38); muzzleZ = -0.46;
-  } else if (key === 'rifle') {
+  } else if (mdl === 'rifle') {
     box(0.06, 0.09, 0.52, body, 0, 0, -0.2); box(0.045, 0.18, 0.07, acc, 0, -0.12, -0.18); box(0.05, 0.1, 0.2, body, 0, -0.02, 0.14); box(0.02, 0.03, 0.2, acc, 0, 0.06, -0.18); cyl(0.014, 0.24, acc, 0, 0.01, -0.56); muzzleZ = -0.68;
-  } else if (key === 'shotgun') {
+  } else if (mdl === 'shotgun') {
     box(0.07, 0.09, 0.5, body, 0, 0, -0.2); cyl(0.022, 0.42, acc, 0, 0.03, -0.5); box(0.06, 0.05, 0.2, acc, 0, -0.04, -0.38); box(0.05, 0.1, 0.22, body, 0, -0.02, 0.14); muzzleZ = -0.72;
-  } else if (key === 'sniper') {
+  } else if (mdl === 'sniper') {
     box(0.06, 0.09, 0.62, body, 0, 0, -0.22); cyl(0.013, 0.36, acc, 0, 0.01, -0.68); cyl(0.032, 0.24, acc, 0, 0.09, -0.2); box(0.05, 0.12, 0.24, body, 0, -0.02, 0.18); box(0.04, 0.1, 0.06, acc, 0, -0.1, -0.12); muzzleZ = -0.88;
   }
   // manos y mangas
   box(0.07, 0.07, 0.1, glove, 0.0, -0.08, 0.02); box(0.08, 0.08, 0.3, sleeve, 0.02, -0.1, 0.2);
-  box(0.07, 0.06, 0.1, glove, -0.01, -0.06, -0.3 * (key === 'pistol' ? 0.2 : 1)); box(0.08, 0.08, 0.32, sleeve, -0.12, -0.11, -0.12 * (key === 'pistol' ? 0 : 1));
+  box(0.07, 0.06, 0.1, glove, -0.01, -0.06, -0.3 * (mdl === 'pistol' ? 0.2 : 1)); box(0.08, 0.08, 0.32, sleeve, -0.12, -0.11, -0.12 * (mdl === 'pistol' ? 0 : 1));
   const flash = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.22), new THREE.MeshBasicMaterial({ color: 0xffb08a, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
   flash.position.set(0, 0.01, muzzleZ); flash.visible = false; g.add(flash);
   vm.flash = flash;
@@ -1157,7 +1185,7 @@ function tryShoot(now) {
   if (W.auto) player.pitch += W.recoil * 0.25;
   player.spray++;
   vm.kick = 1; vm.flash.visible = true; vm.flash.rotation.z = Math.random() * 6; setTimeout(() => { if (vm.flash) vm.flash.visible = false; }, 45);
-  sfx.shot(wk);
+  sfx.shot(W.model || wk);
   if (W.scope && player.scoped) { player.scoped = false; setTimeout(() => { if (mouseRight && curW() === wk) player.scoped = true; }, W.rate * 1000); }
   if (am.mag === 0 && am.res > 0) setTimeout(startReload, 180);
 }
@@ -1188,7 +1216,7 @@ function startMatch() {
   $('money-wrap').classList.toggle('hidden', game.mode !== 'competitive');
   $('ggbar').classList.toggle('hidden', game.mode !== 'gungame');
   $('hints').innerHTML = game.mode === 'competitive' ? '<b>B</b> Comprar · <b>R</b> Recargar · <b>F</b> Inspeccionar · <b>1/2</b> Armas · <b>Clic der.</b> Mira · <b>Esc</b> Pausa'
-    : game.mode === 'deathmatch' ? '<b>1-5</b> Elegir arma · <b>R</b> Recargar · <b>Clic der.</b> Mira · <b>Esc</b> Pausa' : '<b>R</b> Recargar · <b>Clic der.</b> Mira · <b>Esc</b> Pausa';
+    : game.mode === 'deathmatch' ? '<b>1-' + Math.min(9, Object.keys(WEAPONS).length) + '</b> Elegir arma · <b>R</b> Recargar · <b>Clic der.</b> Mira · <b>Esc</b> Pausa' : '<b>R</b> Recargar · <b>Clic der.</b> Mira · <b>Esc</b> Pausa';
   if (game.mode === 'competitive') startRound();
   else {
     placePlayer(PLAYER_SPAWNS[(Math.random() * PLAYER_SPAWNS.length) | 0]);
@@ -1316,8 +1344,10 @@ function renderBuy() {
   const item = (label, sub, price, act) => `<button class="buyitem ${price > player.money || !canBuy() ? 'no' : ''}" data-act="${act}"><span>${label}<small>${sub}</small></span><span class="p">$${price}</span></button>`;
   $('buycols').innerHTML =
     `<div><h4>EQUIPO</h4>${item('Blindaje + casco', 'Reduce el daño recibido', 650, 'armor')}${item('Munición completa', 'Recarga todas tus armas', 200, 'ammo')}</div>` +
-    `<div><h4>SUBFUSIL / ESCOPETA</h4>${['smg', 'shotgun'].map(k => item(WEAPONS[k].name, WEAPONS[k].desc, WEAPONS[k].price, 'w:' + k)).join('')}</div>` +
-    `<div><h4>FUSILES</h4>${['rifle', 'sniper'].map(k => item(WEAPONS[k].name, WEAPONS[k].desc, WEAPONS[k].price, 'w:' + k)).join('')}</div>`;
+    [['Pistolas', 'Subfusiles', 'Escopetas'], ['Fusiles', 'Francotiradores']].map(cats => `<div>${cats.map(c => {
+      const ks = Object.keys(WEAPONS).filter(k => WEAPONS[k].cat === c && WEAPONS[k].price > 0);
+      return ks.length ? `<h4>${c.toUpperCase()}</h4>` + ks.map(k => item(WEAPONS[k].name, WEAPONS[k].desc || '', WEAPONS[k].price, 'w:' + k)).join('') : '';
+    }).join('')}</div>`).join('');
 }
 $('buycols').addEventListener('click', e => {
   const b = e.target.closest('.buyitem'); if (!b || !canBuy()) return;
@@ -1326,7 +1356,7 @@ $('buycols').addEventListener('click', e => {
   if (player.money < price) { toast('Dinero insuficiente'); return; }
   if (act === 'armor') { if (player.armor >= 100) return toast('Ya tienes blindaje completo'); player.armor = 100; }
   else if (act === 'ammo') refillAmmo();
-  else { const k = act.slice(2); if (player.slots.primary === k) return toast('Ya tienes esta arma'); giveWeapon(k); }
+  else { const k = act.slice(2); if (player.slots[WEAPONS[k].slot] === k) return toast('Ya tienes esta arma'); giveWeapon(k); }
   player.money -= price; sfx.buy(); renderBuy();
 });
 function toggleBuy(open) {
@@ -1380,9 +1410,10 @@ document.addEventListener('keydown', e => {
   if (game.buyOpen || game.paused) return;
   if (e.code === 'KeyR') startReload();
   if (e.code === 'KeyF' && player.reloading <= 0 && !player.scoped) vm.inspectT = 2.2;
-  if (game.mode === 'deathmatch' && /^Digit[1-5]$/.test(e.code)) {
-    const k = ['rifle', 'pistol', 'smg', 'shotgun', 'sniper'][+e.code.slice(5) - 1];
-    if (WEAPONS[k].slot === 'secondary') equip('secondary'); else if (player.slots.primary !== k) { const keepSec = player.slots.secondary; giveWeapon(k); player.slots.secondary = keepSec; } else equip('primary');
+  if (game.mode === 'deathmatch' && /^Digit[1-9]$/.test(e.code)) {
+    const k = Object.keys(WEAPONS)[+e.code.slice(5) - 1]; if (!k) return;
+    const sl = WEAPONS[k].slot, other = sl === 'primary' ? 'secondary' : 'primary';
+    if (player.slots[sl] !== k) { const keep = player.slots[other]; giveWeapon(k); player.slots[other] = keep; } else equip(sl);
     return;
   }
   if (game.mode === 'gungame') return;
@@ -1849,6 +1880,21 @@ $('cs-upload').onclick = () => commit(() => {
   save(); renderLobby(); flash('adm-msg', `Skin "${name}" subida al servidor (ya entra en las cajas) y añadida a tu inventario.`, true);
 });
 
+$('wp-create').onclick = () => commit(() => {
+  if (!isOwner()) return;
+  const name = $('wp-name').value.trim(); if (name.length < 3) return flash('adm-msg', 'Ponle nombre al arma (mín. 3).', true);
+  const model = $('wp-model').value;
+  const cw = { id: 'w_' + uid().toLowerCase(), name, model, dmg: clamp(+$('wp-dmg').value || 30, 5, 200), rate: +(1 / clamp(+$('wp-rps').value || 8, 0.5, 20)).toFixed(3),
+    mag: clamp(Math.round(+$('wp-mag').value || 30), 1, 100), price: clamp(Math.round(+$('wp-price').value || 0), 0, 10000), by: meKey() };
+  DB.customWeapons = DB.customWeapons || []; DB.customWeapons.push(cw); registerCustomWeapons();
+  $('wp-name').value = ''; flash('adm-msg', `Arma "${name}" creada. Ya aparece en el menú de compra y en Duelo libre.`, true);
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-wpdel]'); if (!b || !isOwner()) return;
+  const id = b.dataset.wpdel;
+  commit(() => { DB.customWeapons = (DB.customWeapons || []).filter(w => w.id !== id); delete WEAPONS[id]; });
+});
+
 /* ---------- ZIP para GitHub (sin credenciales) ---------- */
 $('btn-zip').onclick = async () => {
   const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
@@ -1882,6 +1928,7 @@ function renderExtra() {
     if (!$('adm-skin').options.length || $('adm-skin').options.length !== SKINS.length) $('adm-skin').innerHTML = SKINS.map(s => `<option value="${s.id}">${esc(s.name)} · ${s.rarity}</option>`).join('');
     if (!$('adm-badge').options.length) $('adm-badge').innerHTML = BADGES.map(b => `<option value="${b.id}">${b.icon} ${b.name}</option>`).join('');
     if (!$('cs-rar').options.length) $('cs-rar').innerHTML = Object.keys(RARITY).map(r => `<option>${r}</option>`).join('');
+    $('wp-list').innerHTML = (DB.customWeapons || []).map(w => `<div class="li"><span><b>${esc(w.name)}</b> <span class="meta">base ${w.model} · daño ${w.dmg} · ${(1 / w.rate).toFixed(1)} disp/s · cargador ${w.mag} · $${w.price}</span></span><button class="btn" data-wpdel="${w.id}">Eliminar</button></div>`).join('') || '<div class="meta" style="color:#777">Aún no has creado armas.</div>';
     $('adm-users').innerHTML = keys.map(k => {
       const u = DB.accounts[k], pr = k === meKey() ? P : mergeProfile(u.profile);
       return `<div class="li"><span><b>${esc(u.user)}</b> <span class="tag" style="background:${u.role === 'JUGADOR' ? '#222' : 'var(--red)'}">${u.role}</span><div class="meta">${u.guest ? 'Invitado' : esc(u.email || (cloud.on ? 'Cuenta en la nube' : ''))}</div></span><span class="meta">Nv ${pr.level} · ${pr.mmr} MMR · ${pr.stats.kills} bajas · ${pr.stats.wins} victorias · ${fmt(pr.coins)} créditos · ${pr.skinsCount != null ? pr.skinsCount : pr.skins.length} skins</span></div>`;
@@ -1940,7 +1987,7 @@ const FIREBASE_CONFIG = {
 const CLOUD_CFG_KEY = 'tstrike_cloud_cfg';
 const FB_VERSION = '11.6.1';
 const cloud = { on: false, fb: null, auth: null, db: null, worldRef: null, unsub: null, inTx: false, saveT: null, pendingName: null };
-const SHARED_KEYS = ['market', 'clans', 'tournaments', 'customSkins', 'minted', 'accounts', 'owner', 'roles', 'inbox'];
+const SHARED_KEYS = ['market', 'clans', 'tournaments', 'customSkins', 'customWeapons', 'minted', 'accounts', 'owner', 'roles', 'inbox'];
 
 function cloudConfig() {
   if (FIREBASE_CONFIG) return FIREBASE_CONFIG;
@@ -1967,6 +2014,7 @@ function applyWorld(d) {
   DB.minted = DB.minted || {}; DB.accounts = DB.accounts || {}; DB.roles = DB.roles || {}; DB.inbox = DB.inbox || {};
   Object.keys(DB.accounts).forEach(k => DB.accounts[k].role = k === DB.owner ? 'DUEÑO' : (DB.roles[k] || 'JUGADOR'));
   DB.customSkins.forEach(cs => { if (!SKINS.find(x => x.id === cs.id)) SKINS.push(cs); });
+  registerCustomWeapons();
 }
 function sharedOut() {
   const o = {};
@@ -2029,7 +2077,7 @@ async function initCloud() {
     cloud.auth = auth.getAuth(a); cloud.db = fs.getFirestore(a);
     cloud.worldRef = fs.doc(cloud.db, 'world', 'state');
     cloud.on = true;
-    DB = { accounts: {}, current: null, market: { listings: [], orders: [], last: {}, seeded: false }, clans: [], tournaments: [], customSkins: [], minted: {}, roles: {}, owner: null, inbox: {} };
+    DB = { accounts: {}, current: null, market: { listings: [], orders: [], last: {}, seeded: false }, clans: [], tournaments: [], customSkins: [], customWeapons: [], minted: {}, roles: {}, owner: null, inbox: {} };
     $('au-l-label').textContent = 'Correo electrónico';
     $('au-note').textContent = 'Modo nube: tus datos se guardan en el servidor del juego. La contraseña la protege Firebase y el juego nunca la ve guardada.';
     auth.onAuthStateChanged(cloud.auth, u => onCloudUser(u).catch(e => { console.error(e); toast('Error de nube: ' + (e.code || e.message)); }));
