@@ -1928,7 +1928,15 @@ function renderExtra() {
    - Sin configuración, el juego funciona igual en modo local.
    - Las contraseñas las gestiona Firebase Auth: nunca se guardan en el juego.
    ========================================================= */
-const FIREBASE_CONFIG = null; // ← opcional: pega aquí tu firebaseConfig, o hazlo desde AJUSTES › NUBE
+// Proyecto Firebase del juego (estos datos son públicos por diseño; la seguridad la dan las reglas de Firestore)
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBwlhmXBYk2cfjoe1ZZ_i6NlxckztAuu_o",
+  authDomain: "tactical-strike-3d.firebaseapp.com",
+  projectId: "tactical-strike-3d",
+  storageBucket: "tactical-strike-3d.firebasestorage.app",
+  messagingSenderId: "923524237853",
+  appId: "1:923524237853:web:39bf08f4cff34d072dd4f4"
+};
 const CLOUD_CFG_KEY = 'tstrike_cloud_cfg';
 const FB_VERSION = '11.6.1';
 const cloud = { on: false, fb: null, auth: null, db: null, worldRef: null, unsub: null, inTx: false, saveT: null, pendingName: null };
