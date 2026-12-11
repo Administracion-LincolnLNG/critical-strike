@@ -157,7 +157,7 @@ input,select{font-family:inherit}
 #end table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:15px}
 #end td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
 #end td:last-child{text-align:right;font-weight:700}
-#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:60;background:#000;border:1px solid var(--red);padding:10px 18px;font-weight:700;transition:opacity .3s;opacity:0;pointer-events:none}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:90;background:#000;border:1px solid var(--red);padding:10px 18px;font-weight:700;transition:opacity .3s;opacity:0;pointer-events:none}
 /* ---------- Cuentas, mercado, clanes, torneos ---------- */
 #auth{z-index:70;background:rgba(0,0,0,.86)}
 #auth .box{text-align:left;width:min(440px,92vw)}
@@ -729,6 +729,54 @@ h1,h2,h3,h4{text-shadow:none!important}
 .pin-opt b{font-size:12px}.pin-opt small{color:#8d9198;font-size:10px}.pin-opt.on{border-color:#f2b233;box-shadow:0 0 0 1px rgba(242,178,51,.5)}
 #pin-ov .box{width:min(640px,94vw)}
 body.ingame #foot-bar,body.ingame #chat-box{display:none!important}
+
+/* ===== Clasificación y banners del top 10 ===== */
+.lad-prizes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+.lad-prizes .lp{border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.lad-prizes .lp b{display:block;font-family:Oxanium;font-size:15px;color:#fff}.lad-prizes .lp span{font-size:11px;color:#aab;line-height:1.35;display:block;margin-top:3px}
+.lad-prizes .lp.pod{border-color:rgba(242,178,51,.45);background:linear-gradient(160deg,rgba(242,178,51,.14),rgba(255,255,255,.02))}.lad-prizes .lp.pod b{color:#F2B233}
+.lad-me{margin:6px 0 10px;font-size:13px;color:#ccd}
+.lad-tbl-wrap{max-height:56vh;overflow:auto;border-radius:14px;border:1px solid rgba(255,255,255,.08);padding:0 6px 6px}
+.lad-row{display:grid;grid-template-columns:56px 2fr 1.4fr .6fr .65fr .85fr .5fr .7fr .7fr 1.5fr;align-items:center;gap:8px;padding:8px 12px;margin-top:5px;border-radius:12px;background:rgba(255,255,255,.03);font-size:13px;white-space:nowrap}
+.lad-row>span{overflow:hidden;text-overflow:ellipsis;position:relative;z-index:2}
+.lad-h{position:sticky;top:0;z-index:3;background:#101318;margin-top:0;border-radius:0 0 10px 10px;font-family:Oxanium;font-size:10px;letter-spacing:.06em;color:#8a92a0;text-transform:uppercase;font-weight:600}
+.lad-row .pos{font-family:Oxanium;font-weight:800;font-size:15px}
+.lad-row .pl .pp{font-weight:700;color:#fff;cursor:pointer}.lad-row .pl em{color:#F2B233;font-style:normal}
+.lad-row .rk{display:flex;align-items:center;gap:6px;font-size:12px;color:#dde}.lad-row small{color:#99a}
+.lad-row .pz{font-size:11px;color:#c9ccd6;white-space:normal;line-height:1.3}
+.lad-row.me{box-shadow:inset 0 0 0 1px rgba(242,178,51,.6)}
+.lad-row.top{background:linear-gradient(90deg,rgba(8,9,12,.82),rgba(8,9,12,.5) 45%,rgba(8,9,12,.15)),var(--tb) center/cover,#111;padding:12px;border:1px solid rgba(255,255,255,.14)}
+.lad-row.t1,.lad-row.t2,.lad-row.t3{padding:15px 12px}
+.lad-row.top .pos,.lad-row.top .pl .pp{text-shadow:0 0 12px rgba(255,255,255,.6)}
+.lad-row.t1 .pos{color:#ffe08a;font-size:18px}.lad-row.t2 .pos{color:#eef3fa;font-size:17px}.lad-row.t3 .pos{color:#f0b98a;font-size:16px}
+.lad-row.t1{border-color:rgba(247,210,106,.7);box-shadow:0 0 22px rgba(247,210,106,.35)}.lad-row.t2{border-color:rgba(223,231,242,.6);box-shadow:0 0 16px rgba(223,231,242,.25)}.lad-row.t3{border-color:rgba(227,160,106,.6);box-shadow:0 0 14px rgba(227,160,106,.22)}
+.lad-row.top{animation:topPulse 3.2s ease-in-out infinite}.lad-row.t1{animation-duration:2.2s}
+@keyframes topPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.16) saturate(1.12)}}
+.lad-tbl.ss td{padding:4px}.lad-tbl.ss .inp{margin:0;padding:6px 8px;font-size:12px;min-width:60px}
+.topbn{position:relative;overflow:hidden}
+.topbn::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 48%,rgba(255,255,255,.05) 54%,transparent 62%);background-size:250% 100%;animation:topShine 3.6s linear infinite;mix-blend-mode:screen;z-index:1}
+.pcx.topbn::before{opacity:.95}
+.lad-row .pl{display:flex;flex-direction:column;gap:3px}.lad-row .plq{display:block;width:100%;max-width:200px;height:36px;background:left center/contain no-repeat}
+.lad-row.t1 .plq,.lad-row.t2 .plq,.lad-row.t3 .plq{height:42px;max-width:230px}
+.pcx-plq{height:56px;background:center/contain no-repeat;margin:6px 8px -2px;position:relative;z-index:2}
+.t1-h{margin:16px 0 6px;font-family:Oxanium;letter-spacing:.06em;color:#F2B233}
+.t1-slots{height:6px;border-radius:4px;background:rgba(255,255,255,.08);margin:8px 0 4px;width:260px;overflow:hidden}.t1-slots i{display:block;height:100%;background:linear-gradient(90deg,#b07a10,#F2B233)}
+.t1-br{display:flex;gap:12px;margin-top:12px;overflow-x:auto;padding-bottom:4px}.t1-col{display:flex;flex-direction:column;justify-content:space-around;gap:8px;min-width:170px}
+.t1-rt{font-family:Oxanium;font-size:11px;letter-spacing:.08em;color:#8a92a0;text-transform:uppercase;text-align:center}
+.t1-m{border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.3);overflow:hidden}
+.t1-p{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 9px;font-size:12px;min-height:30px}.t1-p+.t1-p{border-top:1px solid rgba(255,255,255,.06)}
+.t1-p.w{background:linear-gradient(90deg,rgba(242,178,51,.22),transparent);font-weight:700}.t1-p.w .pp{color:#F2B233}.t1-p.l{opacity:.45}
+.t1-p .pp{color:#fff;cursor:pointer}.t1-win{padding:3px 8px!important;font-size:10px!important}
+#mk{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);z-index:40;pointer-events:none;text-align:center}
+#mk.hidden{display:none}#mk.on{animation:mkIn 1.7s cubic-bezier(.2,1.4,.4,1) forwards}
+#mk .mk-t{font-family:Oxanium;font-weight:800;font-size:64px;letter-spacing:.04em;color:#fff;text-shadow:0 0 18px rgba(242,178,51,.9),0 4px 0 #000,0 0 40px rgba(242,178,51,.6);-webkit-text-stroke:1px rgba(0,0,0,.6);white-space:nowrap}
+#mk .mk-s{font-family:Oxanium;font-weight:700;font-size:18px;letter-spacing:.3em;color:#F2B233;margin-top:2px;text-shadow:0 2px 0 #000}
+#mk .mk-fl{position:absolute;left:50%;top:50%;width:620px;height:140px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(255,226,140,.55),rgba(242,178,51,.15) 45%,transparent 70%);animation:mkFl .6s ease-out forwards}
+#mk.t3 .mk-t{color:#ffe08a;font-size:74px}#mk.t4 .mk-t{color:#ff6a3a;font-size:80px;text-shadow:0 0 22px rgba(255,90,40,.9),0 4px 0 #000}
+@keyframes mkIn{0%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}12%{opacity:1;transform:translate(-50%,-50%) scale(.94)}20%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-56%) scale(1.02)}}
+@keyframes mkFl{0%{opacity:1;transform:translate(-50%,-50%) scaleX(.2)}100%{opacity:0;transform:translate(-50%,-50%) scaleX(1.4)}}
+@keyframes topShine{0%{background-position:130% 0}100%{background-position:-130% 0}}
+@media (max-width:1000px){.lad-prizes{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -754,6 +802,7 @@ body.ingame #foot-bar,body.ingame #chat-box{display:none!important}
       <button data-tab="market">MERCADO</button>
       <button data-tab="clans">CLANES</button>
       <button data-tab="tourneys">TORNEOS</button>
+      <button data-tab="ladder">CLASIFICACIÓN</button>
       <button data-tab="profile">PERFIL</button>
       <button data-tab="owner" id="nav-owner" class="hidden nav-owner">♛ DUEÑO</button>
       <button data-tab="settings">AJUSTES</button>
@@ -850,6 +899,16 @@ body.ingame #foot-bar,body.ingame #chat-box{display:none!important}
       </div>
     </section>
 
+    <section id="tab-ladder" class="hidden">
+      <div class="drawer panel lad">
+        <h2 style="display:flex;align-items:center;gap:12px"><span id="lad-emb"></span>CLASIFICACIÓN <em>/</em> NB PRO LEAGUE</h2>
+        <div class="sub" id="lad-sub">Tabla del servidor por MMR. Al terminar cada mes se reparten los premios al top 100.</div>
+        <div class="lad-prizes" id="lad-prizes"></div>
+        <div class="lad-me" id="lad-me"></div>
+        <div class="lad-tbl-wrap"><div class="lad-row lad-h"><span>#</span><span>Jugador</span><span>Rango</span><span>MMR</span><span>Partidas</span><span>Victorias</span><span>K/D</span><span>% Cabeza</span><span>Precisión</span><span>Premio</span></div><div id="lad-body"></div></div>
+        <details class="rk-ladder" style="margin-top:14px"><summary>Historial de premios mensuales</summary><div id="lad-log"></div></details>
+      </div>
+    </section>
     <section id="tab-challenges" class="hidden">
       <div class="drawer panel">
         <h2>RETOS <em>/</em> RECOMPENSAS</h2>
@@ -930,6 +989,13 @@ body.ingame #foot-bar,body.ingame #chat-box{display:none!important}
               <div class="form" style="grid-template-columns:1.4fr 1fr auto;gap:8px;align-items:center"><select class="inp" id="rk-user" style="margin:0"></select><input class="inp" id="rk-mmr" type="number" min="0" max="20000" value="1000" style="margin:0"><button class="btn-red" id="rk-set" style="padding:10px 16px;font-size:12px">APLICAR MMR</button></div>
               <div class="h">Usa la tabla para elegir el rango: cada estrella son 120 MMR.</div></div>
             <div class="own-card"><div id="rk-table" class="rk-table"></div></div>
+          </div>
+          <div id="own-season" class="hidden">
+            <div class="own-card"><div class="label">Premios mensuales de la clasificación</div>
+              <div class="h" style="margin-bottom:8px">Se reparten solos el primer día de cada mes, según el MMR del momento. «Monedas» son los créditos del juego. Las cajas aleatorias salen de las cajas a la venta.</div>
+              <div id="ss-ed"></div>
+              <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn-red" id="ss-save" style="padding:10px 18px;font-size:12px">GUARDAR PREMIOS</button><button class="btn" id="ss-reset" style="padding:10px 18px;font-size:12px">RESTAURAR</button><button class="btn" id="ss-close" style="padding:10px 18px;font-size:12px">REPARTIR AHORA (cerrar mes)</button></div></div>
+            <div class="own-card"><div class="label">Premios entregados</div><div id="ss-log"></div></div>
           </div>
           <!-- Precios -->
           <div id="own-price" class="hidden"><div class="own-card"><div class="label">Precio de cada caja (monedas)</div><div id="pr-list" class="pr-list"></div>
@@ -1047,6 +1113,10 @@ body.ingame #foot-bar,body.ingame #chat-box{display:none!important}
             <div class="label" style="margin-top:16px">Trofeos de torneo (se entregan solos al cerrar cada torneo)</div>
             <div id="tf-ed" style="margin-top:6px"></div>
             <div style="display:flex;gap:8px;margin-top:8px"><button class="btn-red" id="tf-save" style="padding:10px 18px;font-size:12px">GUARDAR TROFEOS</button><button class="btn" id="tf-reset" style="padding:10px 18px;font-size:12px">RESTAURAR</button></div>
+            <div class="own-card" id="pin-tr-card" style="margin-top:14px"><div class="label">Trofeo PIN · solo lo otorga el creador del juego</div>
+              <div style="display:flex;gap:12px;align-items:center;margin-top:6px"><span id="pin-tr-art"></span><div class="form" style="flex:1;grid-template-columns:1.2fr 1.6fr auto;gap:8px;align-items:center">
+              <select class="inp" id="pin-tr-user" style="margin:0"></select><input class="inp" id="pin-tr-why" maxlength="40" placeholder="Motivo (ej.: Mejor jugada del mes)" style="margin:0"><button class="btn-red" id="pin-tr-give" style="padding:10px 16px;font-size:12px">OTORGAR PIN</button></div></div>
+              <div id="pin-tr-log" style="margin-top:8px"></div></div>
             <div id="bm-block"><div class="label" style="margin-top:16px">Modo Bomba (se aplica a todas las partidas nuevas)</div>
             <div id="bm-ed" class="fee-ed" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px"></div>
             <div style="display:flex;gap:8px;margin-top:8px"><button class="btn-red" id="bm-save" style="padding:10px 18px;font-size:12px">GUARDAR MODO BOMBA</button><button class="btn" id="bm-reset" style="padding:10px 18px;font-size:12px">RESTAURAR</button></div></div>
@@ -1147,7 +1217,22 @@ body.ingame #foot-bar,body.ingame #chat-box{display:none!important}
           <div class="form"><input class="inp" id="tr-name" maxlength="26" placeholder="Nombre del torneo…"><input class="inp" id="tr-prize" type="number" min="500" step="500" value="5000"><button class="btn" id="tr-create">Publicar torneo</button></div>
           <div class="meta" style="color:var(--grey);font-size:12px;margin-top:6px">El premio se descuenta de tus créditos (el dueño publica torneos oficiales gratis).</div>
         </div>
+        <div class="card" id="t1-create" style="display:none"><h4>Crear torneo 1 vs 1 · máximo 16 jugadores · eliminación directa</h4>
+          <div class="form" style="grid-template-columns:repeat(3,1fr);gap:8px">
+            <input class="inp" id="t1-name" maxlength="26" placeholder="Nombre del torneo…" style="margin:0">
+            <select class="inp" id="t1-map" style="margin:0"></select>
+            <select class="inp" id="t1-bo" style="margin:0"><option value="1">Al mejor de 1 ronda</option><option value="3" selected>Al mejor de 3 rondas</option><option value="5">Al mejor de 5 rondas</option><option value="7">Al mejor de 7 rondas</option></select>
+            <label class="meta" style="display:flex;flex-direction:column;gap:3px">Premio (créditos)<input class="inp" id="t1-prize" type="number" min="0" step="500" value="10000" style="margin:0"></label>
+            <label class="meta" style="display:flex;flex-direction:column;gap:3px">Inicio<input class="inp" id="t1-start" type="datetime-local" style="margin:0"></label>
+            <label class="meta" style="display:flex;flex-direction:column;gap:3px">Cierre<input class="inp" id="t1-end" type="datetime-local" style="margin:0"></label>
+          </div>
+          <button class="btn-red" id="t1-go" style="margin-top:10px;padding:10px 18px;font-size:12px">PUBLICAR TORNEO 1 VS 1</button>
+          <div class="meta" style="font-size:12px;margin-top:6px">Empieza solo al llenarse los 16 cupos, o cuando pulses INICIAR (los huecos pasan de ronda directo). En cada duelo marcas al ganador y la llave avanza sola.</div>
+        </div>
         <div id="tr-msg" class="msg hidden"></div>
+        <h4 class="t1-h">Torneos 1 vs 1</h4>
+        <div class="list" id="t1-list" style="max-height:none"></div>
+        <h4 class="t1-h">Torneos por sorteo</h4>
         <div class="list" id="tr-list" style="max-height:none"></div>
       </div>
     </section>
@@ -1238,6 +1323,7 @@ body.ingame #foot-bar,body.ingame #chat-box{display:none!important}
     <span class="label" id="au-l-label">Nombre de jugador o correo</span><input class="inp" id="au-l-id" required autocomplete="username">
     <span class="label">Contraseña</span><input class="inp" id="au-l-pw" type="password" required autocomplete="current-password">
     <button class="btn-red" style="width:100%;padding:14px" type="submit">ENTRAR AL JUEGO</button>
+    <button type="button" id="au-forgot" class="hidden" style="background:none;border:0;color:#aab;font-size:12px;margin-top:10px;cursor:pointer;text-decoration:underline;width:100%">¿Olvidaste tu contraseña? Te enviamos un correo para cambiarla</button>
   </form>
   <form id="au-reg" class="hidden">
     <span class="label">1. Correo electrónico</span><input class="inp" id="au-r-mail" type="email" required autocomplete="email">
@@ -1270,6 +1356,7 @@ body.ingame #foot-bar,body.ingame #chat-box{display:none!important}
   <div id="scope" class="hidden"></div>
   <div id="vignette"></div>
   <div id="dmgdir"></div>
+  <div id="mk" class="hidden"><div class="mk-fl"></div><div class="mk-t" id="mk-t"></div><div class="mk-s" id="mk-s"></div></div>
   <div id="banner" class="hidden"><div class="t" id="b-t"></div><div class="s" id="b-s"></div></div>
   <div id="vitals">
     <div><div class="k">SALUD</div><div class="v" id="h-hp">100</div><div class="segs" id="seg-hp"></div></div>
@@ -1404,6 +1491,9 @@ function loadPhoto(key, kind) {
 const SKINS = [
   { id: 'base',      name: 'Estándar',          rarity: 'COMÚN',      c1: '#2a2a2a', c2: '#555555', pat: 'solid' },
   { id: 'ceniza',    w: 'smg', name: 'Ceniza Digital',    rarity: 'COMÚN',      c1: '#4a4a4a', c2: '#9a9a9a', pat: 'digital' },
+  { id: 'urb_sn',    w: 'sniper', name: 'Urbano Ártico',     rarity: 'RARA',       c1: '#d9dee6', c2: '#5d6b80', pat: 'digital' },
+  { id: 'urb_sg',    w: 'shotgun', name: 'Urbano Ártico',    rarity: 'COMÚN',      c1: '#d9dee6', c2: '#5d6b80', pat: 'digital' },
+  { id: 'urb_pi',    w: 'pistol', name: 'Urbano Ártico',     rarity: 'COMÚN',      c1: '#d9dee6', c2: '#5d6b80', pat: 'digital' },
   { id: 'nieve',     w: 'sniper', name: 'Nieve Táctica',     rarity: 'COMÚN',      c1: '#e6e6e6', c2: '#8a8a8a', pat: 'camo' },
   { id: 'grafito',   w: 'pistol', name: 'Grafito',           rarity: 'COMÚN',      c1: '#1c1c1c', c2: '#3a3a3a', pat: 'carbon' },
   { id: 'acero',     w: 'shotgun', name: 'Placa de Acero',    rarity: 'COMÚN',      c1: '#5a5a5a', c2: '#ff2424', img: 'metal_plate' },
@@ -1471,6 +1561,13 @@ SKINS.push(
   { id: 'jy_k_tac',   crate: 'joyas', w: 'knife', km: 'tactico', name: 'Pavé Real',             rarity: 'ESPECIAL', c1: '#d8cfb8', c2: '#ffffff', utex: 'pave', rep: 1 },
   { id: 'jy_k_mach',  crate: 'joyas', w: 'knife', km: 'machete', name: 'Armadura Dorada',       rarity: 'ESPECIAL', c1: '#e2bd63', c2: '#ffffff', utex: 'armadura', rep: 1 },
   // ---- Caja Obsidiana (edición limitada: 999 cajas, suministro descendente) ----
+  { id: 'pl_rifle',   crate: 'torneo', w: 'rifle',   name: 'Pro League · Neón',     rarity: 'MÍTICA', c1: '#06100a', c2: '#39ff7a', c3: '#b6ff3a', pat: 'proleague', supply: 500 },
+  { id: 'pl_dmr',     crate: 'torneo', w: 'dmr',     name: 'Pro League · Neón',     rarity: 'MÍTICA', c1: '#06100a', c2: '#39ff7a', c3: '#20e0b0', pat: 'proleague', supply: 500 },
+  { id: 'pl_smg',     crate: 'torneo', w: 'smg',     name: 'Pro League · Neón',     rarity: 'MÍTICA', c1: '#06100a', c2: '#5cff3a', c3: '#00d6a0', pat: 'proleague', supply: 500 },
+  { id: 'pl_shotgun', crate: 'torneo', w: 'shotgun', name: 'Pro League · Neón',     rarity: 'MÍTICA', c1: '#06100a', c2: '#39ff7a', c3: '#c8ff3a', pat: 'proleague', supply: 500 },
+  { id: 'pl_sniper',  crate: 'torneo', w: 'sniper',  name: 'Pro League · Neón',     rarity: 'MÍTICA', c1: '#06100a', c2: '#2bff8a', c3: '#b6ff3a', pat: 'proleague', supply: 500 },
+  { id: 'pl_lmg',     crate: 'torneo', w: 'lmg',     name: 'Pro League · Neón',     rarity: 'MÍTICA', c1: '#06100a', c2: '#39ff7a', c3: '#18c8a0', pat: 'proleague', supply: 500 },
+  { id: 'pl_knife',   crate: 'torneo', w: 'knife', km: 'cazador', name: 'Pro League · Neón', rarity: 'MÍTICA', c1: '#06100a', c2: '#39ff7a', c3: '#b6ff3a', pat: 'proleague', supply: 500 },
   { id: 'ob_pistol',  crate: 'obsidiana', w: 'pistol',  name: 'Obsidiana',          rarity: 'COMÚN',      c1: '#2a2622', c2: '#e2bd63', utex: 'obsidiana', rep: 2, supply: OBS_SUPPLY['COMÚN'] },
   { id: 'ob_smg',     crate: 'obsidiana', w: 'smg',     name: 'Obsidiana',          rarity: 'RARA',       c1: '#2a2622', c2: '#e2bd63', utex: 'obsidiana', rep: 3, supply: OBS_SUPPLY['RARA'] },
   { id: 'ob_shotgun', crate: 'obsidiana', w: 'shotgun', name: 'Obsidiana',          rarity: 'RARA',       c1: '#2a2622', c2: '#e2bd63', utex: 'obsidiana', rep: 3, supply: OBS_SUPPLY['RARA'] },
@@ -1574,11 +1671,196 @@ const COSMETICS = [
 ];
 const COSM_PRICE = { 'COMÚN': 0, 'RARA': 800, 'ÉPICA': 2000, 'LEGENDARIA': 5000, 'MÍTICA': 12000, 'ESPECIAL': 15000 };
 const allCosm = () => COSMETICS.concat((typeof DB !== 'undefined' && DB && DB.customCosm) || []);
-const cosmById = id => allCosm().find(c => c.id === id);
+const cosmById = id => String(id).startsWith('top_') ? TOP_COSM.find(c => c.id === id) : allCosm().find(c => c.id === id);
 const cosmPrice = c => c.price != null ? c.price : COSM_PRICE[c.rarity] || 0;
+/* ===== CLASIFICACIÓN MMR · premios mensuales · banners animados del top 10 ===== */
+const SEASON_DEF = [
+  { from: 1, to: 1, crateId: 'mystic', crates: 50, coins: 0, badge: 'season_top', rnd: 0 },
+  { from: 2, to: 2, crateId: 'mystic', crates: 25, coins: 0, badge: 'season_top', rnd: 0 },
+  { from: 3, to: 3, crateId: 'mystic', crates: 15, coins: 0, badge: 'season_top', rnd: 0 },
+  { from: 4, to: 10, crateId: '', crates: 0, coins: 90000, badge: '', rnd: 0 },
+  { from: 11, to: 50, crateId: '', crates: 0, coins: 0, badge: 'best50', rnd: 0 },
+  { from: 51, to: 100, crateId: '', crates: 0, coins: 0, badge: 'top100', rnd: 10 }
+];
+const seasonCfg = () => (DB.seasonCfg && DB.seasonCfg.length ? DB.seasonCfg : SEASON_DEF);
+const monthId = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const monthName = id => { const [y, m] = String(id).split('-'); return (MONTHS[+m - 1] || m) + ' ' + y; };
+// orden de la tabla (sin pubProfile para evitar recursión con el banner); se recalcula como mucho cada 300 ms
+let ladCache = { t: 0, list: [] };
+function ladderKeys() {
+  const now = performance.now(); if (now - ladCache.t < 300 && ladCache.cur === DB.current) return ladCache.list;
+  const list = Object.keys(DB.accounts || {}).filter(k => !(DB.accounts[k] || {}).guest).map(k => { const pr = k === DB.current ? { mmr: P.mmr, stats: P.stats || {} } : ((DB.accounts[k] || {}).profile || {}), st = pr.stats || {};
+    return { key: k, mmr: pr.mmr || 1000, wins: st.wins || 0, kills: st.kills || 0, user: (DB.accounts[k] || {}).user || '' }; })
+    .sort((a, b) => b.mmr - a.mmr || b.wins - a.wins || b.kills - a.kills || a.user.localeCompare(b.user));
+  ladCache = { t: now, list, cur: DB.current }; return list;
+}
+function ladderList() { return ladderKeys().map(x => pubProfile(x.key)).filter(Boolean); }
+function topPos(k) { if (!k || !(DB.accounts || {})[k] || DB.accounts[k].guest) return 0; const i = ladderKeys().findIndex(p => p.key === k); return i >= 0 && i < 10 ? i + 1 : 0; }
+const tierFor = pos => seasonCfg().find(t => pos >= t.from && pos <= t.to);
+function prizeText(t) {
+  if (!t) return '';
+  const a = [];
+  if (t.crates > 0) a.push(t.crates + ' × ' + ((crateById(t.crateId) || {}).name || 'caja'));
+  if (t.coins > 0) a.push(fmt(t.coins) + ' monedas');
+  if (t.badge) a.push('logro «' + ((badgeById(t.badge) || {}).name || t.badge) + '»');
+  if (t.rnd > 0) a.push(t.rnd + ' cajas aleatorias');
+  return a.join(' + ');
+}
+// Cierre del mes: se ejecuta dentro de commit() para que solo ocurra una vez
+function seasonTick() {
+  if (!DB.season) { DB.season = { id: monthId(), log: [] }; return false; }
+  if (DB.season.id === monthId()) return false;
+  closeSeason(DB.season.id); return true;
+}
+function closeSeason(id) {
+  ladCache.t = 0; const list = ladderList().slice(0, 100), buyable = allCrates().filter(c => !c.reward && crateLeft(c) > 0), rows = [];
+  list.forEach((p, i) => {
+    const pos = i + 1, t = tierFor(pos); if (!t) return;
+    if (t.crates > 0 && crateById(t.crateId)) grant(p.key, { crates: t.crates, crateId: t.crateId });
+    if (t.coins > 0) grant(p.key, { coins: t.coins });
+    if (t.badge && badgeById(t.badge)) grant(p.key, { badge: t.badge });
+    if (t.rnd > 0 && buyable.length) { const bag = {}; for (let n = 0; n < t.rnd; n++) { const c = buyable[Math.random() * buyable.length | 0]; bag[c.id] = (bag[c.id] || 0) + 1; } Object.entries(bag).forEach(([cid, q]) => grant(p.key, { crates: q, crateId: cid })); }
+    rows.push([pos, p.user, p.mmr, prizeText(t)]);
+  });
+  DB.season = { id: monthId(), log: [{ month: id, at: Date.now(), rows }].concat((DB.season && DB.season.log) || []).slice(0, 6) };
+}
+function runSeasonCheck() { if (!DB.current) return; const need = !DB.season || DB.season.id !== monthId(); if (need) commit(() => { if (seasonTick()) toast('Se repartieron los premios mensuales de la clasificación'); }); }
+/* ---- banners del top 10: estrellas y diamantes, más brillo cuanto más alto ---- */
+const TOP_PAL = [
+  ['#3a2600', '#f7d26a', '#fff4c4'], ['#1c2230', '#dfe7f2', '#ffffff'], ['#2a140c', '#e3a06a', '#ffd9b8'],
+  ['#1a0f2e', '#b78bff', '#efe2ff'], ['#0c1a2e', '#6cc4ff', '#dff4ff'], ['#0c2420', '#5fe0c0', '#dcfff6'], ['#2a0c1a', '#ff6fa8', '#ffe0ee'],
+  ['#14141a', '#c8ccd6', '#ffffff'], ['#18120a', '#d9b27a', '#fff0d6'], ['#101418', '#9fb3c8', '#eef4fa']];
+const topBnCache = {};
+function topBannerURL(pos) {
+  if (topBnCache[pos]) return topBnCache[pos];
+  const [bg, c1, c3] = TOP_PAL[pos - 1] || TOP_PAL[9], glow = 1 - (pos - 1) * 0.08, W = 600, H = 200;
+  let seed = pos * 977; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const star = (x, y, r, col, dur, beg) => `<path d='M${x} ${y - r}L${x + r * .28} ${y - r * .28}L${x + r} ${y}L${x + r * .28} ${y + r * .28}L${x} ${y + r}L${x - r * .28} ${y + r * .28}L${x - r} ${y}L${x - r * .28} ${y - r * .28}Z' fill='${col}'><animate attributeName='opacity' values='.25;1;.25' dur='${dur}s' begin='${beg}s' repeatCount='indefinite'/></path>`;
+  const dia = (x, y, r, beg) => `<g transform='translate(${x} ${y})'><path d='M0 ${-r}L${r * .8} ${-r * .25}L0 ${r}L${-r * .8} ${-r * .25}Z' fill='${c1}' opacity='.9'/><path d='M${-r * .8} ${-r * .25}L${r * .8} ${-r * .25}L0 ${-r}Z' fill='${c3}'/><path d='M0 ${-r}L${r * .25} ${-r * .25}L0 ${r}Z' fill='#fff' opacity='.35'/><animateTransform attributeName='transform' type='translate' values='${x} ${y};${x} ${y - 4};${x} ${y}' dur='3.2s' begin='${beg}s' repeatCount='indefinite'/></g>`;
+  let el = '';
+  const nStars = 26 - pos * 2, nDia = Math.max(2, 9 - Math.ceil(pos * 0.7));
+  for (let i = 0; i < nStars; i++) el += star(rnd() * W, rnd() * H, 2 + rnd() * 5 * glow + (i < 3 ? 6 * glow : 0), i % 3 ? c3 : c1, (1.4 + rnd() * 2.2).toFixed(2), (rnd() * 2).toFixed(2));
+  for (let i = 0; i < nDia; i++) el += dia(40 + rnd() * (W - 80), 30 + rnd() * (H - 60), 8 + rnd() * 10 * glow + (pos <= 3 && i === 0 ? 10 : 0), (rnd() * 2).toFixed(2));
+  // franja diagonal de diamante + número de puesto
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W} ${H}' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${bg}'/><stop offset='.55' stop-color='${c1}' stop-opacity='${(0.25 + glow * 0.35).toFixed(2)}'/><stop offset='1' stop-color='${bg}'/></linearGradient>
+    <radialGradient id='r' cx='.82' cy='.5' r='.6'><stop offset='0' stop-color='${c3}' stop-opacity='${(glow * 0.45).toFixed(2)}'/><stop offset='1' stop-color='${c3}' stop-opacity='0'/></radialGradient>
+    <pattern id='p' width='26' height='26' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><rect width='26' height='26' fill='none'/><path d='M13 2L24 13L13 24L2 13Z' fill='none' stroke='${c1}' stroke-opacity='${(0.10 + glow * 0.12).toFixed(2)}'/></pattern></defs>
+    <rect width='${W}' height='${H}' fill='${bg}'/><rect width='${W}' height='${H}' fill='url(#g)'/><rect width='${W}' height='${H}' fill='url(#p)'/><rect width='${W}' height='${H}' fill='url(#r)'/>
+    ${el}<text x='${W - 30}' y='${H / 2 + 34}' text-anchor='end' font-family='Oxanium,Arial' font-weight='800' font-size='96' fill='${c3}' fill-opacity='${(0.18 + glow * 0.22).toFixed(2)}'>#${pos}</text></svg>`;
+  return (topBnCache[pos] = `url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27')}")`);
+}
+const TOP_COSM = Array.from({ length: 10 }, (_, i) => ({ id: 'top_' + (i + 1), kind: 'banner', mode: 'top', pos: i + 1, name: 'Top ' + (i + 1) + ' · Clasificación', rarity: 'ESPECIAL', c1: TOP_PAL[i][1], c2: TOP_PAL[i][0], noshop: true }));
+/* Placa del top 10 (diseño del usuario, emblema propio): marco metálico, barra oscura de malla, emblema circular con la espada y «TOP N» */
+const PLQ_PAL = [
+  ['#fff4c0', '#e2b13e', '#7a4c0c', '#1d3a66', '#ffe28a'], ['#ffffff', '#c3cad3', '#5a636e', '#243246', '#eef3fa'], ['#ffd9b5', '#c47a3c', '#5a2c0c', '#3a1e12', '#f2b07a'],
+  ['#e9d8ff', '#9c6bff', '#3a1d73', '#1d1240', '#c9a8ff'], ['#d8efff', '#3f9cff', '#0f3a73', '#0b1d3a', '#8fd0ff'], ['#d4fff2', '#2ec7a0', '#0c4a3c', '#0a2420', '#8ff0d4'],
+  ['#ffd6dc', '#e2405e', '#6a0f22', '#2a0a12', '#ff8fa3'], ['#d9fbff', '#2fd0e6', '#0c4d57', '#08262b', '#a0f2ff'], ['#ffd9f4', '#e05cc0', '#5e1050', '#2a0a24', '#ff9fe0'], ['#e3ecf7', '#7f9bbf', '#2c3e57', '#141c28', '#c3d4ea']];
+// Emblema de la liga propia «NB PRO LEAGUE» (diseño original): anillo metálico con texto en arco, monograma NB, espada y estrellas
+function leagueMark(cx, cy, R, gM, gH, gD, uid) {
+  const r2 = R * 0.78;
+  return `<defs><path id='${uid}a' d='M${cx - r2} ${cy}A${r2} ${r2} 0 0 1 ${cx + r2} ${cy}'/><path id='${uid}b' d='M${cx - r2 * 0.86} ${cy + 2}A${r2 * 0.86} ${r2 * 0.86} 0 0 0 ${cx + r2 * 0.86} ${cy + 2}'/></defs>
+  <circle cx='${cx}' cy='${cy}' r='${R + 6}' fill='#0a0c10'/><circle cx='${cx}' cy='${cy}' r='${R + 4}' fill='url(#${gM})'/><circle cx='${cx}' cy='${cy}' r='${R - 1}' fill='#0b0d11'/>
+  <circle cx='${cx}' cy='${cy}' r='${R * 0.62}' fill='url(#${gD})' stroke='url(#${gM})' stroke-width='2'/>
+  <text font-family='Oxanium,Arial' font-weight='800' font-size='${(R * 0.2).toFixed(1)}' letter-spacing='${(R * 0.05).toFixed(1)}' fill='url(#${gM})'><textPath href='#${uid}a' startOffset='50%' text-anchor='middle'>PRO LEAGUE</textPath></text>
+  ${[-1, 1].map(sd => `<path d='M${cx + sd * R * 0.8} ${cy + R * 0.02}l${sd * R * 0.06} ${R * 0.05}l${-sd * R * 0.06} ${R * 0.05}l${-sd * R * 0.06} ${-R * 0.05}Z' fill='url(#${gM})'/>`).join('')}
+  <path d='M${cx} ${cy - R * 0.58}L${cx + R * 0.05} ${cy - R * 0.44}V${cy + R * 0.3}L${cx} ${cy + R * 0.4}L${cx - R * 0.05} ${cy + R * 0.3}V${cy - R * 0.44}Z' fill='url(#${gH})' opacity='.55'/>
+  <text x='${cx}' y='${cy + R * 0.2}' text-anchor='middle' font-family='Oxanium,Arial' font-weight='800' font-size='${(R * 0.56).toFixed(1)}' fill='url(#${gM})' stroke='#050505' stroke-width='${(R * 0.025).toFixed(2)}' paint-order='stroke'>NB</text>
+  ${[-0.3, 0, 0.3].map((o, i) => { const x = cx + o * R, y = cy + R * (i === 1 ? 0.5 : 0.46), r = R * (i === 1 ? 0.08 : 0.06); return `<path d='M${x} ${y - r}L${x + r * .3} ${y - r * .3}L${x + r} ${y}L${x + r * .3} ${y + r * .3}L${x} ${y + r}L${x - r * .3} ${y + r * .3}L${x - r} ${y}L${x - r * .3} ${y - r * .3}Z' fill='url(#${gM})'/>`; }).join('')}`;
+}
+function leagueEmblemSVG(size = 64, pal = PLQ_PAL[0]) {
+  const [hi, mid, lo, disc, glow] = pal, u = 'lg' + Math.random().toString(36).slice(2, 7);
+  return `<svg viewBox='0 0 120 120' width='${size}' height='${size}'><defs><linearGradient id='${u}m' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${hi}'/><stop offset='.45' stop-color='${mid}'/><stop offset='.6' stop-color='${lo}'/><stop offset='1' stop-color='${hi}'/></linearGradient>
+    <linearGradient id='${u}h' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='${lo}'/><stop offset='.5' stop-color='${hi}'/><stop offset='1' stop-color='${lo}'/></linearGradient>
+    <radialGradient id='${u}d' cx='.4' cy='.35' r='.7'><stop offset='0' stop-color='${glow}' stop-opacity='.5'/><stop offset='.5' stop-color='${disc}'/><stop offset='1' stop-color='#05070a'/></radialGradient></defs>${leagueMark(60, 60, 50, u + 'm', u + 'h', u + 'd', u)}</svg>`;
+}
+const plqCache = {};
+function topPlaqueURL(pos) {
+  if (plqCache[pos]) return plqCache[pos];
+  const [hi, mid, lo, disc, glow] = PLQ_PAL[pos - 1] || PLQ_PAL[9], W = 520, H = 110, cx = 352, cy = 55, R = 46;
+  const bright = 1 - (pos - 1) * 0.07;
+  let seed = pos * 131; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const star = (x, y, r, d, b) => `<path d='M${x} ${y - r}L${x + r * .26} ${y - r * .26}L${x + r} ${y}L${x + r * .26} ${y + r * .26}L${x} ${y + r}L${x - r * .26} ${y + r * .26}L${x - r} ${y}L${x - r * .26} ${y - r * .26}Z' fill='#fff'><animate attributeName='opacity' values='0;1;0' dur='${d}s' begin='${b}s' repeatCount='indefinite'/></path>`;
+  const dia = (x, y, r) => `<path d='M${x} ${y - r}L${x + r * .75} ${y - r * .2}L${x} ${y + r}L${x - r * .75} ${y - r * .2}Z' fill='${glow}' opacity='.85'/><path d='M${x - r * .75} ${y - r * .2}L${x + r * .75} ${y - r * .2}L${x} ${y - r}Z' fill='#fff' opacity='.7'/>`;
+  let deco = '';
+  const ns = Math.round(14 * bright) + 2, nd = Math.max(2, Math.round(7 * bright));
+  for (let i = 0; i < ns; i++) deco += star((rnd() < .5 ? 8 + rnd() * 280 : 410 + rnd() * 100), 6 + rnd() * (H - 12), 2 + rnd() * 4 * bright, (1.2 + rnd() * 2).toFixed(2), (rnd() * 2).toFixed(2));
+  for (let i = 0; i < nd; i++) deco += dia(40 + i * (240 / nd) + rnd() * 10, i % 2 ? 76 : 36, 3 + rnd() * 2.5 * bright);
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W} ${H}'><defs>
+  <linearGradient id='m' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${hi}'/><stop offset='.35' stop-color='${mid}'/><stop offset='.55' stop-color='${lo}'/><stop offset='.8' stop-color='${mid}'/><stop offset='1' stop-color='${hi}'/></linearGradient>
+  <linearGradient id='mh' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='${lo}'/><stop offset='.5' stop-color='${hi}'/><stop offset='1' stop-color='${lo}'/></linearGradient>
+  <linearGradient id='bar' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#3a3f47'/><stop offset='.5' stop-color='#14171c'/><stop offset='1' stop-color='#23272e'/></linearGradient>
+  <pattern id='mesh' width='6' height='6' patternUnits='userSpaceOnUse'><rect width='6' height='6' fill='none'/><circle cx='3' cy='3' r='1.5' fill='#000' opacity='.55'/><circle cx='2.4' cy='2.4' r='.6' fill='#6a7380' opacity='.5'/></pattern>
+  <radialGradient id='dz' cx='.4' cy='.35' r='.7'><stop offset='0' stop-color='${glow}' stop-opacity='.55'/><stop offset='.5' stop-color='${disc}'/><stop offset='1' stop-color='#05070a'/></radialGradient>
+  <linearGradient id='sh' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#fff' stop-opacity='0'/><stop offset='.5' stop-color='#fff' stop-opacity='.55'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></linearGradient>
+  <clipPath id='c'><rect x='4' y='14' width='${W - 8}' height='${H - 28}' rx='8'/></clipPath></defs>
+  <rect x='4' y='14' width='${W - 8}' height='${H - 28}' rx='8' fill='url(#m)'/>
+  <rect x='9' y='19' width='${W - 18}' height='${H - 38}' rx='5' fill='none' stroke='#8a1d10' stroke-width='1.5' opacity='.8'/>
+  <rect x='14' y='26' width='${cx - 24}' height='${H - 52}' rx='4' fill='url(#bar)'/><rect x='14' y='26' width='${cx - 24}' height='${H - 52}' rx='4' fill='url(#mesh)'/>
+  <rect x='14' y='26' width='${cx - 24}' height='2' fill='#fff' opacity='.18'/>
+  <text x='30' y='54' font-family='Oxanium,Arial' font-weight='800' font-size='17' letter-spacing='2.5' fill='${hi}'>NB PRO LEAGUE</text><text x='31' y='70' font-family='Oxanium,Arial' font-weight='600' font-size='9' letter-spacing='2' fill='${hi}' opacity='.6'>TACTICAL STRIKES NB · CLASIFICACIÓN</text>
+  <rect x='${cx + R - 2}' y='26' width='${W - cx - R - 12}' height='${H - 52}' rx='4' fill='url(#mh)' opacity='.25'/>
+  <text x='${(cx + R + W - 10) / 2 + 2}' y='${cy + 12}' text-anchor='middle' font-family='Oxanium,Arial' font-weight='800' font-size='34' fill='${hi}' opacity='.9'>TOP ${pos}</text>
+  <text x='${(cx + R + W - 10) / 2}' y='${cy + 10}' text-anchor='middle' font-family='Oxanium,Arial' font-weight='800' font-size='34' fill='#17120a'>TOP ${pos}</text>
+  ${deco}
+  ${leagueMark(cx, cy, R, 'm', 'mh', 'dz', 'L')}
+  <g clip-path='url(#c)'><rect x='-160' y='0' width='120' height='${H}' fill='url(#sh)' transform='skewX(-20)'><animate attributeName='x' values='-200;${W + 120}' dur='${(3.2 + pos * 0.25).toFixed(2)}s' repeatCount='indefinite'/></rect></g>
+  </svg>`;
+  return (plqCache[pos] = `url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27')}")`);
+}
+// banner que se ve: el del top 10 mientras se mantenga el puesto, si no el elegido
+function effBanner(k, chosen) { const t = topPos(k); return t ? 'top_' + t : (chosen || 'bn_base'); }
+/* ---- tabla ---- */
+function renderLadder() {
+  if (!$('lad-body')) return;
+  const list = ladderList(), me = DB.current;
+  const C = seasonCfg(), now = new Date(), end = new Date(now.getFullYear(), now.getMonth() + 1, 1), days = Math.ceil((end - now) / 864e5);
+  if (!$('lad-emb').innerHTML) $('lad-emb').innerHTML = leagueEmblemSVG(54);
+  $('lad-sub').textContent = `Temporada de ${monthName(monthId())} · los premios se reparten en ${days} ${days === 1 ? 'día' : 'días'} según el MMR. Los 10 primeros lucen un banner animado exclusivo mientras mantengan el puesto.`;
+  $('lad-prizes').innerHTML = C.map(t => `<div class="lp ${t.to <= 3 ? 'pod' : ''}"><b>${t.from === t.to ? 'Top ' + t.from : t.from + '–' + t.to}</b><span>${esc(prizeText(t))}</span></div>`).join('');
+  const kd = s => (s.deaths ? s.kills / s.deaths : s.kills).toFixed(2), pc = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
+  $('lad-body').innerHTML = list.slice(0, 100).map((p, i) => {
+    const pos = i + 1, s = p.stats, t = tierFor(pos), top = pos <= 10;
+    return `<div class="lad-row ${top ? 'top t' + pos + ' topbn' : ''} ${p.key === me ? 'me' : ''}" ${top ? `style="--tb:${topBannerURL(pos).replace(/"/g, "'")}"` : ''}>
+      <span class="pos">${pos <= 3 ? ['♛', '♚', '♜'][pos - 1] + ' ' : ''}${pos}</span>
+      <span class="pl"><span data-pp="${esc(p.key)}" class="pp">${p.clan ? `<em>[${esc(p.clan.tag)}]</em> ` : ''}${esc(p.user)}</span>${top ? `<i class="plq" style="background-image:${topPlaqueURL(pos).replace(/"/g, "'")}"></i>` : ''}</span>
+      <span class="rk">${rankSVG(p.mmr, 34, p.key)}<span>${esc(rankFor(p.mmr, p.key))}</span></span>
+      <span><b>${p.mmr}</b></span><span>${s.matches}</span><span>${s.wins} <small>${pc(s.wins, s.matches)}</small></span><span>${kd(s)}</span><span>${pc(s.hs, s.kills)}</span><span>${pc(s.hits, s.shots)}</span>
+      <span class="pz">${esc(prizeText(t)) || '—'}</span></div>`;
+  }).join('') || '<div class="meta" style="padding:12px">Aún no hay jugadores registrados.</div>';
+  const myI = list.findIndex(p => p.key === me);
+  $('lad-me').innerHTML = myI < 0 ? '<span class="meta">Las cuentas de invitado no entran en la clasificación. Crea una cuenta para competir.</span>'
+    : `Tu puesto: <b>#${myI + 1}</b> de ${list.length} · ${list[myI].mmr} MMR${tierFor(myI + 1) ? ' · premio actual: <b>' + esc(prizeText(tierFor(myI + 1))) + '</b>' : myI >= 100 ? ` · te faltan <b>${Math.max(0, list[99].mmr - list[myI].mmr + 1)}</b> MMR para el top 100` : ''}`;
+  const log = (DB.season && DB.season.log) || [];
+  $('lad-log').innerHTML = log.map(l => `<div class="card" style="margin-top:8px"><h4>${esc(monthName(l.month))} · ${l.rows.length} premiados</h4>${l.rows.slice(0, 20).map(r => `<div class="li"><span>#${r[0]} <b>${esc(r[1])}</b> <span class="meta">${r[2]} MMR</span></span><span class="meta">${esc(r[3])}</span></div>`).join('')}${l.rows.length > 20 ? `<div class="meta">…y ${l.rows.length - 20} más</div>` : ''}</div>`).join('') || '<div class="meta" style="margin-top:8px">Todavía no se ha cerrado ningún mes.</div>';
+}
+/* ---- panel de dueño ---- */
+function renderSeasonOwner() {
+  const el = $('ss-ed'); if (!el) return;
+  const C = seasonCfg(), crates = allCrates(), badges = allBadges();
+  const k = JSON.stringify(C); if (el.dataset.v !== k) { el.dataset.v = k;
+    el.innerHTML = `<table class="lad-tbl ss"><thead><tr><th>Desde</th><th>Hasta</th><th>Caja</th><th>Cantidad</th><th>Monedas</th><th>Logro</th><th>Cajas aleatorias</th><th></th></tr></thead><tbody>${C.map((t, i) => `<tr data-ss="${i}">
+      <td><input class="inp" type="number" min="1" max="100" data-f="from" value="${t.from}"></td><td><input class="inp" type="number" min="1" max="100" data-f="to" value="${t.to}"></td>
+      <td><select class="inp" data-f="crateId"><option value="">—</option>${crates.map(c => `<option value="${esc(c.id)}" ${c.id === t.crateId ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></td>
+      <td><input class="inp" type="number" min="0" max="999" data-f="crates" value="${t.crates}"></td><td><input class="inp" type="number" min="0" max="10000000" data-f="coins" value="${t.coins}"></td>
+      <td><select class="inp" data-f="badge"><option value="">—</option>${badges.map(b => `<option value="${esc(b.id)}" ${b.id === t.badge ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</select></td>
+      <td><input class="inp" type="number" min="0" max="100" data-f="rnd" value="${t.rnd}"></td><td><button class="btn" data-ssdel="${i}" style="padding:6px 10px">✖</button></td></tr>`).join('')}</tbody></table>
+      <button class="btn" id="ss-add" style="margin-top:8px;padding:8px 14px;font-size:12px">+ Añadir tramo</button>`; }
+  const log = (DB.season && DB.season.log) || [];
+  $('ss-log').innerHTML = `<div class="meta">Temporada actual: <b style="color:#fff">${esc(monthName((DB.season || {}).id || monthId()))}</b></div>` + (log.map(l => `<div class="li"><span><b>${esc(monthName(l.month))}</b> <span class="meta">${new Date(l.at).toLocaleString('es')}</span></span><span class="meta">${l.rows.length} premiados · 1º ${esc((l.rows[0] || [])[1] || '—')}</span></div>`).join('') || '<div class="meta">Aún no se ha repartido ningún mes.</div>');
+}
+function readSeasonEd() { return [...document.querySelectorAll('#ss-ed [data-ss]')].map(r => { const g = f => r.querySelector(`[data-f="${f}"]`).value; return { from: clamp(+g('from') || 1, 1, 100), to: clamp(+g('to') || 1, 1, 100), crateId: g('crateId'), crates: clamp(+g('crates') || 0, 0, 999), coins: clamp(+g('coins') || 0, 0, 1e7), badge: g('badge'), rnd: clamp(+g('rnd') || 0, 0, 100) }; }).filter(t => t.to >= t.from); }
+document.addEventListener('click', e => {
+  const t = e.target; if (!t || !t.closest) return;
+  if (t.id === 'ss-add') { const C = readSeasonEd(); C.push({ from: 100, to: 100, crateId: '', crates: 0, coins: 0, badge: '', rnd: 0 }); $('ss-ed').dataset.v = ''; DB.seasonCfg = C; renderSeasonOwner(); return; }
+  const d = t.closest('[data-ssdel]'); if (d) { const C = readSeasonEd(); C.splice(+d.dataset.ssdel, 1); DB.seasonCfg = C; $('ss-ed').dataset.v = ''; renderSeasonOwner(); return; }
+  if (t.id === 'ss-save' || t.id === 'ss-reset') { const C = t.id === 'ss-save' ? readSeasonEd() : null; commit(() => { if (!isOwner()) return admErr(NOT_OWNER); DB.seasonCfg = C; admOk(C ? 'Premios mensuales guardados.' : 'Premios mensuales restaurados.'); }); $('ss-ed').dataset.v = ''; return; }
+  if (t.id === 'ss-close') { if (!confirm('¿Repartir ahora los premios al top 100 con el MMR actual y empezar una temporada nueva?')) return; commit(() => { if (!isOwner()) return admErr(NOT_OWNER); closeSeason((DB.season || {}).id || monthId()); admOk('Premios repartidos. Quedan en el historial.'); }); $('ss-ed').dataset.v = ''; }
+});
 function bannerCSS(b) {
   b = b || COSMETICS[0];
   switch (b.mode) {
+    case 'top': return topBannerURL(b.pos);
     case 'topo': return `repeating-radial-gradient(circle at 18% 40%, ${b.c1}33 0 2px, transparent 2px 16px), repeating-radial-gradient(circle at 80% 70%, ${b.c1}22 0 2px, transparent 2px 20px), linear-gradient(135deg, ${b.c2}, #0b0f15)`;
     case 'stripes': return `repeating-linear-gradient(115deg, ${b.c1}55 0 14px, transparent 14px 34px), linear-gradient(120deg, ${b.c1}, ${b.c2} 60%, #0b0f15)`;
     case 'carbon': return `radial-gradient(circle at 85% 20%, ${b.c1}88, transparent 45%), repeating-linear-gradient(45deg, ${b.c2} 0 6px, #20262e 6px 12px)`;
@@ -1607,12 +1889,27 @@ const CRATES = [
   { id: 'joyas', name: 'Caja Joyas', theme: 'Filigrana · pavé · armadura dorada', price: 3500, c1: '#f2e2b0', c2: '#14110a', icon: '❖', desc: 'Diamantes con filigrana, pavé de brillantes y placas de armadura dorada para armas y cuchillos ★.' },
   { id: 'guantera', name: 'Caja Guantera', theme: 'Solo guantes · de Rara a ★', price: 1800, c1: '#c9ced6', c2: '#121418', icon: '◈', desc: 'Solo guantes: 12 acabados para los 4 modelos (táctico, deportivo, explorador y moto), desde camuflaje hasta Escama Imperial y Armadura de Campeón ★.' },
   { id: 'filos', name: 'Caja Filos', theme: 'Solo cuchillos · 8 modelos nuevos', price: 2200, c1: '#d8dde3', c2: '#1a1d22', icon: '✦', desc: 'Solo cuchillos: bayoneta, mariposa, navaja plegable, gancho de campo, cazador, dagas de empuje, estilete y esqueleto. De Rara a Escama Imperial ★.' },
+  { id: 'torneo', name: 'Caja de Torneo', theme: 'Serie Pro League · exclusiva · 500 cajas', price: 5000, stock: 500, c1: '#39ff7a', c2: '#06100a', icon: '★', desc: 'Exclusiva: skins MÍTICAS de la serie Pro League (neón, franjas y estrella con «PRO LEAGUE») para fusil, DMR, subfusil, escopeta, francotirador, ametralladora y cuchillo. Solo existen 500 cajas.' },
+  { id: 'mystic', name: 'Caja Mystic', theme: 'Premio de la clasificación · solo míticas y ★', price: 0, reward: true, rar: ['MÍTICA', 'ESPECIAL'], c1: '#b06bff', c2: '#0d0816', icon: '✧', desc: 'No se vende: solo la ganan los 3 primeros de la clasificación mensual. Contiene objetos MÍTICOS y especiales ★ de todas las cajas.' },
   { id: 'obsidiana', name: 'Caja Obsidiana', theme: 'Edición limitada · 999 cajas', price: 5999, stock: 999, c1: '#e2bd63', c2: '#0a0908', icon: '◆', desc: 'Escamas negras con filos de oro y diamantes. Solo existen 999 cajas y cada skin tiene suministro limitado (Común 999 → ★ 25).' }
 ];
 // Dibuja un estampado procedural (también se usa encima de las fotos)
 function drawPattern(x, s, N, R) {
   x.fillStyle = s.c2; x.strokeStyle = s.c2;
   switch (s.pat) {
+    case 'proleague': { // Serie de torneo (diseño propio): franjas diagonales neón sobre negro, trazos de circuito y estrella con «PRO LEAGUE»
+      const cols = [s.c2, s.c3 || '#b6ff3a', '#00c853', '#7dff3a', '#eaffea'], k = N / 256;
+      x.save(); x.translate(N / 2, N / 2); x.rotate(-0.5); x.translate(-N, -N);
+      for (let i = 0; i < 110; i++) { x.globalAlpha = 0.8 + R() * 0.2; x.fillStyle = cols[i % 7 === 6 ? 4 : (R() * 4) | 0]; const y = R() * N * 2, h = (3 + R() * 14) * k, w = (40 + R() * 150) * k, x0 = R() * N * 2;
+        x.beginPath(); x.moveTo(x0, y); x.lineTo(x0 + w, y); x.lineTo(x0 + w - h * 0.8, y + h); x.lineTo(x0 - h * 0.8, y + h); x.closePath(); x.fill(); }
+      x.restore(); x.globalAlpha = 0.6; x.strokeStyle = '#000'; x.lineWidth = 1.5 * k;
+      for (let i = 0; i < 14; i++) { let px = R() * N, py = R() * N; x.beginPath(); x.moveTo(px, py); for (let j = 0; j < 3; j++) { if (j % 2) px += (20 + R() * 30) * k; else py += (20 + R() * 30) * k; x.lineTo(px, py); } x.stroke(); x.fillStyle = '#000'; x.beginPath(); x.arc(px, py, 2.5 * k, 0, 7); x.fill(); }
+      // estrella propia de 5 puntas con contorno doble
+      const cx = N * 0.42, cy = N * 0.44, ro = N * 0.2, ri = ro * 0.42, st = (r1, r2) => { x.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? r2 : r1; x.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); } x.closePath(); };
+      x.globalAlpha = 0.95; x.fillStyle = '#020604'; st(ro + 6 * k, ri + 3 * k); x.fill(); x.fillStyle = '#f4fff4'; st(ro, ri); x.fill(); x.strokeStyle = '#06100a'; x.lineWidth = 2 * k; st(ro * 0.72, ri * 0.72); x.stroke();
+      x.font = `800 ${Math.round(N * 0.07)}px Oxanium, Arial`; x.textAlign = 'center'; x.fillStyle = '#f4fff4'; x.fillText('PRO LEAGUE', cx, cy + ro + N * 0.1);
+      x.font = `600 ${Math.round(N * 0.035)}px Oxanium, Arial`; x.fillStyle = s.c2; x.fillText('NB · SERIE DE TORNEO', cx, cy + ro + N * 0.15); x.textAlign = 'left';
+      break; }
     case 'digital': for (let i = 0; i < 160; i++) { const w = 8 * (1 + (R() * 3 | 0)); x.globalAlpha = (0.5 + R() * 0.5) * (s.patAlpha || 1); x.fillRect((R() * 32 | 0) * 8, (R() * 32 | 0) * 8, w, 8 * (1 + (R() * 2 | 0))); } break;
     case 'camo': for (let i = 0; i < 26; i++) { x.globalAlpha = (0.55 + R() * 0.4) * (s.patAlpha || 1); x.beginPath(); x.ellipse(R() * N, R() * N, 14 + R() * 30, 8 + R() * 18, R() * 3, 0, 7); x.fill(); } break;
     case 'carbon': for (let i = 0; i < N; i += 8) for (let j = 0; j < N; j += 8) { x.globalAlpha = (((i + j) / 8) % 2 ? 0.8 : 0.3) * (s.patAlpha || 1); x.fillRect(i, j, 8, 4); } break;
@@ -1720,7 +2017,7 @@ const skinCanvasCache = {};
 let skinRefreshT = null;
 function skinCanvas(s) {
   if (skinCanvasCache[s.id]) return skinCanvasCache[s.id];
-  const N = 256, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d');
+  const N = s.pat === 'proleague' ? 1024 : 256, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d');
   const U = skUpl(s);
   paintSkin(x, s, N, U ? uplImgs[U] || null : null);
   if (U && !uplImgs[U]) loadUpl(U).then(im => {
@@ -1739,7 +2036,7 @@ function skinCanvas(s) {
 }
 const skinTexCache = {};
 function skinTexture(s) {
-  if (!skinTexCache[s.id]) { const t = new THREE.CanvasTexture(skinCanvas(s)); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; const rp = skUpl(s) ? (s.rep || 1) : ['fade', 'fade3', 'tiedye', 'acid2', 'topo', 'waves'].includes(s.pat) ? 1.6 : 4; t.repeat.set(rp, rp); t.anisotropy = 4; skinTexCache[s.id] = t; }
+  if (!skinTexCache[s.id]) { const t = new THREE.CanvasTexture(skinCanvas(s)); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; const rp = skUpl(s) ? (s.rep || 1) : ['fade', 'fade3', 'tiedye', 'acid2', 'topo', 'waves'].includes(s.pat) ? 1.6 : s.pat === 'proleague' ? 3 : 4; t.repeat.set(rp, rp); t.anisotropy = s.pat === 'proleague' ? Math.min(16, renderer.capabilities.getMaxAnisotropy()) : 4; skinTexCache[s.id] = t; }
   return skinTexCache[s.id];
 }
 const skinURLCache = {};
@@ -2280,6 +2577,22 @@ function gunMaterials(sk, simple) {
   };
 }
 // Devuelve un grupo con el cañón apuntando a +x y la empuñadura en el origen. muzzle = punta del cañón.
+// Calcomanía nítida de la serie Pro League (estrella propia + texto) sobre la pieza con skin más grande, a ambos lados
+let plDecalTex = null;
+function proLeagueDecal(g, skinMat) {
+  if (!plDecalTex) { const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d');
+    const cx = 130, cy = 128, ro = 100, ri = 42, st = (a, b) => { x.beginPath(); for (let k = 0; k < 10; k++) { const an = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? b : a; x.lineTo(cx + Math.cos(an) * r, cy + Math.sin(an) * r); } x.closePath(); };
+    x.fillStyle = '#020604'; st(ro + 10, ri + 6); x.fill(); x.fillStyle = '#f4fff4'; st(ro, ri); x.fill(); x.strokeStyle = '#0a1a10'; x.lineWidth = 5; st(ro * 0.7, ri * 0.7); x.stroke();
+    x.font = '800 54px Oxanium, Arial'; x.fillStyle = '#f4fff4'; x.strokeStyle = '#020604'; x.lineWidth = 8; x.strokeText('PRO', 250, 118); x.fillText('PRO', 250, 118); x.strokeText('LEAGUE', 250, 176); x.fillText('LEAGUE', 250, 176);
+    plDecalTex = new THREE.CanvasTexture(c); plDecalTex.encoding = THREE.sRGBEncoding; plDecalTex.anisotropy = 8; }
+  let best = null, bv = 0; const bb = new THREE.Box3(), sz = new THREE.Vector3();
+  g.updateMatrixWorld(true);
+  g.children.forEach(m => { if (!m.isMesh || m.material !== skinMat) return; bb.setFromObject(m); bb.getSize(sz); const v = sz.x * sz.y; if (v > bv && sz.x > 0.06) { bv = v; best = bb.clone(); } });
+  if (!best) return;
+  best.getSize(sz); const c = best.getCenter(new THREE.Vector3()), w = Math.min(sz.x * 0.7, 0.13), h = w / 2;
+  const mat = new THREE.MeshBasicMaterial({ map: plDecalTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, toneMapped: false });
+  [-1, 1].forEach(sd => { const d = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); d.position.set(c.x, c.y, sd > 0 ? best.max.z + 0.0012 : best.min.z - 0.0012); if (sd < 0) d.rotation.y = Math.PI; d.castShadow = false; d.userData.decal = true; g.add(d); });
+}
 function buildGun(model, sk, simple = false, lowGeo = false) {
   const M = gunMaterials(sk, simple), g = new THREE.Group(); let muzzle = 0.5; GUN_HI = !simple && !lowGeo;
   const add = (m, x = 0, y = 0, z = 0) => { m.position.x += x; m.position.y += y; m.position.z += z; m.castShadow = true; g.add(m); return m; };
@@ -2354,23 +2667,35 @@ function buildGun(model, sk, simple = false, lowGeo = false) {
     add(new THREE.Mesh(new THREE.SphereGeometry(0.005, 8, 6), M.accent), 0.59, 0.044);                    // punto de mira
     muzzle = 0.6;
   } else if (model === 'sniper') {
-    // Fusil de tirador de culata con hueco para el pulgar y visor largo (diseño propio)
-    add(rrMesh(-0.14, -0.006, 0.1, 0.044, 0.005, 0.04, M.metal));                                         // cajón
-    holed([[-0.13, 0.046], [-0.13, -0.006], [-0.04, -0.006], [-0.06, -0.12], [-0.1, -0.126], [-0.14, -0.062], [-0.44, -0.09], [-0.47, -0.086], [-0.47, 0.05], [-0.4, 0.058], [-0.36, 0.078], [-0.26, 0.078], [-0.22, 0.05], [-0.16, 0.046]],
-      [[-0.13, 0.026], [-0.22, 0.03], [-0.24, -0.04], [-0.15, -0.046], [-0.11, -0.03]], 0.04, M.skin);    // culata esqueleto
-    add(rrMesh(0.1, -0.012, 0.32, 0.044, 0.01, 0.046, M.skin));                                           // guardamanos
-    add(tube(0.008, 0.42, M.metal, 0.32, 0.02, 12));                                                       // cañón largo
-    add(tube(0.011, 0.04, M.metal, 0.74, 0.02, 10));                                                       // apagallamas
-    add(profileMesh([[0.66, 0.026], [0.68, 0.026], [0.677, 0.06], [0.668, 0.06]], 0.01, M.metal, 0.002));  // punto de mira
-    add(tube(0.016, 0.2, M.poly, -0.1, 0.1, 18)); add(tube(0.024, 0.05, M.poly, 0.1, 0.1, 18, 0.016)); add(tube(0.02, 0.04, M.poly, -0.14, 0.1, 18, 0.016)); // visor
-    const lens = add(tube(0.02, 0.003, M.glass, 0.15, 0.1, 18)); lens.castShadow = false;
-    add(new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.024, 0.02), M.metal), -0.01, 0.064);                 // montura lateral
-    guard(-0.032, 0.02, -0.006); blade(-0.004, -0.006);
-    const bolt = add(new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.04, 8), M.metal), 0.04, 0.03, 0.03); bolt.rotation.x = Math.PI / 2;
-    const knob = add(new THREE.Mesh(new THREE.SphereGeometry(0.008, 10, 8), M.accent), 0.04, 0.03, 0.05);
+    // Francotirador de cerrojo de largo alcance (diseño propio): cañón largo con manguito, freno de boca grande,
+    // bastidor inferior calado, bípode colgante, cargador de caja, visor largo y culata de varilla con cantonera grande
+    add(rrMesh(-0.2, -0.004, 0.09, 0.05, 0.006, 0.048, M.skin));                                            // cajón
+    add(rrMesh(-0.2, 0.05, 0.12, 0.06, 0.003, 0.03, M.metal));                                              // raíl superior
+    add(tube(0.02, 0.22, M.skin, 0.09, 0.024, 18));                                                         // manguito del cañón
+    add(tube(0.024, 0.025, M.metal, 0.29, 0.024, 18));                                                      // anillo / abrazadera
+    add(tube(0.009, 0.44, M.metal, 0.31, 0.024, 14));                                                       // cañón fino
+    add(tube(0.017, 0.07, M.metal, 0.74, 0.024, 16));                                                       // freno de boca
+    holed([[0.0, -0.004], [0.27, -0.004], [0.27, -0.022], [0.21, -0.064], [0.03, -0.064], [0.0, -0.04]],
+      [[0.05, -0.016], [0.22, -0.016], [0.19, -0.05], [0.07, -0.05]], 0.03, M.skin);                       // bastidor calado
+    g.userData.mag = add(profileMesh([[-0.075, -0.004], [-0.004, -0.004], [-0.004, -0.112], [-0.075, -0.112]], 0.05, M.dark, 0.004)); // cargador de caja
+    for (let i = 0; i < 3; i++) add(new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.096, 0.052), M.metal), -0.06 + i * 0.022, -0.06); // nervios del cargador
+    add(profileMesh([[-0.105, -0.01], [-0.14, -0.01], [-0.175, -0.118], [-0.138, -0.124]], 0.034, M.poly, 0.005)); // empuñadura
+    guard(-0.125, -0.08, -0.006); blade(-0.1, -0.006);
+    add(tube(0.0075, 0.31, M.metal, -0.51, 0.006, 10));                                                     // varilla inferior de la culata
+    add(tube(0.0075, 0.29, M.metal, -0.49, 0.038, 10));                                                     // varilla superior
+    add(profileMesh([[-0.43, 0.092], [-0.54, 0.092], [-0.54, -0.07], [-0.5, -0.07], [-0.49, 0.0], [-0.46, 0.03], [-0.43, 0.06]], 0.05, M.skin, 0.005)); // culata con carrillera
+    add(rrMesh(-0.56, -0.074, -0.54, 0.096, 0.006, 0.056, M.poly));                                          // cantonera
+    add(tube(0.017, 0.22, M.poly, -0.14, 0.1, 18)); add(tube(0.027, 0.06, M.poly, 0.08, 0.1, 18, 0.017)); add(tube(0.021, 0.045, M.poly, -0.185, 0.1, 18, 0.017)); // visor
+    add(new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.02, 10), M.poly), -0.03, 0.124);          // torreta
+    const lens = add(tube(0.024, 0.003, M.glass, 0.14, 0.1, 18)); lens.castShadow = false;
+    [-0.1, 0.04].forEach(x => add(new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.04, 0.03), M.metal), x, 0.074)); // anillas del visor
+    [-1, 1].forEach(sd => { const l = add(new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 0.15, 8), M.metal), 0.3, -0.06, sd * 0.016); l.rotation.x = sd * 0.12; // bípode colgante
+      add(new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.008, 0.018), M.poly), 0.3, -0.136, sd * 0.025); });
+    add(rrMesh(0.285, -0.006, 0.315, 0.004, 0.003, 0.04, M.metal));                                          // pie del bípode
+    const bolt = add(new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.045, 8), M.metal), 0.03, 0.03, 0.032); bolt.rotation.x = Math.PI / 2;
+    const knob = add(new THREE.Mesh(new THREE.SphereGeometry(0.009, 10, 8), M.accent), 0.03, 0.03, 0.055);
     g.userData.bolt = [bolt, knob]; g.userData.boltHand = [0.05, 0.1, -0.0];
-    g.userData.mag = add(profileMesh([[0.02, -0.006], [0.07, -0.006], [0.086, -0.085], [0.046, -0.092]], 0.026, M.metal, 0.003)); // cargador
-    muzzle = 0.78;
+    muzzle = 0.81;
   } else if (model === 'heavysniper') {
     // Antimaterial semiautomático de cajón largo con freno de boca y bípode (diseño propio)
     add(rrMesh(-0.22, 0.0, 0.3, 0.062, 0.006, 0.052, M.skin));                                             // cajón superior
@@ -2476,11 +2801,11 @@ function buildGun(model, sk, simple = false, lowGeo = false) {
       ringX(0.014, 0.003, 0.52, 0.016);                                                                      // abrazadera del tubo
       for (let i = 0; i < 6; i++) { const c = cylZ(0.0035, 0.002, M.brass, -0.1 + i * 0.015, 0.012, -0.0345); c.rotation.set(0, Math.PI / 2, Math.PI / 2); } // culotes
     } else if (model === 'sniper') {
-      for (let i = 0; i < 4; i++) [-1, 1].forEach(sd => box(0.03, 0.006, 0.002, M.dark, 0.14 + i * 0.045, 0.02, sd * 0.0242)); // ventilación del guardamanos
-      scopeKit(-0.14, 0.12, 0.1, 0.016);
-      add(tube(0.016, 0.003, M.glass, -0.143, 0.1, 18)).castShadow = false;
-      for (let i = 0; i < 5; i++) box(0.002, 0.016, 0.02, M.dark, 0.745 + i * 0.008, 0.02);                // ranuras del apagallamas
-      pins(-0.1, 0.02, 0.0202, 0.0025); swivel(0.28, -0.014, 0); swivel(-0.42, -0.085, 0);
+      for (let i = 0; i < 4; i++) [-1, 1].forEach(sd => box(0.008, 0.022, 0.002, M.dark, 0.752 + i * 0.015, 0.024, sd * 0.0172)); // ventanas del freno de boca
+      for (let i = 0; i < 12; i++) box(0.004, 0.005, 0.026, M.dark, -0.19 + i * 0.026, 0.062);            // ranuras del raíl
+      scopeKit(-0.185, 0.12, 0.1, 0.017);
+      add(tube(0.017, 0.003, M.glass, -0.188, 0.1, 18)).castShadow = false;
+      pins(-0.14, 0.024, 0.0242, 0.0025); pins(0.04, 0.024, 0.0242, 0.0025); swivel(-0.5, -0.07, 0);
     } else if (model === 'heavysniper') {
       for (let i = 0; i < 5; i++) [-1, 1].forEach(sd => box(0.04, 0.012, 0.002, M.dark, -0.15 + i * 0.09, 0.03, sd * 0.0272)); // aligeramientos del cajón
       for (let i = 0; i < 16; i++) box(0.004, 0.006, 0.028, M.dark, -0.21 + i * 0.032, 0.075);              // ranuras del raíl
@@ -2515,6 +2840,7 @@ function buildGun(model, sk, simple = false, lowGeo = false) {
     }
   }
   GUN_HI = false;
+  if (sk && sk.pat === 'proleague') proLeagueDecal(g, M.skin);
   return { group: g, muzzle };
 }
 
@@ -2522,8 +2848,8 @@ function buildGun(model, sk, simple = false, lowGeo = false) {
 const qb = (a, c, b, n = 10) => { const o = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; o.push([u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]); } return o; };
 function knifeMats(sk, simple) {
   const M = gunMaterials(sk, simple);
-  M.steel = new THREE.MeshStandardMaterial({ color: 0xdedede, roughness: 0.16, metalness: 1, envMapIntensity: 1.2 });
-  M.edge = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.08, metalness: 1, envMapIntensity: 1.6 });
+  M.steel = new THREE.MeshStandardMaterial({ color: 0xd4d8de, roughness: 0.26, metalness: 0.88, envMapIntensity: 1.7 });
+  M.edge = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.06, metalness: 0.92, envMapIntensity: 2.4 });
   M.blade = sk.id === 'base' ? M.steel : M.skin;
   M.wood = new THREE.MeshStandardMaterial({ color: new THREE.Color(0x6b3f22).convertSRGBToLinear(), roughness: 0.6, metalness: 0.0, envMapIntensity: 0.3 });
   return M;
@@ -2539,59 +2865,101 @@ function buildKnife(km, sk, simple = false) {
   };
   const circ = (cx, cy, r, n = 12) => { const o = []; for (let i = 0; i < n; i++) { const a = -i / n * Math.PI * 2; o.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); } return o; };
   const pinZ = (x, y, r, w, mat) => add(new THREE.Mesh(new THREE.CylinderGeometry(r, r, w, 12), mat), x, y).rotation.x = Math.PI / 2;
+  const liner = (sk.id === 'base' || !sk.c1) ? 0xF2B233 : sk.c1;
+  M.grip = new THREE.MeshStandardMaterial({ color: new THREE.Color(0x1d2026).convertSRGBToLinear(), roughness: 0.78, metalness: 0.05, bumpMap: fabricTex, bumpScale: 0.0007, envMapIntensity: 0.4 });
+  M.liner = new THREE.MeshStandardMaterial({ color: liner, roughness: 0.4, metalness: 0.25, envMapIntensity: 1.0, emissive: liner, emissiveIntensity: 0.18 });
+  M.bolster = new THREE.MeshStandardMaterial({ color: 0xbfc4ca, roughness: 0.3, metalness: 1, envMapIntensity: 1.3 });
+  const cen = pts => [pts.reduce((a, p) => a + p[0], 0) / pts.length, pts.reduce((a, p) => a + p[1], 0) / pts.length];
+  // Cachas: forro de color (se ve como filo alrededor del mango) + cacha texturizada encima.
+  const handleK = (pts, d, holes = [], mat = M.grip) => {
+    holedK(pts, holes, d, M.liner, 0.001);
+    const [cx, cy] = cen(pts), inner = pts.map(p => [cx + (p[0] - cx) * 0.965, cy + (p[1] - cy) * 0.78]);
+    const ih = holes.map(h => { const [hx, hy] = cen(h); return h.map(p => [hx + (p[0] - hx) * 1.35, hy + (p[1] - hy) * 1.35]); });
+    return holedK(inner, ih, d + 0.005, mat, 0.002);
+  };
+  const screw = (x, y, d, mat = M.bolster) => { pinZ(x, y, 0.0032, d + 0.0075, mat); pinZ(x, y, 0.0014, d + 0.0085, M.dark); };
+  const jimp = (x0, n, y, step = 0.004, d = 0.0068) => { for (let i = 0; i < n; i++) add(new THREE.Mesh(new THREE.BoxGeometry(0.0014, 0.003, d + 0.0004), M.dark), x0 + i * step, y); };
+  const fuller = (x0, x1, y, h = 0.0035, d = 0.0068) => add(rrMesh(x0, y - h / 2, x1, y + h / 2, h / 2, d + 0.0006, M.edge, 0.0004));
   if (km === 'bayoneta') {
-    add(profileMesh([[0, 0.012], [0.15, 0.012], [0.2, 0.004], [0.225, -0.004], [0.19, -0.016], [0, -0.016]], 0.0065, M.blade, 0.0015));
-    add(profileMesh([[0, -0.012], [0.19, -0.012], [0.222, -0.004], [0.19, -0.017], [0, -0.017]], 0.007, M.edge, 0.001));
-    add(new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.004, 0.0072), M.dark), 0.075, 0.003);              // acanaladura
-    add(rrMesh(-0.008, -0.036, 0.004, 0.03, 0.003, 0.016, M.metal));                                     // guarda cruzada
-    add(rrMesh(-0.118, -0.016, -0.008, 0.012, 0.008, 0.026, M.poly));
-    for (let i = 0; i < 6; i++) add(new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.03, 0.029), M.accent), -0.105 + i * 0.017, -0.002); // anillos de agarre
-    add(rrMesh(-0.135, -0.02, -0.116, 0.016, 0.006, 0.03, M.metal));                                     // pomo
+    add(profileMesh([[0, 0.012], [0.15, 0.012], [0.2, 0.004], [0.228, -0.003], [0.19, -0.017], [0, -0.017]], 0.0065, M.blade, 0.0015));
+    add(profileMesh([[0, -0.009], [0.19, -0.01], [0.226, -0.003], [0.19, -0.018], [0, -0.018]], 0.007, M.edge, 0.001));       // bisel ancho
+    fuller(0.018, 0.15, 0.004, 0.004);                                                                                       // acanaladura
+    jimp(0.006, 6, 0.0125, 0.0045);
+    add(rrMesh(-0.012, -0.036, 0.004, 0.03, 0.003, 0.017, M.bolster, 0.0012));                                             // guarda cruzada
+    add(new THREE.Mesh(new THREE.TorusGeometry(0.0085, 0.0022, 10, 22), M.bolster), -0.004, 0.036).rotation.y = Math.PI / 2; // anillo de cañón
+    handleK([[-0.012, 0.013], [-0.118, 0.012], [-0.126, 0.004], [-0.126, -0.017], [-0.118, -0.021], [-0.012, -0.019]], 0.022);
+    for (let i = 0; i < 7; i++) add(new THREE.Mesh(new THREE.BoxGeometry(0.0022, 0.028, 0.0285), M.dark), -0.105 + i * 0.013, -0.003); // estrías
+    add(rrMesh(-0.142, -0.022, -0.122, 0.016, 0.006, 0.03, M.bolster, 0.0018));                                            // pomo
+    add(rrMesh(-0.136, 0.016, -0.128, 0.021, 0.002, 0.012, M.liner, 0.0008));                                              // botón de liberación
   } else if (km === 'mariposa') {
-    add(profileMesh([[0, 0.008], [0.12, 0.008], [0.175, -0.002], [0.13, -0.014], [0, -0.012]], 0.005, M.blade, 0.0012));
-    add(profileMesh([[0.0, -0.009], [0.13, -0.011], [0.172, -0.003], [0.13, -0.0145], [0, -0.0125]], 0.0056, M.edge, 0.0008));
-    [-1, 1].forEach(sd => holedK([[-0.135, 0.012], [0.004, 0.012], [0.004, -0.014], [-0.135, -0.014]], [[[-0.12, 0.004], [-0.02, 0.004], [-0.02, -0.006], [-0.12, -0.006]].reverse()], 0.006, M.poly, 0.0012).position.z = sd * 0.006); // mangos calados
-    pinZ(-0.002, 0.0, 0.0035, 0.02, M.metal); pinZ(-0.13, 0.0, 0.003, 0.02, M.metal);
-    const latch = add(new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.004, 0.004), M.metal), -0.15, 0.0); latch.rotation.z = 0.3; // cierre
+    add(profileMesh([[0, 0.008], [0.11, 0.009], [0.14, 0.004], [0.178, -0.002], [0.13, -0.014], [0, -0.012]], 0.005, M.blade, 0.0012));
+    add(profileMesh([[0.0, -0.007], [0.13, -0.009], [0.176, -0.002], [0.13, -0.015], [0, -0.0128]], 0.0056, M.edge, 0.0008));
+    add(profileMesh([[0.11, 0.0088], [0.14, 0.0042], [0.177, -0.0015], [0.14, 0.001], [0.11, 0.004]], 0.0058, M.edge, 0.0006)); // falso filo
+    add(new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.012, 0.004), M.blade), -0.002, 0.0);                                  // espiga
+    const win = [[-0.122, 0.005], [-0.09, 0.005], [-0.094, -0.007], [-0.118, -0.007]], win2 = win.map(q => [q[0] + 0.036, q[1]]), win3 = win.map(q => [q[0] + 0.072, q[1]]);
+    [-1, 1].forEach(sd => holedK([[-0.138, 0.012], [0.004, 0.012], [0.008, 0.0], [0.004, -0.014], [-0.138, -0.014], [-0.143, -0.001]], [win.slice().reverse(), win2.slice().reverse(), win3.slice().reverse()], 0.0058, M.bolster, 0.0012).position.z = sd * 0.0068); // canales calados
+    add(rrMesh(-0.136, -0.011, -0.004, 0.009, 0.004, 0.0075, M.liner, 0.0008));                                            // relleno de color visible por las ventanas
+    [-1, 1].forEach(sd => { add(rrMesh(-0.13, 0.012, -0.01, 0.0145, 0.001, 0.0062, M.dark, 0.0005), 0, 0, sd * 0.0068); });
+    pinZ(-0.002, 0.0, 0.0038, 0.022, M.liner); pinZ(-0.002, 0.0, 0.0016, 0.0235, M.dark);
+    pinZ(-0.132, 0.0, 0.003, 0.022, M.liner);
+    add(rrMesh(-0.16, -0.003, -0.138, 0.003, 0.003, 0.0045, M.bolster, 0.0008));                                            // cierre
   } else if (km === 'plegable') {
-    add(profileMesh(qb([0, 0.01], [0.12, 0.016], [0.17, -0.006], 10).concat([[0.13, -0.016], [0, -0.014]]), 0.0055, M.blade, 0.0013));
-    add(profileMesh([[0, -0.01], [0.13, -0.012], [0.168, -0.006], [0.13, -0.017], [0, -0.0155]], 0.006, M.edge, 0.0008));
-    holedK([[-0.11, 0.012], [0.012, 0.014], [0.014, -0.016], [-0.04, -0.018], [-0.06, -0.026], [-0.11, -0.016]], [circ(-0.095, -0.002, 0.0055).reverse()], 0.016, M.poly, 0.003); // mango
-    pinZ(0.002, 0.0, 0.007, 0.019, M.metal); pinZ(0.002, 0.0, 0.003, 0.021, M.accent);                  // eje
-    add(new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.008, 0.004), M.metal), 0.016, 0.015);              // pestaña de apertura
+    add(profileMesh(qb([0, 0.01], [0.12, 0.016], [0.172, -0.006], 12).concat([[0.13, -0.017], [0.02, -0.015], [0, -0.012]]), 0.0055, M.blade, 0.0013));
+    add(profileMesh([[0.02, -0.009], [0.13, -0.011], [0.17, -0.006], [0.13, -0.018], [0.02, -0.0158]], 0.006, M.edge, 0.0008));
+    add(profileMesh(qb([0.1, 0.0135], [0.14, 0.01], [0.171, -0.0055], 8).concat(qb([0.168, -0.004], [0.14, 0.006], [0.1, 0.009], 8)), 0.0058, M.edge, 0.0006)); // recazo pulido
+    jimp(0.012, 5, 0.0122, 0.004, 0.0055);
+    pinZ(0.03, 0.004, 0.0028, 0.012, M.liner);                                                                              // botón de apertura
+    handleK([[-0.11, 0.012], [0.008, 0.014], [0.012, -0.015], [-0.022, -0.017], [-0.034, -0.024], [-0.052, -0.017], [-0.096, -0.016], [-0.112, -0.008]], 0.016, [circ(-0.1, -0.001, 0.0045).reverse()]);
+    add(new THREE.Mesh(new THREE.TorusGeometry(0.0085, 0.0016, 8, 22), M.bolster), 0.0, 0.0, 0.0115);                      // arandela del eje
+    screw(0.0, 0.0, 0.016, M.liner); screw(-0.05, 0.004, 0.016); screw(-0.09, 0.004, 0.016);
+    add(rrMesh(-0.1, 0.006, -0.03, 0.0115, 0.002, 0.0018, M.bolster, 0.0005), 0, 0, -0.0118);                               // clip de bolsillo
+    add(profileMesh([[0.004, -0.014], [0.018, -0.014], [0.02, -0.024], [0.012, -0.026]], 0.004, M.blade, 0.0008));          // pestaña flipper
   } else if (km === 'gancho') {
-    add(profileMesh([[0, 0.012], [0.07, 0.014], [0.1, 0.012], [0.108, 0.002], [0.116, 0.002], [0.12, 0.012], [0.155, 0.008], [0.19, -0.006], [0.15, -0.02], [0, -0.018]], 0.0065, M.blade, 0.0014));
-    add(profileMesh(qb([0, -0.014], [0.12, -0.022], [0.188, -0.007], 10).concat([[0.15, -0.021], [0, -0.019]]), 0.007, M.edge, 0.0008));
-    add(rrMesh(-0.11, -0.016, 0.0, 0.012, 0.009, 0.024, M.wood));                                         // cachas
-    add(rrMesh(-0.004, -0.02, 0.008, 0.016, 0.003, 0.02, M.metal));
-    [-0.085, -0.035].forEach(x => pinZ(x, -0.002, 0.0035, 0.026, M.metal));
-    add(new THREE.Mesh(new THREE.TorusGeometry(0.006, 0.0018, 8, 16), M.metal), -0.118, -0.006);         // anilla para cordón
+    add(profileMesh([[0, 0.012], [0.07, 0.014], [0.098, 0.013], [0.104, 0.003], [0.118, 0.002], [0.124, 0.012], [0.155, 0.008], [0.192, -0.006], [0.15, -0.021], [0, -0.019]], 0.0065, M.blade, 0.0014));
+    add(profileMesh(qb([0, -0.012], [0.12, -0.022], [0.19, -0.006], 12).concat([[0.15, -0.022], [0, -0.0195]]), 0.007, M.edge, 0.0008));
+    add(profileMesh(qb([0.104, 0.0035], [0.111, -0.003], [0.118, 0.0025], 8).concat([[0.117, 0.0055], [0.105, 0.0065]]), 0.0072, M.edge, 0.0005)); // filo del gancho
+    jimp(0.02, 7, 0.0135, 0.0045);
+    add(rrMesh(-0.008, -0.022, 0.006, 0.017, 0.003, 0.021, M.brass, 0.0012));                                               // guarda de latón
+    handleK([[-0.008, 0.012], [-0.105, 0.011], [-0.118, 0.004], [-0.118, -0.012], [-0.105, -0.019], [-0.06, -0.017], [-0.008, -0.016]], 0.02, [circ(-0.11, -0.004, 0.0038).reverse()], M.wood);
+    [-0.085, -0.055, -0.025].forEach(x => screw(x, -0.002, 0.02, M.brass));
+    add(new THREE.Mesh(new THREE.TorusGeometry(0.0075, 0.0018, 8, 18), M.bolster), -0.122, -0.004);                       // anilla para cordón
   } else if (km === 'cazador') {
-    add(profileMesh([[0, 0.014], [0.13, 0.016], [0.17, 0.006], [0.215, -0.004], [0.2, -0.02], [0.12, -0.026], [0, -0.02]], 0.007, M.blade, 0.0016));
-    add(profileMesh(qb([0, -0.016], [0.12, -0.03], [0.212, -0.005], 10).concat([[0.12, -0.027], [0, -0.021]]), 0.0076, M.edge, 0.0008));
-    for (let i = 0; i < 8; i++) { const t = add(new THREE.Mesh(new THREE.BoxGeometry(0.005, 0.005, 0.0068), M.blade), 0.03 + i * 0.011, 0.016); t.rotation.z = Math.PI / 4; } // sierra del lomo
-    add(rrMesh(-0.006, -0.03, 0.006, 0.026, 0.003, 0.022, M.metal));
-    add(profileMesh([[-0.006, 0.014], [-0.12, 0.012], [-0.13, 0.002], [-0.126, -0.022], [-0.11, -0.026], [-0.098, -0.02], [-0.084, -0.028], [-0.07, -0.02], [-0.056, -0.028], [-0.042, -0.02], [-0.028, -0.028], [-0.006, -0.02]], 0.026, M.poly, 0.005)); // mango con apoyos
-    pinZ(-0.11, 0.0, 0.003, 0.029, M.metal);
+    add(profileMesh([[0, 0.014], [0.13, 0.016], [0.17, 0.006], [0.218, -0.004], [0.2, -0.02], [0.12, -0.027], [0, -0.021]], 0.007, M.blade, 0.0016));
+    add(profileMesh(qb([0, -0.013], [0.12, -0.027], [0.215, -0.005], 12).concat([[0.12, -0.028], [0, -0.0215]]), 0.0076, M.edge, 0.0008));
+    add(profileMesh([[0.13, 0.0158], [0.17, 0.006], [0.216, -0.0035], [0.17, 0.0025], [0.13, 0.011]], 0.0074, M.edge, 0.0006)); // falso filo
+    fuller(0.02, 0.12, 0.003, 0.0045, 0.007);
+    for (let i = 0; i < 9; i++) { const t = add(new THREE.Mesh(new THREE.BoxGeometry(0.0055, 0.0055, 0.0068), M.blade), 0.025 + i * 0.0105, 0.016); t.rotation.z = Math.PI / 4; } // sierra del lomo
+    add(rrMesh(-0.01, -0.034, 0.005, 0.026, 0.003, 0.024, M.brass, 0.0014));                                               // guarda
+    handleK([[-0.01, 0.014], [-0.12, 0.012], [-0.13, 0.002], [-0.126, -0.022], [-0.11, -0.026], [-0.098, -0.02], [-0.084, -0.028], [-0.07, -0.02], [-0.056, -0.028], [-0.042, -0.02], [-0.028, -0.028], [-0.01, -0.02]], 0.022);
+    [-0.1, -0.05].forEach(x => screw(x, 0.0, 0.022));
+    add(rrMesh(-0.145, -0.026, -0.127, 0.016, 0.006, 0.03, M.bolster, 0.002));                                            // pomo
+    pinZ(-0.138, -0.005, 0.004, 0.032, M.dark);                                                                            // agujero para cordón
   } else if (km === 'empuje') {
-    add(profileMesh([[0.0, 0.014], [0.06, 0.012], [0.115, 0.0], [0.06, -0.012], [0.0, -0.014]], 0.006, M.blade, 0.0014));
-    add(new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.002, 0.0068), M.edge), 0.05, 0);
-    holedK([[-0.004, 0.012], [-0.004, -0.012], [-0.03, -0.014], [-0.034, -0.05], [-0.046, -0.052], [-0.05, 0.0], [-0.046, 0.052], [-0.034, 0.05], [-0.03, 0.014]],
-      [circ(-0.04, 0.03, 0.006).reverse(), circ(-0.04, -0.03, 0.006).reverse()], 0.012, M.poly, 0.002);   // mango en T calado
+    add(profileMesh([[0.0, 0.015], [0.06, 0.013], [0.118, 0.0], [0.06, -0.013], [0.0, -0.015]], 0.006, M.blade, 0.0014));
+    add(profileMesh([[0.02, 0.0115], [0.06, 0.0105], [0.116, 0.0], [0.06, 0.004], [0.02, 0.005]], 0.0066, M.edge, 0.0006));
+    add(profileMesh([[0.02, -0.0115], [0.06, -0.0105], [0.116, 0.0], [0.06, -0.004], [0.02, -0.005]], 0.0066, M.edge, 0.0006));
+    add(new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.0018, 0.0068), M.dark), 0.055, 0);                                    // nervio central
+    handleK([[-0.002, 0.013], [-0.002, -0.013], [-0.026, -0.015], [-0.03, -0.05], [-0.046, -0.054], [-0.052, 0.0], [-0.046, 0.054], [-0.03, 0.05], [-0.026, 0.015]],
+      0.014, [circ(-0.04, 0.032, 0.006).reverse(), circ(-0.04, -0.032, 0.006).reverse()]);
+    screw(-0.016, 0.0, 0.014, M.liner);
   } else if (km === 'estilete') {
-    add(profileMesh([[0, 0.008], [0.17, 0.006], [0.215, 0.0], [0.17, -0.006], [0, -0.008]], 0.005, M.blade, 0.0012));
-    add(new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.002, 0.0056), M.edge), 0.1, 0);
-    add(rrMesh(-0.012, -0.012, 0.004, 0.012, 0.003, 0.014, M.metal));                                     // virola
-    add(rrMesh(-0.115, -0.011, -0.012, 0.011, 0.007, 0.014, M.metal));
-    [-1, 1].forEach(sd => add(rrMesh(-0.1, -0.009, -0.022, 0.009, 0.006, 0.003, M.wood), 0, 0, sd * 0.0075)); // cachas de madera
-    add(new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.004, 0.004), M.metal), -0.03, 0.013);              // botón
-    add(rrMesh(-0.128, -0.013, -0.112, 0.013, 0.006, 0.016, M.metal));
+    add(profileMesh([[0, 0.008], [0.17, 0.0065], [0.22, 0.0], [0.17, -0.0065], [0, -0.008]], 0.005, M.blade, 0.0012));
+    add(profileMesh([[0.01, 0.0015], [0.17, 0.0012], [0.218, 0.0], [0.17, -0.0012], [0.01, -0.0015]], 0.0058, M.edge, 0.0004)); // nervio pulido
+    add(rrMesh(-0.004, -0.024, 0.004, 0.006, 0.002, 0.012, M.bolster, 0.001));                                            // gavilán
+    add(rrMesh(-0.026, -0.012, -0.004, 0.012, 0.004, 0.017, M.bolster, 0.0015));                                          // virola
+    handleK([[-0.026, 0.011], [-0.108, 0.01], [-0.108, -0.01], [-0.026, -0.011]], 0.015, [], M.wood);
+    add(new THREE.Mesh(new THREE.BoxGeometry(0.007, 0.0045, 0.0045), M.liner), -0.04, 0.013);                               // botón
+    add(rrMesh(-0.13, -0.012, -0.108, 0.012, 0.006, 0.017, M.bolster, 0.0018));                                           // pomo
+    [-0.09, -0.05].forEach(x => screw(x, 0.0, 0.015));
   } else if (km === 'esqueleto') {
-    add(profileMesh([[0, 0.012], [0.15, 0.012], [0.19, 0.004], [0.175, -0.016], [0, -0.016]], 0.006, M.blade, 0.0014));
-    add(profileMesh([[0, -0.012], [0.172, -0.012], [0.188, 0.002], [0.175, -0.017], [0, -0.017]], 0.0066, M.edge, 0.0008));
-    add(new THREE.Mesh(new THREE.BoxGeometry(0.003, 0.028, 0.0066), M.dark), 0.15, -0.002);              // línea del tanto
-    holedK([[0, 0.012], [-0.1, 0.012], [-0.135, 0.0], [-0.1, -0.016], [0, -0.016]], [circ(-0.115, -0.002, 0.009, 14).reverse(), [[-0.085, 0.006], [-0.02, 0.006], [-0.02, -0.01], [-0.085, -0.01]].reverse()], 0.006, M.blade, 0.0012); // mango calado
-    for (let i = 0; i < 9; i++) add(new THREE.Mesh(new THREE.TorusGeometry(0.0105, 0.0025, 6, 14), i % 2 ? M.accent : M.dark), -0.025 - i * 0.0068, -0.002).rotation.y = Math.PI / 2; // cordón
+    add(profileMesh([[0, 0.012], [0.15, 0.012], [0.19, 0.004], [0.176, -0.016], [0, -0.016]], 0.006, M.blade, 0.0014));
+    add(profileMesh([[0, -0.009], [0.172, -0.01], [0.188, 0.002], [0.176, -0.017], [0, -0.017]], 0.0066, M.edge, 0.0008));
+    add(profileMesh([[0.15, 0.012], [0.19, 0.004], [0.186, 0.0], [0.151, 0.0075]], 0.0066, M.edge, 0.0006));              // segundo bisel del tanto
+    add(new THREE.Mesh(new THREE.BoxGeometry(0.0025, 0.028, 0.0068), M.dark), 0.15, -0.002);                               // línea del tanto
+    jimp(0.004, 6, 0.0125, 0.004, 0.006);
+    holedK([[0, 0.012], [-0.1, 0.012], [-0.135, 0.0], [-0.1, -0.016], [0, -0.016]], [circ(-0.118, -0.002, 0.008, 14).reverse()], 0.006, M.blade, 0.0012); // espiga calada
+    for (let i = 0; i < 12; i++) { const r = add(new THREE.Mesh(new THREE.TorusGeometry(0.0108, 0.0026, 6, 16), i % 3 === 1 ? M.liner : M.grip), -0.014 - i * 0.0067, -0.002); r.rotation.y = Math.PI / 2; r.rotation.x = (i % 2 ? 0.18 : -0.18); } // cordón trenzado
+    add(new THREE.Mesh(new THREE.TorusGeometry(0.006, 0.0022, 8, 16), M.liner), -0.136, 0.0).rotation.y = Math.PI / 2 * 0.0;
   } else if (km === 'garra') {
     const spine = qb([0, 0.006], [0.1, 0.04], [0.165, -0.038], 14), edge = qb([0.15, -0.036], [0.085, -0.002], [0, -0.018], 14);
     add(profileMesh(spine.concat(edge), 0.006, M.blade, 0.0015));
@@ -3664,6 +4032,17 @@ function damageBot(b, dmg, part, wkey, point) {
   if (part === 'head') sfx.head(); else sfx.hit();
   if (b.hp <= 0) killBot(b, wkey, part === 'head');
 }
+/* Anuncio de bajas seguidas (diseño propio): 2 en 4 s = DOBLE BAJA, 3 = TRIPLE BAJA, 4+ = MULTIBAJA, al centro de la pantalla */
+function multiKill() {
+  const now = performance.now(); game.mkN = now - (game.mkLast || 0) < 4000 ? (game.mkN || 1) + 1 : 1; game.mkLast = now;
+  if (game.mkN < 2) return;
+  const n = game.mkN, el = $('mk'), t = n === 2 ? 'DOBLE BAJA' : n === 3 ? 'TRIPLE BAJA' : n === 4 ? 'CUÁDRUPLE BAJA' : 'IMPARABLE';
+  $('mk-t').textContent = t; $('mk-s').textContent = n >= 4 ? '×' + n + ' SEGUIDAS' : '+' + (n * 25) + ' XP';
+  el.className = 't' + Math.min(4, n); void el.offsetWidth; el.classList.add('on');
+  clearTimeout(multiKill.t); multiKill.t = setTimeout(() => el.className = 'hidden', 1750);
+  [0, 90, 180].slice(0, Math.min(3, n)).forEach((d, i) => setTimeout(() => sfx.tone(520 + i * 180 + n * 40, 'triangle', 0.12, 0.22, 1.6), d));
+  game.mkXP = (game.mkXP || 0) + n * 25;
+}
 function killBot(b, wkey, hs) {
   b.alive = false; b.deadT = 0; b.respawnT = 3;
   if (game.bomb && game.bomb.state === 'carried' && game.bomb.carrier === b) { dropBomb(b.pos); feed(b.name, 'soltó la bomba', '', false, false); }
@@ -3671,7 +4050,7 @@ function killBot(b, wkey, hs) {
   game.streak++; game.bestStreak = Math.max(game.bestStreak, game.streak);
   { const wc = WCLASS[(WEAPONS[wkey] || {}).model]; if (wc) game.wk[wc] = (game.wk[wc] || 0) + 1; }
   feed(P.name, WEAPONS[wkey].name, b.name, hs, true);
-  sfx.kill();
+  sfx.kill(); multiKill();
   if (isRounds()) { player.money = Math.min(16000, player.money + WEAPONS[wkey].reward); }
   if (game.mode === 'gungame') {
     game.ggKills++;
@@ -3695,7 +4074,7 @@ function damagePlayer(dmg, from) {
     const el = $('dmgdir'); el.style.transform = `rotate(${-rel}rad)`; el.style.opacity = 1; clearTimeout(damagePlayer.d); damagePlayer.d = setTimeout(() => el.style.opacity = 0, 600);
   }
   if (player.hp <= 0) {
-    player.hp = 0; player.alive = false; game.deaths++; game.streak = 0;
+    player.hp = 0; player.alive = false; game.deaths++; game.streak = 0; game.mkN = 0;
     feed(from ? from.name : '—', WEAPONS.rifle.name, P.name, false, false);
     player.scoped = false;
     if (isRounds()) { /* fin de ronda en el bucle */ }
@@ -3827,7 +4206,7 @@ function startMatch() {
   sfx.init();
   game.mode = P.lobby.mode; game.map = P.lobby.map; game.diff = P.lobby.diff;
   Object.assign(game, { active: true, paused: false, round: 0, us: 0, them: 0, kills: 0, deaths: 0, hs: 0, shots: 0, hits: 0, lossStreak: 0, ggIdx: 0, ggKills: 0, buyOpen: false, phase: 'live',
-    streak: 0, bestStreak: 0, wk: {}, roundsWon: 0, perfect: 0, roundHurt: false });
+    streak: 0, bestStreak: 0, wk: {}, roundsWon: 0, perfect: 0, roundHurt: false, mkN: 0, mkLast: 0, mkXP: 0 });
   buildMap(game.map); applyQuality();
   clearBots(); resetLoadout(); player.money = 800; player.armor = 0; game.bomb = null; if (bombMesh) { gameScene.remove(bombMesh); bombMesh.visible = false; }
   $('lobby').classList.add('hidden'); document.body.classList.add('ingame'); $('hud').classList.remove('hidden'); $('feed').innerHTML = '';
@@ -4006,7 +4385,7 @@ function endMatch(win, reason) {
   if (game.phase === 'over') return;
   game.phase = 'over'; toggleBuy(false);
   if (document.pointerLockElement) document.exitPointerLock();
-  const xp = game.kills * 20 + game.hs * 10 + (win ? 150 : 50);
+  const xp = game.kills * 20 + game.hs * 10 + (win ? 150 : 50) + (game.mkXP || 0);
   const coins = game.kills * 15 + (win ? 200 : 60);
   const mmr = mmrChange(win), rkBefore = rankInfo(P.mmr);
   const s = P.stats;
@@ -4415,7 +4794,7 @@ function renderLobby() {
   applyPriceCfg();
   $('w-coins').textContent = P.coins.toLocaleString('es'); $('w-crates').textContent = totalCrates();
   $('pl-name').textContent = P.name; $('pl-av').textContent = P.name.slice(0, 2).toUpperCase();
-  { const f = cosmById(P.frame) || cosmById('fr_base'), b = cosmById(P.banner) || COSMETICS[0]; $('pl-av').style.borderColor = f.c1; $('pl-av').style.boxShadow = f.mode === 'solid' ? 'none' : `0 0 14px ${f.c1}`; $('plate').style.backgroundImage = `linear-gradient(90deg,rgba(10,13,18,.35),rgba(10,13,18,.75)),${bannerCSS(b)}`; }
+  { const f = cosmById(P.frame) || cosmById('fr_base'), b = cosmById(effBanner(DB.current, P.banner)) || COSMETICS[0]; $('plate').classList.toggle('topbn', b.mode === 'top'); $('pl-av').style.borderColor = f.c1; $('pl-av').style.boxShadow = f.mode === 'solid' ? 'none' : `0 0 14px ${f.c1}`; $('plate').style.backgroundImage = `linear-gradient(90deg,rgba(10,13,18,.35),rgba(10,13,18,.75)),${bannerCSS(b)}`; }
   $('pl-rank').textContent = rankFor(P.mmr); $('pl-rk').innerHTML = pinHTML(DB.current, 50); $('pl-mmr').textContent = P.mmr; $('pl-lvl').textContent = P.level;
   $('pl-xp').style.width = (P.xp / xpNeeded(P.level) * 100) + '%';
   const sk = equippedSkin(); $('eq-name').textContent = skinLabel(sk); $('eq-rar').textContent = sk.rarity; $('eq-rar').style.color = RARITY[sk.rarity].color;
@@ -4456,9 +4835,10 @@ $('nav').addEventListener('click', e => {
   const b = e.target.closest('[data-tab]'); if (!b) return; sfx.init(); sfx.click();
   document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x === b));
   curTab = b.dataset.tab;
-  ['play', 'arsenal', 'shop', 'challenges', 'market', 'clans', 'tourneys', 'profile', 'owner', 'settings'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== b.dataset.tab));
+  ['play', 'arsenal', 'shop', 'challenges', 'market', 'clans', 'tourneys', 'ladder', 'profile', 'owner', 'settings'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== b.dataset.tab));
   if (b.dataset.tab === 'profile') { try { const mp = pubProfile(DB.current); if (mp) $('my-pcard').innerHTML = playerCardHTML(mp); } catch (e) { console.warn('tarjeta', e); } }
   if (b.dataset.tab === 'owner') showOwnTab(ownTab);
+  if (b.dataset.tab === 'ladder') renderLadder();
   renderLobby();
 });
 $('in-name').addEventListener('input', e => { const v = e.target.value.replace(/[^\w\-ñÑáéíóúÁÉÍÓÚ ]/g, '').slice(0, 16).trim(); if (v) { P.name = v; save(); renderLobby(); } });
@@ -4478,7 +4858,7 @@ $('dir-search').addEventListener('input', renderDirectory);
 /* ---------- TIENDA: cada caja con su propio botón de compra y apertura ---------- */
 const allCrates = () => CRATES.concat(DB.customCrates || []);
 const crateById = id => allCrates().find(c => c.id === id);
-function crateItems(c) { return !c ? [] : SKINS.filter(s => s.id !== 'base' && ((c.items || []).includes(s.id) || (s.crate || 'suministro') === c.id)); }
+function crateItems(c) { return !c ? [] : SKINS.filter(s => s.id !== 'base' && ((c.items || []).includes(s.id) || (s.crate || 'suministro') === c.id || ((c.rar || []).includes(s.rarity) && s.crate !== 'obsidiana' && s.crate !== 'torneo'))); }
 const crateN = (id, pr = P) => id === 'suministro' ? (pr.crates || 0) : ((pr.crateInv || {})[id] || 0);
 function addCrate(pr, id, n) { if (!id || id === 'suministro' || !crateById(id)) pr.crates = (pr.crates || 0) + n; else { pr.crateInv = pr.crateInv || {}; pr.crateInv[id] = Math.max(0, (pr.crateInv[id] || 0) + n); } }
 const totalCrates = (pr = P) => (pr.crates || 0) + Object.entries(pr.crateInv || {}).reduce((a, [k, b]) => a + (crateById(k) ? b : 0), 0);
@@ -4514,17 +4894,18 @@ function renderShop() {
       <div class="crate-body"><div class="crate-theme">${esc(c.theme || 'Caja especial')}</div><b class="crate-name">${esc(c.name)}</b>
       <div class="crate-meta">${items.length} objetos${sp ? ` · <span style="color:${RARITY['ESPECIAL'].color}">★ ${sp} ${sp === 1 ? 'especial' : 'especiales'}</span>` : ''}</div>
       ${c.stock ? `<div class="crate-stock"><span>Quedan <b>${fmt(crateLeft(c))}</b> / ${fmt(c.stock)}</span><i><b style="width:${crateLeft(c) / c.stock * 100}%"></b></i></div>` : ''}
-      <div class="crate-acts">${crateLeft(c) > 0 ? `<button class="btn" data-crate-buy="${esc(c.id)}">Comprar · ${fmt(c.price)}</button>` : '<span class="tag" style="background:#3a3a3a">AGOTADA</span>'}${n ? `<button class="btn-red" data-crate-open="${esc(c.id)}">ABRIR</button>` : ''}</div></div></div>`;
+      <div class="crate-acts">${c.reward ? '<span class="tag" style="background:#3b2560">SOLO PREMIO</span>' : crateLeft(c) > 0 ? `<button class="btn" data-crate-buy="${esc(c.id)}">Comprar · ${fmt(c.price)}</button>` : '<span class="tag" style="background:#3a3a3a">AGOTADA</span>'}${n ? `<button class="btn-red" data-crate-open="${esc(c.id)}">ABRIR</button>` : ''}</div></div></div>`;
   }).join('');
   const c = crateById(shopSel), n = crateN(c.id);
   $('shop-detail').innerHTML = `<div class="shop-dh"><div><div class="label">Contenido de</div><h3>${esc(c.name)}</h3><div class="sub" style="margin:4px 0 0">${esc(c.desc || '')}</div></div>
-    <div class="shop-dact"><div class="meta">Tienes <b style="color:#fff">${n}</b> · ${fmt(P.coins)} créditos${c.stock ? ` · Quedan <b style="color:#fff">${fmt(crateLeft(c))}</b> de ${fmt(c.stock)} cajas` : ''}</div><div class="row" style="margin:6px 0 0;justify-content:flex-end"><button class="btn" data-crate-buy="${esc(c.id)}">Comprar · ${fmt(c.price)}</button><button class="btn" data-crate-buy5="${esc(c.id)}">×5 · ${fmt(c.price * 5)}</button>${n ? `<button class="btn-red" data-crate-open="${esc(c.id)}" style="padding:10px 20px">ABRIR ${esc(c.name.toUpperCase())}</button>` : ''}</div></div></div>
+    <div class="shop-dact"><div class="meta">Tienes <b style="color:#fff">${n}</b> · ${fmt(P.coins)} créditos${c.stock ? ` · Quedan <b style="color:#fff">${fmt(crateLeft(c))}</b> de ${fmt(c.stock)} cajas` : ''}</div><div class="row" style="margin:6px 0 0;justify-content:flex-end">${c.reward ? '<span class="tag" style="background:#3b2560">SOLO PREMIO DE LA CLASIFICACIÓN</span>' : `<button class="btn" data-crate-buy="${esc(c.id)}">Comprar · ${fmt(c.price)}</button><button class="btn" data-crate-buy5="${esc(c.id)}">×5 · ${fmt(c.price * 5)}</button>`}${n ? `<button class="btn-red" data-crate-open="${esc(c.id)}" style="padding:10px 20px">ABRIR ${esc(c.name.toUpperCase())}</button>` : ''}</div></div></div>
     ${crateOdds(c).map(([r, pct, list]) => `<div class="odds"><span style="color:${RARITY[r].color}">${RARITY[r].star ? '★ ' : ''}${r}</span><i><b style="width:${Math.max(2, pct)}%;background:${RARITY[r].color}"></b></i><span>${pct < 1 ? pct.toFixed(2) : pct.toFixed(1)} %</span></div>
       <div class="cards shop-cards">${list.map(s => skinCard(s)).join('')}</div>`).join('') || '<div class="meta" style="color:#777">Esta caja aún no tiene objetos. El dueño puede añadirlos en PERFIL › Panel de dueño › Cajas.</div>'}`;
 }
 const crateLeft = c => c.stock ? Math.max(0, c.stock - ((DB.crateSold || {})[c.id] || 0)) : Infinity;
 function buyCrate(id, qty = 1) {
   const c = crateById(id); if (!c) return;
+  if (c.reward) return toast(c.name + ' no se vende: es un premio de la clasificación');
   if (crateLeft(c) <= 0) return toast(c.name + ' está agotada');
   if (crateLeft(c) < qty) return toast('Solo quedan ' + crateLeft(c) + ' cajas');
   const cost = c.price * qty; if (P.coins < cost) return toast('Necesitas ' + fmt(cost) + ' créditos');
@@ -4600,6 +4981,9 @@ const BADGES = [
   { id: 'finalist',    icon: '✧', name: 'Finalista',      desc: 'Llega a la final de un torneo' },
   { id: 'competitor',  icon: '☆', name: 'Competidor',     desc: 'Participa en un torneo hasta el final' },
   { id: 'elite',       icon: '▲', name: 'Élite',          desc: 'Alcanza el rango Élite (5880 MMR)' },
+  { id: 'best50',      icon: 'L', name: 'Los mejores 50', desc: 'Termina un mes entre los puestos 11 y 50 de la clasificación' },
+  { id: 'top100',      icon: 'C', name: 'Top 100 del servidor', desc: 'Termina un mes entre los puestos 51 y 100 de la clasificación' },
+  { id: 'season_top',  icon: '♔', name: 'Podio mensual', desc: 'Termina un mes en el top 3 de la clasificación' },
   { id: 'mvp',         icon: '✪', name: 'MVP',            desc: 'Otorgada por el dueño' },
   // Nuevas
   { id: 'streak5',     icon: '✹', name: 'Imparable',      desc: 'Racha de 5 bajas sin morir' },
@@ -4638,7 +5022,7 @@ const nameOf = k => k && k.startsWith('npc:') ? k.slice(4) : (DB.accounts[k] ? D
 const profOf = k => k === DB.current ? P : !DB.accounts[k] ? null : cloud.on ? mergeProfile(DB.accounts[k].profile) : (DB.accounts[k].profile = mergeProfile(DB.accounts[k].profile));
 const isOwner = () => acct() && (acct().role === 'DUEÑO' || acct().role === 'ADMIN');
 const fmt = n => Math.round(n).toLocaleString('es');
-function flash(id, text, ok) { const m = $(id); m.textContent = text; m.className = 'msg' + (ok ? ' ok' : ''); clearTimeout(m._t); m._t = setTimeout(() => m.classList.add('hidden'), 4000); }
+function flash(id, text, ok) { const m = $(id); m.textContent = text; m.className = 'msg' + (ok ? ' ok' : ''); clearTimeout(m._t); m._t = setTimeout(() => m.classList.add('hidden'), id === 'au-msg' ? 15000 : 4000); }
 
 function mintSkin(prof, id) {
   const o = { uid: uid(), id }; prof.skins.push(o); DB.minted[id] = (DB.minted[id] || 0) + 1; return o;
@@ -4701,7 +5085,7 @@ function enterAccount(key) {
   DB.current = key; P = mergeProfile(acct().profile); P.name = acct().user;
   if (acct().role === 'DUEÑO') giveBadge(P, 'founder');
   applyLevelRewards(); checkBadges(P); save();
-  $('auth').classList.add('hidden'); refreshLobbyOperator(); renderLobby();
+  $('auth').classList.add('hidden'); refreshLobbyOperator(); renderLobby(); if (!cloud.on) setTimeout(runSeasonCheck, 500);
 }
 function authTab(reg) {
   $('au-tab-login').classList.toggle('on', !reg); $('au-tab-reg').classList.toggle('on', reg);
@@ -4709,8 +5093,10 @@ function authTab(reg) {
 }
 $('au-tab-login').onclick = () => authTab(false);
 $('au-tab-reg').onclick = () => authTab(true);
+$('au-forgot').onclick = () => { if (cloud.on) cloudForgot(); else flash('au-msg', 'En modo local no hay recuperación por correo.'); };
+function authBusy(on) { document.querySelectorAll('#au-login button[type=submit],#au-reg button[type=submit]').forEach(b => { if (!b.dataset.t) b.dataset.t = b.textContent; b.disabled = !!on; b.textContent = on ? 'CONECTANDO…' : b.dataset.t; b.style.opacity = on ? .6 : 1; }); }
 $('au-login').onsubmit = async e => {
-  e.preventDefault(); if (cloud.on) return cloudLogin();
+  e.preventDefault(); if (cloud.on) { authBusy(true); try { await cloudLogin(); } finally { setTimeout(() => authBusy(false), 400); } return; }
   const id = $('au-l-id').value.trim().toLowerCase(), pw = $('au-l-pw').value;
   const key = Object.keys(DB.accounts).find(k => !DB.accounts[k].guest && (k === id || (DB.accounts[k].email || '').toLowerCase() === id));
   if (!key) return flash('au-msg', 'No existe esa cuenta. Revisa el nombre o crea una nueva.');
@@ -4719,7 +5105,7 @@ $('au-login').onsubmit = async e => {
   $('au-l-pw').value = ''; sfx.init(); enterAccount(key);
 };
 $('au-reg').onsubmit = async e => {
-  e.preventDefault(); if (cloud.on) return cloudRegister();
+  e.preventDefault(); if (cloud.on) { authBusy(true); try { await cloudRegister(); } finally { setTimeout(() => authBusy(false), 400); } return; }
   const mail = $('au-r-mail').value.trim().toLowerCase(), user = $('au-r-user').value.trim(), pw = $('au-r-pw').value;
   if (!/^[\w\-ñÑ]{3,16}$/.test(user)) return flash('au-msg', 'El nombre debe tener 3–16 letras, números, _ o -.');
   const key = user.toLowerCase();
@@ -4842,6 +5228,73 @@ document.addEventListener('click', e => {
   });
 });
 
+
+/* ---------- Torneos 1 vs 1 (máx. 16, eliminación directa) ---------- */
+const T1_MAX = 16;
+const T1_ROUND = n => ({ 16: 'Octavos', 8: 'Cuartos', 4: 'Semifinal', 2: 'Final' }[n] || 'Ronda');
+function t1Seed(t) {
+  const ps = t.participants.slice().sort(() => Math.random() - 0.5); let size = 2; while (size < ps.length) size *= 2;
+  while (ps.length < size) ps.push(null); // huecos = pase directo
+  const r0 = []; for (let i = 0; i < size; i += 2) r0.push({ a: ps[i], b: ps[i + 1], w: null });
+  t.rounds = [r0]; t.status = 'EN CURSO'; t.started = Date.now(); t1Advance(t);
+}
+function t1Advance(t) {
+  for (let r = 0; r < t.rounds.length; r++) {
+    const R = t.rounds[r];
+    R.forEach(m => { if (!m.w && (m.a && !m.b)) m.w = m.a; if (!m.w && (!m.a && m.b)) m.w = m.b; });
+    if (R.length === 1) { if (R[0].w) t1Finish(t); return; }
+    if (R.every(m => m.w || (!m.a && !m.b)) && !t.rounds[r + 1]) { const N = []; for (let i = 0; i < R.length; i += 2) N.push({ a: R[i].w || null, b: R[i + 1].w || null, w: null }); t.rounds.push(N); }
+  }
+}
+function t1Finish(t) {
+  if (t.status === 'FINALIZADO') return;
+  const F = t.rounds[t.rounds.length - 1][0], win = F.w, fin = F.a === win ? F.b : F.a;
+  t.status = 'FINALIZADO'; t.winner = win; t.finalist = fin; t.ended = Date.now();
+  if (t.prize > 0) payTo(win, t.prize);
+  const tc = trophyCfg(), mk = tier => ({ id: t.id + ':' + tier, tid: t.id, tname: t.name + ' · 1 vs 1', tier, date: t.ended, official: !!t.official });
+  grant(win, { badge: 'champion', trophy: mk('campeon') });
+  if (fin) grant(fin, { badge: 'finalist', trophy: mk('finalista'), coins: tc.finalista.coins || 0 });
+  t.participants.filter(k => k !== win && k !== fin).forEach(k => grant(k, { badge: 'competitor', trophy: mk('participante'), coins: tc.participante.coins || 0 }));
+}
+function renderT1() {
+  if (!$('t1-list')) return;
+  $('t1-create').style.display = isOwner() ? '' : 'none';
+  if (isOwner() && !$('t1-map').options.length) $('t1-map').innerHTML = Object.keys(MAPS).map(k => `<option value="${k}">${esc(MAPS[k].name)}</option>`).join('');
+  const me = meKey(), dt = v => v ? new Date(v).toLocaleString('es', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
+  $('t1-list').innerHTML = DB.tournaments.filter(t => t.type === '1v1').map(t => {
+    const inIt = t.participants.includes(me), left = T1_MAX - t.participants.length, own = isOwner();
+    const nm = k => k ? `<span data-pp="${esc(k)}" class="pp">${esc(nameOf(k))}</span>` : '<i class="meta">pase directo</i>';
+    const bracket = t.rounds ? `<div class="t1-br">${t.rounds.map((R, ri) => `<div class="t1-col"><div class="t1-rt">${T1_ROUND(R.length * 2)}</div>${R.map((m, mi) => `<div class="t1-m">${['a', 'b'].map(sd => `<div class="t1-p ${m.w && m[sd] === m.w ? 'w' : m.w ? 'l' : ''}">${nm(m[sd])}${own && t.status === 'EN CURSO' && !m.w && m.a && m.b ? `<button class="btn t1-win" data-t1w="${t.id}:${ri}:${mi}:${sd}">Gana</button>` : ''}</div>`).join('')}</div>`).join('')}</div>`).join('')}</div>` : '';
+    return `<div class="card t1-card" style="margin:0"><div class="row" style="justify-content:space-between;margin:0;align-items:flex-start"><div>
+        <b style="font-size:17px">${esc(t.name)}</b> <span class="tag" style="background:var(--red)">1 VS 1</span> <span class="tag" style="border:1px solid var(--line)">${t.status}</span>
+        <div class="meta" style="font-size:12px;margin-top:4px">${esc((MAPS[t.map] || {}).name || t.map)} · al mejor de ${t.bo} · premio <b style="color:#fff">${fmt(t.prize)}</b> créditos · ${dt(t.start)} → ${dt(t.end)}</div>
+        <div class="t1-slots"><i style="width:${t.participants.length / T1_MAX * 100}%"></i></div><div class="meta" style="font-size:12px">${t.participants.length}/${T1_MAX} inscritos · ${t.status === 'ABIERTO' ? (left ? `quedan <b style="color:#fff">${left}</b> cupos` : 'lleno') : t.winner ? '🏆 Campeón: ' + nameOf(t.winner) : 'en juego'}</div>
+        ${t.status === 'ABIERTO' && t.participants.length ? `<div class="meta" style="font-size:11px;margin-top:4px">${t.participants.map(k => esc(nameOf(k))).join(' · ')}</div>` : ''}</div>
+      <div class="row" style="margin:0;gap:6px">${t.status === 'ABIERTO' ? (inIt ? `<button class="btn" data-t1="leave:${t.id}">Salir</button>` : left > 0 && !(DB.accounts[me] || {}).guest ? `<button class="btn-red" data-t1="join:${t.id}">Inscribirme</button>` : '') : ''}
+        ${own && t.status === 'ABIERTO' && t.participants.length >= 2 ? `<button class="btn" data-t1="start:${t.id}">Iniciar</button>` : ''}${own && t.status !== 'EN CURSO' ? `<button class="btn" data-t1="del:${t.id}">Eliminar</button>` : ''}</div></div>${bracket}</div>`;
+  }).join('') || '<div class="meta" style="color:#777">No hay torneos 1 vs 1 publicados.</div>';
+}
+$('t1-go').onclick = () => {
+  const name = $('t1-name').value.trim(), prize = Math.max(0, Math.round(+$('t1-prize').value || 0)), start = $('t1-start').value ? new Date($('t1-start').value).getTime() : Date.now(), end = $('t1-end').value ? new Date($('t1-end').value).getTime() : 0;
+  if (name.length < 3) return flash('tr-msg', 'Ponle un nombre al torneo.');
+  if (end && end <= start) return flash('tr-msg', 'La fecha de cierre debe ser posterior al inicio.');
+  commit(() => { if (!isOwner()) return flash('tr-msg', 'Solo el dueño crea torneos 1 vs 1.');
+    DB.tournaments.unshift({ id: uid(), type: '1v1', name, prize, map: $('t1-map').value, bo: +$('t1-bo').value || 3, start, end, creator: meKey(), official: true, participants: [], status: 'ABIERTO', winner: null, created: Date.now() });
+    flash('tr-msg', 'Torneo 1 vs 1 publicado.', true); });
+  $('t1-name').value = '';
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-t1],[data-t1w]'); if (!b) return;
+  if (b.dataset.t1w) { const [id, ri, mi, sd] = b.dataset.t1w.split(':'); return commit(() => { if (!isOwner()) return; const t = DB.tournaments.find(x => x.id === id); if (!t || t.status !== 'EN CURSO') return; const m = t.rounds[+ri][+mi]; if (m.w) return; m.w = m[sd]; t1Advance(t); if (t.status === 'FINALIZADO') flash('tr-msg', '🏆 Campeón de ' + t.name + ': ' + nameOf(t.winner), true); }); }
+  const [act, id] = b.dataset.t1.split(':');
+  commit(() => {
+    const t = DB.tournaments.find(x => x.id === id); if (!t) return; const me = meKey();
+    if (act === 'join' && t.status === 'ABIERTO' && !t.participants.includes(me) && t.participants.length < T1_MAX && !(DB.accounts[me] || {}).guest) { t.participants.push(me); flash('tr-msg', 'Inscrito en ' + t.name, true); if (t.participants.length >= T1_MAX) t1Seed(t); }
+    if (act === 'leave' && t.status === 'ABIERTO') t.participants = t.participants.filter(k => k !== me);
+    if (act === 'start' && isOwner() && t.status === 'ABIERTO' && t.participants.length >= 2) t1Seed(t);
+    if (act === 'del' && isOwner() && t.status !== 'EN CURSO') DB.tournaments = DB.tournaments.filter(x => x !== t);
+  });
+});
 /* ---------- Torneos ---------- */
 $('tr-create').onclick = () => commit(() => {
   const name = $('tr-name').value.trim(), prize = Math.round(+$('tr-prize').value);
@@ -4926,7 +5379,7 @@ $('adm-set-role').onclick = () => setRole(admTarget(), $('adm-role').value);
 
 let ownTab = 'dash';
 const OWN_SECTIONS = [['dash', '◉', 'Resumen'], ['rew', '◆', 'Regalar'], ['econ', '¤', 'Economía'], ['price', '%', 'Precios y comisiones'], ['skin', '◈', 'Crear skin'], ['crate', '▤', 'Cajas'],
-  ['wpn', '✚', 'Armas'], ['cosm', '▭', 'Banners y marcos'], ['chal', '☑', 'Retos, insignias y trofeos'], ['modes', '◎', 'Modos y mapas'], ['tour', '♜', 'Torneos y clanes'], ['rank', '▲', 'Rangos MMR'], ['users', '☰', 'Jugadores']];
+  ['wpn', '✚', 'Armas'], ['cosm', '▭', 'Banners y marcos'], ['chal', '☑', 'Retos, insignias y trofeos'], ['modes', '◎', 'Modos y mapas'], ['tour', '♜', 'Torneos y clanes'], ['rank', '▲', 'Rangos MMR'], ['season', '♔', 'Premios mensuales'], ['users', '☰', 'Jugadores']];
 // Coloca el panel de dueño en su propia pestaña con menú lateral (todas las secciones existentes se conservan)
 function mountOwnerHQ() {
   if (mountOwnerHQ.done || !$('own-main')) return; mountOwnerHQ.done = true;
@@ -4961,6 +5414,7 @@ function renderOwnExtra() {
   if (ownTab === 'rank') { fillUserSel('rk-user');
     $('rk-table').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(t => { const r = rankInfo(t * 840); return `<button class="rk-row" data-rkmmr="${t * 840}">${rankSVG(t * 840 + 6 * 120, 54)}<span><b style="color:${r.c1}">${r.name}</b><small>${t * 840}–${t * 840 + 839} MMR</small></span></button>`; }).join('') +
       `<button class="rk-row" data-rkmmr="${RANK_ELITE.min}">${rankSVG(RANK_ELITE.min + 100, 54)}<span><b style="color:${RANK_ELITE.c1}">Élite</b><small>${RANK_ELITE.min}+ MMR · puesto Top</small></span></button>`; }
+  if (ownTab === 'season') renderSeasonOwner();
   if (ownTab === 'price') { const pc = DB.priceCfg || {};
     $('pr-list').innerHTML = allCrates().map(c => `<label class="pr-it"><span class="crate-art" style="background-image:url(${crateArt(c)})"></span><b>${esc(c.name)}</b><input class="inp" type="number" min="0" max="1000000" data-price="${esc(c.id)}" value="${pc[c.id] != null ? pc[c.id] : (c.basePrice != null ? c.basePrice : c.price)}" style="margin:0"></label>`).join('');
     if (!$('fee-slot').querySelector('.fee-tbl')) { const d = $('econ-box').querySelector('details.fee-ed'); if (d) { d.open = true; } } }
@@ -5333,7 +5787,7 @@ function claimChallenge(id) {
   sfx.click(); toast('Reto completado: ' + c.name + ' · ' + rewardText(r));
 }
 // Nivel de cada insignia: 1 = blanca (básica) · 2 = roja · 3 = élite (negra y roja con brillo)
-const BADGE_TIER = { founder: 3, champion: 3, finalist: 2, competitor: 1, elite: 3, legend: 3, streak10: 3, mvp: 3, special: 3,
+const BADGE_TIER = { season_top: 3, best50: 2, top100: 1, founder: 3, champion: 3, finalist: 2, competitor: 1, elite: 3, legend: 3, streak10: 3, mvp: 3, special: 3,
   rank_teniente: 2, rank_comandante: 3, centurion: 2, headhunter: 2, winner: 2, flawless: 2, sniper50: 2, spray100: 2, veteran: 2, traveler: 2, level20: 2, tycoon: 2, challenger: 2, knife25: 2, crates10: 2 };
 const TIER_NAME = { 1: 'BÁSICA', 2: 'AVANZADA', 3: 'ÉLITE' };
 const badgeTier = b => BADGE_TIER[b.id] || (b.custom || (DB.customBadges || []).includes(b) ? 2 : 1);
@@ -5347,25 +5801,55 @@ function badgeProgress(pr, id) {
   return P2 ? [Math.min(P2[0] || 0, P2[1]), P2[1]] : null;
 }
 // Medallón hexagonal de insignia: Básica = plata, Avanzada = bronce, Élite = oro con laureles y resplandor
+/* Logros: medallas de metal negro con detalles dorados y formas geométricas (diseño propio).
+   Forma por categoría: torneos/clasificación = alas · dominio de armas = triángulo, engranaje o placa en X · progreso = estrella */
+const MEDAL_SHAPE = { champion: 'wings', finalist: 'wings', competitor: 'wings', season_top: 'wings', best50: 'wings', top100: 'wings', mvp: 'wings', clan: 'wings', founder: 'wings',
+  sniper50: 'tri', shotgun30: 'tri', pistol30: 'tri', spray100: 'tri', knife1: 'tri', knife25: 'tri', headhunter: 'tri', sharp: 'tri',
+  centurion: 'gear', veteran: 'gear', legend: 'gear', collector: 'gear', crates10: 'gear', tycoon: 'gear', traveler: 'gear',
+  streak5: 'xplate', streak10: 'xplate', flawless: 'xplate', perfect: 'xplate', first_blood: 'xplate', winner: 'xplate',
+  elite: 'star', level20: 'star', challenger: 'star', rank_teniente: 'star', rank_comandante: 'star', special: 'star' };
+function medalShape(b) { if (MEDAL_SHAPE[b.id]) return MEDAL_SHAPE[b.id]; let h = 0; for (const c of String(b.id)) h = (h * 31 + c.charCodeAt(0)) | 0; return ['star', 'wings', 'tri', 'gear', 'xplate'][Math.abs(h) % 5]; }
 function badgeMedal(b, size = 52) {
-  const t = badgeTier(b), pal = [null, METAL.silver, METAL.bronze, METAL.gold][t] || METAL.silver, id = artId('bd'); // plata · bronce · oro
-  const enamel = [null, ['#2d323a', '#0b0d10'], ['#3b2413', '#0e0804'], ['#4a3405', '#0d0900']][t] || ['#2d323a', '#0b0d10'];
-  const hex = r => { let d = ''; for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + i * Math.PI / 3; d += (i ? 'L' : 'M') + (50 + Math.cos(a) * r).toFixed(2) + ' ' + (52 + Math.sin(a) * r * 1.04).toFixed(2); } return d + 'Z'; };
-  let art = '';
-  art += haloArt(50, 52, 50, ['', '#cfe0ff', '#ff8a3a', '#ffc21a'][t], [0, 0.35, 0.7, 1.1][t], t === 3 ? 22 : 14, t === 3 ? [[13, 22, 3.4], [88, 80, 2.6]] : t === 2 ? [[87, 24, 2.4]] : []);
-  if (t >= 2) art += laurelArt(50, 53, 41, id + 'm', id + 'd', { leaves: t === 3 ? 7 : 4, from: 0.5, to: t === 3 ? 2.35 : 1.45, size: 13, berries: t === 3, tie: true });
-  art += `<path d="${hex(42)}" fill="#000" opacity=".5" transform="translate(0 2.5)"/><path d="${hex(42)}" fill="url(#${id}m)" stroke="rgba(0,0,0,.75)" stroke-width="1.2" stroke-linejoin="round"/>
-    <path d="${hex(37)}" fill="url(#${id}d)" opacity=".6"/><path d="${hex(33)}" fill="url(#${id}e)" stroke="rgba(0,0,0,.85)" stroke-width="1.2" stroke-linejoin="round"/>
-    <path d="${hex(29.5)}" fill="none" stroke="url(#${id}m)" stroke-opacity=".55" stroke-width=".8"/>`;
-  if (t >= 2) for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + i * Math.PI / 3; art += `<circle cx="${(50 + Math.cos(a) * 39.5).toFixed(1)}" cy="${(52 + Math.sin(a) * 41).toFixed(1)}" r="1.5" fill="url(#${id}d)" stroke="#fff" stroke-opacity=".4" stroke-width=".4"/>`; }
-  art += `<text x="50" y="66.5" text-anchor="middle" font-size="38" font-family="'Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',sans-serif" font-weight="700" fill="${['', '#f1f4f8', '#ffd3a8', '#fff0c0'][t]}" stroke="rgba(0,0,0,.7)" stroke-width="1.4" paint-order="stroke" filter="url(#${id}f)">${esc(b.icon)}</text>
-    <path d="M50 20.5L77.5 36.5V44Q50 34 22.5 44V36.5Z" fill="url(#${id}s)"/>`;
-  if (t === 3) art += bevelStar(50, 7, 5.5, id + 'm', id + 'd');
-  return `<svg class="badge-svg" viewBox="0 0 100 100" width="${size}" height="${size}"><defs>${mGrad(id + 'm', pal, 1, 1)}${mGrad(id + 'v', pal, 0, 1)}${mGrad(id + 'd', [pal[2], pal[4], pal[4], pal[2], pal[4]], 0, 1)}
-    <radialGradient id="${id}e" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="${enamel[0]}"/><stop offset="1" stop-color="${enamel[1]}"/></radialGradient>
-    <radialGradient id="${id}a" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f2b233" stop-opacity=".55"/><stop offset="1" stop-color="#f2b233" stop-opacity="0"/></radialGradient>
-    <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <filter id="${id}f" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="${['', '#ffffff', '#ff9a4a', '#f2b233'][t]}" flood-opacity=".55"/></filter></defs>${art}</svg>`;
+  const t = badgeTier(b), id = artId('bd'), sh = medalShape(b);
+  const gold = ['', '#c9a640', '#e8b830', '#ffd24a'][t], goldHi = ['', '#efe0a8', '#ffe58a', '#fff2b8'][t], goldLo = ['', '#6e5718', '#8a6410', '#9a6a08'][t];
+  const glow = [0, 0, 0.35, 0.75][t];
+  const defs = `<linearGradient id="${id}k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b6068"/><stop offset=".45" stop-color="#25282d"/><stop offset=".7" stop-color="#3a3e45"/><stop offset="1" stop-color="#101215"/></linearGradient>
+    <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${goldHi}"/><stop offset=".5" stop-color="${gold}"/><stop offset="1" stop-color="${goldLo}"/></linearGradient>
+    <radialGradient id="${id}c" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#2a2d33"/><stop offset="1" stop-color="#060708"/></radialGradient>
+    <pattern id="${id}h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="5" height="5" fill="none"/><path d="M0 0V5" stroke="${gold}" stroke-opacity=".28" stroke-width="1.2"/></pattern>
+    <pattern id="${id}t" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="none"/><path d="M1 3H5M3 1V5" stroke="#000" stroke-opacity=".5" stroke-width="1"/></pattern>
+    <filter id="${id}f" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.4" flood-color="#000" flood-opacity=".8"/>${glow ? `<feDropShadow dx="0" dy="0" stdDeviation="2.5" flood-color="${gold}" flood-opacity="${glow}"/>` : ''}</filter>`;
+  const K = `url(#${id}k)`, G = `url(#${id}g)`, S = 'stroke="#050505" stroke-width="1.4" stroke-linejoin="round"';
+  const scratch = d => `<path d="${d}" fill="url(#${id}h)"/>`;
+  let a = '';
+  if (sh === 'star') {
+    const sq = 'M50 6L94 50L50 94L6 50Z';
+    a += `<path d="${sq}" fill="${K}" ${S}/><path d="M50 14L86 50L50 86L14 50Z" fill="none" stroke="#7b8088" stroke-opacity=".6"/>`;
+    a += `<path d="M50 18L58 42L82 50L58 58L50 82L42 58L18 50L42 42Z" fill="url(#${id}c)" ${S}/>${scratch('M50 18L58 42L82 50L58 58L50 82L42 58L18 50L42 42Z')}`;
+    [[50, 10], [90, 50], [50, 90], [10, 50]].forEach(([x, y]) => a += `<circle cx="${x}" cy="${y}" r="${3 + t * 0.6}" fill="${G}" stroke="#050505"/>`);
+    if (t >= 2) a += `<path d="M50 24L55 45L76 50L55 55L50 76L45 55L24 50L45 45Z" fill="none" stroke="${G}" stroke-width="1.6"/>`;
+  } else if (sh === 'wings') {
+    const wing = sd => { let d = ''; for (let i = 0; i < 5; i++) { const y = 30 + i * 8, x0 = 50 + sd * 10, x1 = 50 + sd * (44 - i * 5); d += `<path d="M${x0} ${y + 6}L${x1} ${y - 6 + i}L${x1 - sd * 4} ${y + 3}L${x0} ${y + 12}Z" fill="${i % 2 ? K : G}" ${S}/>`; } return d; };
+    a += wing(-1) + wing(1);
+    a += `<path d="M50 14L70 24V54Q70 76 50 88Q30 76 30 54V24Z" fill="${K}" ${S}/><path d="M50 22L63 29V53Q63 69 50 79Q37 69 37 53V29Z" fill="url(#${id}c)" stroke="${G}" stroke-width="1.6"/>${scratch('M50 22L63 29V53Q63 69 50 79Q37 69 37 53V29Z')}`;
+    a += `<path d="M40 10L50 4L60 10L56 14H44Z" fill="${G}" ${S}/>`;
+  } else if (sh === 'tri') {
+    let hx = ''; for (let i = 0; i < 6; i++) { const an = -Math.PI / 2 + i * Math.PI / 3; hx += (i ? 'L' : 'M') + (50 + Math.cos(an) * 46).toFixed(1) + ' ' + (50 + Math.sin(an) * 46).toFixed(1); } hx += 'Z';
+    a += `<path d="${hx}" fill="none" stroke="${K}" stroke-width="7"/><path d="${hx}" fill="none" stroke="#050505" stroke-width="1"/>`;
+    a += `<path d="M14 28H86L50 90Z" fill="${K}" ${S}/><path d="M24 34H76L50 80Z" fill="url(#${id}c)"/>${scratch('M14 28H86L50 90Z')}`;
+    a += `<path d="M14 28H86L82 34H18Z" fill="${G}" ${S}/><path d="M50 90L46 82H54Z" fill="${G}"/><path d="M38 12H62L58 20H42Z" fill="${G}" ${S}/>`;
+  } else if (sh === 'gear') {
+    let gd = ''; const n = 16; for (let i = 0; i < n; i++) { const a0 = i / n * Math.PI * 2, a1 = (i + 0.5) / n * Math.PI * 2, r0 = 46, r1 = 38; const p = (an, r) => (50 + Math.cos(an) * r).toFixed(1) + ' ' + (50 + Math.sin(an) * r).toFixed(1);
+      gd += (i ? 'L' : 'M') + p(a0 - 0.08, r1) + 'L' + p(a0, r0) + 'L' + p(a1 - 0.14, r0) + 'L' + p(a1 - 0.06, r1); } gd += 'Z';
+    a += `<path d="${gd}" fill="${G}" ${S}/>${scratch(gd)}<circle cx="50" cy="50" r="33" fill="${K}" ${S}/><circle cx="50" cy="50" r="24" fill="url(#${id}c)" stroke="${G}" stroke-width="3"/>`;
+    a += `<path d="M50 30A20 20 0 0 1 70 50" fill="none" stroke="${G}" stroke-width="4" stroke-linecap="round"/><path d="M50 70A20 20 0 0 1 30 50" fill="none" stroke="${G}" stroke-width="4" stroke-linecap="round"/>`;
+  } else {
+    const arm = (r) => `<g transform="rotate(${r} 50 50)"><path d="M6 14L22 6L36 20L28 30Z" fill="${G}" ${S}/></g>`;
+    a += [0, 90, 180, 270].map(arm).join('');
+    a += `<circle cx="50" cy="50" r="34" fill="${K}" ${S}/><circle cx="50" cy="50" r="26" fill="url(#${id}c)"/><circle cx="50" cy="50" r="26" fill="url(#${id}t)"/><circle cx="50" cy="50" r="26" fill="none" stroke="#7b8088" stroke-opacity=".7" stroke-width="1.5"/>`;
+  }
+  a += `<text x="50" y="${sh === 'tri' ? 58 : sh === 'wings' ? 60 : 62}" text-anchor="middle" font-size="${sh === 'tri' ? 22 : 26}" font-family="'Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',sans-serif" font-weight="700" fill="${G}" stroke="#000" stroke-width="1" paint-order="stroke">${esc(b.icon || '★')}</text>`;
+  return `<svg class="badge-svg" viewBox="0 0 100 100" width="${size}" height="${size}"><defs>${defs}</defs><g filter="url(#${id}f)">${a}</g></svg>`;
 }
 function badgeCard(b, pr = P) {
   const got = (pr.badges || []).includes(b.id), t = badgeTier(b), pg = !got && pr === P ? badgeProgress(pr, b.id) : null;
@@ -5483,7 +5967,7 @@ function pubProfile(k) {
   const st = { kills: 0, deaths: 0, hs: 0, wins: 0, losses: 0, matches: 0, shots: 0, hits: 0, bestStreak: 0, ...(pr.stats || {}) };
   return { key: k, user: a.user, role: a.role || 'JUGADOR', guest: !!a.guest, level: pr.level || 1, mmr: pr.mmr || 1000, suit: pr.suit || 'sombra', badge: pr.badge || null,
     badges: pr.badges || [], stats: st, loadout: pr.loadout || (pr.skins ? loadoutOf(pr) : {}), skinsCount: pr.skinsCount != null ? pr.skinsCount : (pr.skins || []).length,
-    clan: DB.clans.find(c => c.members.includes(k)), banner: pr.banner || 'bn_base', frame: pr.frame || 'fr_base', trophies: pr.trophies || [], showcase: pr.showcase || [] };
+    clan: DB.clans.find(c => c.members.includes(k)), banner: effBanner(k, pr.banner), frame: pr.frame || 'fr_base', trophies: pr.trophies || [], showcase: pr.showcase || [] };
 }
 const ppLink = k => !k || String(k).startsWith('npc:') || !DB.accounts[k] ? esc(nameOf(k)) : `<a class="pp" data-pp="${esc(k)}">${esc(nameOf(k))}</a>`;
 function showProfile(k) {
@@ -5584,8 +6068,8 @@ function playerCardHTML(p, compact = false) {
   const tr = ((p.showcase || []).map(id => (p.trophies || []).find(t => t.id === id)).filter(Boolean)).concat((p.trophies || []).slice().sort((a, b) => TROPHY_ORDER.indexOf(a.tier) - TROPHY_ORDER.indexOf(b.tier))).filter((t, i, a) => a.indexOf(t) === i).slice(0, 3);
   const wr = s.matches ? Math.round(s.wins / s.matches * 100) : 0;
   const stat = (l, v, hi) => `<div class="pcx-st${hi ? ' hi' : ''}"><b>${v}</b><span>${l}</span></div>`;
-  return `<div class="pcx${compact ? ' sm' : ''}" style="--bn:${bannerCSS(cosmById(p.banner)).replace(/"/g, "'")}">
-    <div class="pcx-top"><span class="pcx-lg">${logo ? `<img src="${logo}" alt="">` : ''}TACTICAL STRIKES NB</span><span class="pcx-reg">LATAM · T1</span></div>
+  return `<div class="pcx${compact ? ' sm' : ''}${String(p.banner).startsWith('top_') ? ' topbn' : ''}" style="--bn:${bannerCSS(cosmById(p.banner)).replace(/"/g, "'")}">
+    ${String(p.banner).startsWith('top_') ? `<div class="pcx-plq" style="background-image:${topPlaqueURL(+String(p.banner).slice(4)).replace(/"/g, "'")}"></div>` : ''}<div class="pcx-top"><span class="pcx-lg">${logo ? `<img src="${logo}" alt="">` : ''}TACTICAL STRIKES NB</span><span class="pcx-reg">LATAM · T1</span></div>
     <div class="pcx-id">
       ${framed(cosmById(p.frame), `<div class="frm-in">${esc(p.user.slice(0, 2).toUpperCase())}</div>`, compact ? 52 : 64)}
       <div class="pcx-nm"><div class="n">${p.clan ? `<em>[${esc(p.clan.tag)}]</em> ` : ''}${esc(p.user)}</div>
@@ -5628,14 +6112,16 @@ document.addEventListener('click', e => { const t = e.target.closest('[data-pp]'
 
 /* ---------- Trofeos de torneo (diseño propio en SVG) ---------- */
 const TROPHY_DEF = {
+  pin:          { name: 'Trofeo PIN',   color: '#f2b233', coins: 0,   desc: 'Otorgado por el creador del juego' },
   campeon:      { name: 'Campeón',      color: '#ffd24a', coins: 0,   desc: 'Ganó el torneo' },
   finalista:    { name: 'Finalista',    color: '#cfd6df', coins: 500, desc: 'Llegó a la final' },
   participante: { name: 'Participante', color: '#d08a4e', coins: 100, desc: 'Compitió hasta el final' }
 };
-const TROPHY_ORDER = ['campeon', 'finalista', 'participante'];
+const TROPHY_ORDER = ['pin', 'campeon', 'finalista', 'participante'];
 function trophyCfg() { const c = DB.trophyCfg || {}; const o = {}; TROPHY_ORDER.forEach(k => o[k] = { ...TROPHY_DEF[k], ...(c[k] || {}) }); return o; }
 let trophyN = 0;
 function trophySVG(tier, size = 72, color) {
+  if (tier === 'pin') return pinTrophySVG(size);
   const cfg = trophyCfg()[tier] || TROPHY_DEF.participante, id = artId('tg');
   const pal = tier === 'campeon' ? METAL.gold : tier === 'finalista' ? METAL.silver : METAL.bronze, c = color || ({ campeon: '#ffc21a', finalista: '#cfe0ff', participante: '#ff8a3a' }[tier] || cfg.color);
   const G = METAL.gold, defs = mGrad(id + 'h', pal, 1, 0) + mGrad(id + 'm', pal, 1, 1) + mGrad(id + 'v', pal, 0, 1) + mGrad(id + 'k', METAL.steel, 0, 1) + mGrad(id + 'd', [pal[2], pal[4], pal[4], pal[2], pal[4]], 0, 1) +
@@ -5681,7 +6167,7 @@ function trophySVG(tier, size = 72, color) {
 }
 function trophyCard(t, extra = '') {
   const c = trophyCfg()[t.tier] || TROPHY_DEF.participante;
-  return `<div class="trophy ${extra}" style="--tc:${c.color}">${trophySVG(t.tier, 64)}<b>${esc(c.name)}</b><span>${esc(t.tname || 'Torneo')}</span><small>${t.official ? 'OFICIAL · ' : ''}${new Date(t.date || Date.now()).toLocaleDateString('es')}</small></div>`;
+  return `<div class="trophy ${extra}" style="--tc:${c.color}">${trophySVG(t.tier, 64)}<b>${esc(c.name)}</b><span>${esc(t.tname || 'Torneo')}</span><small>${t.by ? 'Otorgado por ' + esc(t.by) + ' · ' : ''}${t.official && !t.by ? 'OFICIAL · ' : ''}${new Date(t.date || Date.now()).toLocaleDateString('es')}</small></div>`;
 }
 function trophySummary(list) { const n = k => list.filter(t => t.tier === k).length, c = trophyCfg(); return TROPHY_ORDER.map(k => `<span class="tr-cnt" style="--tc:${c[k].color}">${trophySVG(k, 22)} ${n(k)} ${esc(c[k].name)}</span>`).join(''); }
 function renderTrophies() {
@@ -5699,6 +6185,40 @@ document.addEventListener('click', e => {
   const id = b.dataset.trshow;
   if (!(P.showcase || []).includes(id) && (P.showcase || []).length >= 3) return toast('Solo puedes exhibir 3 trofeos. Quita uno primero.');
   commit(() => { P.showcase = P.showcase || []; if (P.showcase.includes(id)) P.showcase = P.showcase.filter(x => x !== id); else if (P.showcase.length < 3) P.showcase.push(id); });
+});
+
+/* Trofeo PIN: insignia de solapa con el emblema de NB PRO LEAGUE; solo la cuenta dueña puede otorgarlo */
+function pinTrophySVG(size = 64) {
+  const u = 'pt' + Math.random().toString(36).slice(2, 7), pal = PLQ_PAL[0];
+  return `<svg viewBox="0 0 120 140" width="${size}" height="${Math.round(size * 140 / 120)}"><defs><linearGradient id="${u}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pal[0]}"/><stop offset=".45" stop-color="${pal[1]}"/><stop offset=".6" stop-color="${pal[2]}"/><stop offset="1" stop-color="${pal[0]}"/></linearGradient>
+    <linearGradient id="${u}h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${pal[2]}"/><stop offset=".5" stop-color="${pal[0]}"/><stop offset="1" stop-color="${pal[2]}"/></linearGradient>
+    <radialGradient id="${u}d" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#3a3f47"/><stop offset=".6" stop-color="#14161a"/><stop offset="1" stop-color="#05070a"/></radialGradient>
+    <filter id="${u}f" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#f2b233" flood-opacity=".6"/></filter></defs>
+    <g filter="url(#${u}f)"><path d="M38 96L28 132L46 124L54 138L60 100Z" fill="#14161a" stroke="url(#${u}m)" stroke-width="2"/><path d="M82 96L92 132L74 124L66 138L60 100Z" fill="#14161a" stroke="url(#${u}m)" stroke-width="2"/>
+    ${leagueMark(60, 56, 44, u + 'm', u + 'h', u + 'd', u)}
+    <rect x="36" y="94" width="48" height="16" rx="3" fill="url(#${u}m)" stroke="#050505"/><text x="60" y="106.5" text-anchor="middle" font-family="Oxanium,Arial" font-weight="800" font-size="12" letter-spacing="3" fill="#17120a">PIN</text></g></svg>`;
+}
+const isCreator = () => !!DB.current && DB.owner === DB.current;
+function renderPinOwner() {
+  if (!$('pin-tr-card')) return;
+  $('pin-tr-card').style.display = isCreator() ? '' : 'none'; if (!isCreator()) return;
+  if (!$('pin-tr-art').innerHTML) $('pin-tr-art').innerHTML = pinTrophySVG(60);
+  fillUserSel('pin-tr-user');
+  $('pin-tr-log').innerHTML = (DB.pinLog || []).slice(0, 8).map(l => `<div class="li"><span><b>${esc(l.name)}</b> <span class="meta">${esc(l.why)}</span></span><span class="meta">por ${esc(l.by)} · ${new Date(l.date).toLocaleDateString('es')}</span></div>`).join('') || '<div class="meta">Aún no has otorgado ningún Trofeo PIN.</div>';
+}
+setInterval(() => { if ($('pin-tr-card') && $('pin-tr-card').offsetParent !== null) renderPinOwner(); else if ($('pin-tr-card') && isOwnerSafe()) renderPinOwner(); }, 1200);
+document.addEventListener('click', e => {
+  if (!e.target || e.target.id !== 'pin-tr-give') return;
+  const to = $('pin-tr-user').value, why = ($('pin-tr-why').value || '').trim().slice(0, 40) || 'Reconocimiento del creador';
+  if (!to) return admErr('Elige un jugador.');
+  commit(() => {
+    if (!isCreator()) return admErr('Solo la cuenta dueña (creador del juego) puede otorgar el Trofeo PIN.');
+    const by = (DB.accounts[DB.current] || {}).user || P.name, name = nameOf(to);
+    grant(to, { trophy: { id: 'pin_' + uid(), tier: 'pin', tname: why, by, date: Date.now(), official: true } });
+    DB.pinLog = [{ to, name, by, why, date: Date.now() }].concat(DB.pinLog || []).slice(0, 50);
+    admOk('Trofeo PIN otorgado a ' + name + '.');
+  });
+  $('pin-tr-why').value = '';
 });
 function renderTrophyOwner() {
   if (!$('tf-ed')) return; const c = trophyCfg();
@@ -5917,7 +6437,8 @@ function renderExtra() {
     return `<div class="card" style="margin:0"><div class="row" style="justify-content:space-between;margin:0"><div><b class="display" style="color:var(--red-hi)">[${esc(c.tag)}]</b> <b style="font-size:17px">${esc(c.name)}</b><div class="meta" style="color:#888;font-size:12px">Líder: ${ppLink(c.leader)} · ${c.members.length}/10 miembros</div></div><div>${inIt ? `<button class="btn" data-cl="leave:${c.id}">Salir</button>` : !mc && c.members.length < 10 ? `<button class="btn sel" data-cl="join:${c.id}">Unirme</button>` : ''} ${canDel ? `<button class="btn" data-cl="del:${c.id}">Disolver</button>` : ''}</div></div><div class="meta" style="color:#aaa;font-size:13px;margin-top:6px">${c.members.map(m => esc(nameOf(m))).join(' · ')}</div></div>`;
   }).join('') || '<div class="meta" style="color:#777">Aún no hay clanes. ¡Crea el primero!</div>';
   // Torneos
-  $('tr-list').innerHTML = DB.tournaments.map(t => {
+  renderT1();
+  $('tr-list').innerHTML = DB.tournaments.filter(t => t.type !== '1v1').map(t => {
     const inIt = t.participants.includes(meKey()), mgr = isOwner() || t.creator === meKey();
     return `<div class="card" style="margin:0"><div class="row" style="justify-content:space-between;margin:0"><div><b style="font-size:17px">${esc(t.name)}</b> ${t.official ? '<span class="tag" style="background:var(--red)">OFICIAL</span>' : ''} <span class="tag" style="border:1px solid var(--line)">${t.status}</span><div class="meta" style="color:#888;font-size:12px">Premio ${fmt(t.prize)} créditos · creado por ${ppLink(t.creator)} · ${t.participants.length} inscritos${(t.finalist ? ' · Finalista: ' + ppLink(t.finalist) : '') + (t.winner ? ' · <b style="color:#fff">Campeón: ' + ppLink(t.winner) + '</b>' : '')}</div></div><div>${t.status === 'ABIERTO' ? (inIt ? `<button class="btn" data-tr="leave:${t.id}">Salir</button>` : `<button class="btn sel" data-tr="join:${t.id}">Inscribirme</button>`) : ''} ${mgr && t.status === 'ABIERTO' ? `<button class="btn" data-tr="end:${t.id}">Jugar final</button> <button class="btn" data-tr="del:${t.id}">Cancelar</button>` : ''}</div></div></div>`;
   }).join('') || '<div class="meta" style="color:#777">No hay torneos publicados.</div>';
@@ -5954,7 +6475,7 @@ document.addEventListener('click', e => {
   commit(() => { if (!isOwner()) return admErr(NOT_OWNER); DB.bombCfg = cfg; admOk(t.id === 'bm-save' ? 'Modo Bomba guardado.' : 'Modo Bomba restaurado.'); });
   $('bm-ed').dataset.v = ''; renderBombEd();
 });
-const SHARED_KEYS = ['market', 'clans', 'tournaments', 'customSkins', 'customWeapons', 'minted', 'accounts', 'owner', 'roles', 'inbox', 'customBadges', 'customChallenges', 'chalCfg', 'customCrates', 'econ', 'customCosm', 'feeCfg', 'trophyCfg', 'bombCfg', 'modeCfg', 'priceCfg', 'crateSold'];
+const SHARED_KEYS = ['market', 'clans', 'tournaments', 'customSkins', 'customWeapons', 'minted', 'accounts', 'owner', 'roles', 'inbox', 'customBadges', 'customChallenges', 'chalCfg', 'customCrates', 'econ', 'customCosm', 'feeCfg', 'trophyCfg', 'bombCfg', 'modeCfg', 'priceCfg', 'crateSold', 'season', 'seasonCfg', 'pinLog'];
 
 function cloudConfig() {
   if (FIREBASE_CONFIG) return FIREBASE_CONFIG;
@@ -6074,7 +6595,7 @@ async function initCloud() {
     DB = { accounts: {}, current: null, market: { listings: [], orders: [], last: {}, seeded: false }, clans: [], tournaments: [], customSkins: [], customWeapons: [], minted: {}, roles: {}, owner: null, inbox: {} };
     $('au-l-label').textContent = 'Correo electrónico';
     $('au-note').textContent = 'Modo nube: tus datos se guardan en el servidor del juego. La contraseña la protege Firebase y el juego nunca la ve guardada.';
-    auth.onAuthStateChanged(cloud.auth, u => onCloudUser(u).catch(e => { console.error(e); toast('Error de nube: ' + (e.code || e.message)); }));
+    auth.onAuthStateChanged(cloud.auth, u => { const run = onCloudUser(u).catch(e => { console.error(e); const why = (e.code || '') + ' ' + (e.message || ''); toast('Error de nube: ' + why); if (!$('auth').classList.contains('hidden') || !DB.current) { showAuth(); flash('au-msg', 'Se inició sesión pero no se pudieron cargar tus datos de la nube. [' + why.trim() + '] Si dice permission-denied, publica firestore.rules en Firebase.'); } }); cloud.userRun = run; });
     return true;
   } catch (e) {
     console.error(e); cloud.on = false;
@@ -6085,8 +6606,9 @@ async function initCloud() {
 async function onCloudUser(u) {
   if (cloud.unsub) { cloud.unsub(); cloud.unsub = null; }
   if (!u) { chatStop(); DB.current = null; P = defaultProfile(); showAuth(); renderLobby(); return; }
-  const F = cloud.fb;
-  const snap = await F.getDoc(F.doc(cloud.db, 'users', u.uid));
+  const F = cloud.fb, stale = () => cloud.auth.currentUser !== u;
+  const snap = await Promise.race([F.getDoc(F.doc(cloud.db, 'users', u.uid)), new Promise((_, ko) => setTimeout(() => ko(Object.assign(new Error('la base de datos no responde (revisa tu conexión o que Firestore esté creado)'), { code: 'timeout' })), 15000))]);
+  if (stale()) return;
   const fromLocal = !snap.exists() && cloud.pendingProfile; P = mergeProfile(snap.exists() ? snap.data().profile : (cloud.pendingProfile || null)); cloud.pendingProfile = null;
   DB.current = u.uid;
   const wanted = cloud.pendingName; cloud.pendingName = null;
@@ -6103,6 +6625,7 @@ async function onCloudUser(u) {
     if (DB.owner === u.uid) giveBadge(P, 'founder');
     applyLevelRewards(); checkBadges(P);
   });
+  if (stale()) return;
   // Cambios de otros jugadores en tiempo real
   cloud.unsub = F.onSnapshot(cloud.worldRef, s => {
     if (cloud.inTx || !s.exists()) return;
@@ -6111,20 +6634,30 @@ async function onCloudUser(u) {
     if (!game.active) renderLobby();
   }, e => toast('Sin conexión con la nube (' + e.code + ')'));
   if (fromLocal) writePrivate().catch(e => console.warn('migración', e));
-  chatStart();
+  chatStart(); setTimeout(runSeasonCheck, 1500);
   // Una sesión de invitado guardada no debe tapar el inicio de sesión: se muestra la pantalla de acceso salvo que haya elegido invitado ahora
   let guestOk = false; try { guestOk = !!sessionStorage.getItem('ts_guest_ok'); } catch (e) {}
   if (u.isAnonymous && !guestOk) { authTab(false); showAuth(); } else $('auth').classList.add('hidden');
   refreshLobbyOperator(); renderLobby();
 }
 const AUTH_ERRORS = {
-  'auth/invalid-credential': 'Correo o contraseña incorrectos.', 'auth/wrong-password': 'Correo o contraseña incorrectos.',
-  'auth/user-not-found': 'No existe una cuenta con ese correo.', 'auth/email-already-in-use': 'Ese correo ya tiene cuenta.',
+  'auth/invalid-credential': 'Correo o contraseña incorrectos, o ese correo aún no tiene cuenta en la nube. Si nunca te registraste en esta web, usa «Crear cuenta nueva» con el mismo correo; si olvidaste la clave, pulsa «¿Olvidaste tu contraseña?».',
+  'auth/invalid-login-credentials': 'Correo o contraseña incorrectos, o ese correo aún no tiene cuenta en la nube. Usa «Crear cuenta nueva» o «¿Olvidaste tu contraseña?».',
+  'auth/wrong-password': 'Contraseña incorrecta. Pulsa «¿Olvidaste tu contraseña?» para cambiarla.',
+  'auth/user-not-found': 'Ese correo no tiene cuenta en la nube. Regístrate en «Crear cuenta nueva».', 'auth/user-disabled': 'Esta cuenta está desactivada en Firebase.', 'auth/missing-password': 'Escribe la contraseña.', 'auth/email-already-in-use': 'Ese correo ya tiene cuenta.',
   'auth/weak-password': 'La contraseña debe tener al menos 6 caracteres.', 'auth/invalid-email': 'El correo no es válido.',
   'auth/operation-not-allowed': 'Activa este método de acceso en Firebase › Authentication.', 'auth/unauthorized-domain': 'Añade este dominio en Firebase › Authentication › Dominios autorizados.',
   'auth/network-request-failed': 'Sin conexión a internet.', 'auth/too-many-requests': 'Demasiados intentos. Espera un momento.'
 };
-const authErr = e => flash('au-msg', AUTH_ERRORS[e.code] || ('Error: ' + (e.code || e.message)));
+const authErr = e => { console.warn('auth', e && e.code, e && e.message); flash('au-msg', (AUTH_ERRORS[e.code] || 'No se pudo entrar.') + ' [' + (e.code || e.message) + ']'); const f = $('au-forgot'); if (f && cloud.on !== undefined && cloud.fb) f.classList.remove('hidden'); };
+async function cloudForgot() {
+  const id = $('au-l-id').value.trim(), low = id.toLowerCase();
+  const la = Object.values(LOCAL_ACCTS).find(a => a && !a.guest && ((a.user || '').toLowerCase() === low || (a.email || '').toLowerCase() === low));
+  const email = id.includes('@') ? id : (la && la.email) || '';
+  if (!email) return flash('au-msg', 'Escribe arriba tu correo y vuelve a pulsar.');
+  try { await cloud.fb.sendPasswordResetEmail(cloud.auth, email); flash('au-msg', 'Si ese correo tiene cuenta, te llegó un enlace para cambiar la contraseña (revisa también spam).', true); }
+  catch (e) { authErr(e); }
+}
 async function cloudLogin() {
   const id = $('au-l-id').value.trim(), pw = $('au-l-pw').value, low = id.toLowerCase();
   const lk = Object.keys(LOCAL_ACCTS).find(k => { const a = LOCAL_ACCTS[k]; return a && !a.guest && a.hash && (k === low || (a.user || '').toLowerCase() === low || (a.email || '').toLowerCase() === low); });
