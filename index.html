@@ -600,6 +600,10 @@ body{background:#080b10}
 .logo.big{justify-content:center}.logo.big .logo-img{height:min(42vh,320px);filter:drop-shadow(0 10px 40px rgba(242,178,51,.25))}
 .logo.mid{justify-content:center}.logo.mid .logo-img{height:130px}
 .logo span{color:#d9dee4}.logo span em{background:linear-gradient(180deg,#ffe08a,#f2b233 60%,#b98516);-webkit-background-clip:text;background-clip:text;color:transparent}
+#bomb-hud{position:absolute;left:50%;top:112px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;background:rgba(12,14,16,.72);border:1px solid rgba(242,178,51,.35);backdrop-filter:blur(8px);min-width:260px;font-family:var(--mono)}
+#bomb-hud .bh-ic svg{width:26px;height:26px;fill:none;stroke:var(--red);stroke-width:1.8}#bomb-hud.armed{border-color:#ff3b3b;box-shadow:0 0 24px rgba(255,59,59,.35)}#bomb-hud.armed .bh-ic svg{stroke:#ff3b3b;animation:bhb 1s infinite}
+@keyframes bhb{50%{opacity:.3}}#bomb-hud .bh-t{display:flex;flex-direction:column;flex:1}#bomb-hud .bh-t b{font-size:13px;letter-spacing:.12em;color:#fff}#bomb-hud .bh-t small{font-size:11px;color:#aab;letter-spacing:.06em}
+#bomb-hud .bh-bar{position:absolute;left:12px;right:12px;bottom:3px;height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}#bomb-hud .bh-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd76e,#f2b233)}
 </style>
 </head>
 <body>
@@ -638,10 +642,11 @@ body{background:#080b10}
       <div class="setup panel">
         <h3>CONFIGURAR PARTIDA</h3>
         <div class="label">Modo</div>
-        <div class="grid3" id="sel-mode">
+        <div class="grid3" id="sel-mode" style="grid-template-columns:repeat(4,1fr)">
           <button class="btn sel" data-v="competitive"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>Rondas</button>
           <button class="btn" data-v="deathmatch"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7v4l2 2v3h10v-3l2-2v-4a7 7 0 0 0-7-7z"/><circle cx="9" cy="11" r="1.6"/><circle cx="15" cy="11" r="1.6"/></svg>Duelo libre</button>
           <button class="btn" data-v="gungame"><svg viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg>Escalada</button>
+          <button class="btn" data-v="bomb"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M8 8V5h8v3M9 13h2M13 13h2M12 16v.01"/></svg>Bomba</button>
         </div>
         <div class="desc" id="mode-desc"></div>
         <div class="label" style="margin-top:12px">Mapa</div>
@@ -764,7 +769,7 @@ body{background:#080b10}
             <button data-own="skin"><b>◈</b>Crear skin</button>
             <button data-own="wpn"><b>✚</b>Crear arma</button>
             <button data-own="users"><b>☰</b>Jugadores</button>
-            <button data-own="chal"><b>☑</b>Retos e insignias</button>
+            <button data-own="chal"><b>☑</b>Retos y modos</button>
             <button data-own="crate"><b>▤</b>Cajas</button>
             <button data-own="cosm"><b>▭</b>Banners y marcos</button>
           </div>
@@ -882,6 +887,9 @@ body{background:#080b10}
             <div class="label" style="margin-top:16px">Trofeos de torneo (se entregan solos al cerrar cada torneo)</div>
             <div id="tf-ed" style="margin-top:6px"></div>
             <div style="display:flex;gap:8px;margin-top:8px"><button class="btn-red" id="tf-save" style="padding:10px 18px;font-size:12px">GUARDAR TROFEOS</button><button class="btn" id="tf-reset" style="padding:10px 18px;font-size:12px">RESTAURAR</button></div>
+            <div class="label" style="margin-top:16px">Modo Bomba (se aplica a todas las partidas nuevas)</div>
+            <div id="bm-ed" class="fee-ed" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px"></div>
+            <div style="display:flex;gap:8px;margin-top:8px"><button class="btn-red" id="bm-save" style="padding:10px 18px;font-size:12px">GUARDAR MODO BOMBA</button><button class="btn" id="bm-reset" style="padding:10px 18px;font-size:12px">RESTAURAR</button></div>
           </div>
 
           <!-- 6. Cajas -->
@@ -1080,6 +1088,7 @@ body{background:#080b10}
 
 <!-- ================= HUD ================= -->
 <div id="hud" class="hidden">
+  <div id="bomb-hud" class="hidden"><div class="bh-ic"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M8 8V5h8v3M9 13h2M13 13h2"/></svg></div><div class="bh-t"><b id="bh-s">—</b><small id="bh-k"></small></div><div class="bh-bar"><i id="bh-p"></i></div></div>
   <div id="compass"><canvas id="compass-c" width="840" height="60"></canvas></div>
   <div id="radar"><canvas id="radar-c" width="352" height="352"></canvas><span class="lb">RADAR</span></div>
   <div id="score">
@@ -1584,8 +1593,10 @@ const GG_KILLS_PER = 2;
 const MODES = {
   competitive: { name: 'Rondas',      desc: 'Elimina a los 5 hostiles por ronda. Compra equipo con tu dinero. Gana quien llegue a 5 rondas.' },
   deathmatch:  { name: 'Duelo libre', desc: 'Reaparición infinita y todas las armas libres. Consigue 20 bajas antes de 3 minutos.' },
-  gungame:     { name: 'Escalada',    desc: 'Cada 2 bajas cambias de arma. Completa las 5 armas antes de 4 minutos.' }
+  gungame:     { name: 'Escalada',    desc: 'Cada 2 bajas cambias de arma. Completa las 5 armas antes de 4 minutos.' },
+  bomb:        { name: 'Bomba',       desc: 'Ataca y planta la bomba en el sitio A o B (mantén X), o defiende y desactívala. Rondas con compra; a mitad de partida cambias de bando.' }
 };
+const isRounds = () => game.mode === 'competitive' || game.mode === 'bomb';
 const DIFF = {
   easy:   { react: 0.75, acc: 0.30, dmg: 0.7,  speed: 3.6 },
   normal: { react: 0.45, acc: 0.45, dmg: 1.0,  speed: 4.2 },
@@ -1701,7 +1712,7 @@ function rankSVG(mmr, size = 48, key) {
 }
 // Cambio de MMR por partida: base por modo, ajuste por rendimiento y por dificultad de los bots
 function mmrChange(win) {
-  const comp = game.mode === 'competitive', base = comp ? (win ? 30 : -24) : (win ? 12 : -8);
+  const comp = isRounds(), base = comp ? (win ? 30 : -24) : (win ? 12 : -8);
   const perf = clamp((game.kills - game.deaths) * 1.5 + game.hs * 0.5, -10, 12) * (comp ? 1 : 0.5);
   const diff = { easy: 0.6, normal: 1, hard: 1.35 }[game.diff] || 1;
   return Math.round((base + perf) * (win ? diff : 1 / diff));
@@ -3262,7 +3273,7 @@ function updateBot(b, dt, frozen) {
     b.deadT += dt;
     b.g.rotation.x = Math.max(-Math.PI / 2, -b.deadT * 5);
     if (b.deadT > 3.5) b.g.visible = false;
-    if (game.mode !== 'competitive') { b.respawnT -= dt; if (b.respawnT <= 0) respawnBot(b); }
+    if (!isRounds()) { b.respawnT -= dt; if (b.respawnT <= 0) respawnBot(b); }
     return;
   }
   if (b.flashT > 0) { b.flashT -= dt; }
@@ -3303,11 +3314,14 @@ function updateBot(b, dt, frozen) {
     }
   } else {
     b.react = Math.max(0, b.react - dt * 1.5);
-    let tgt = b.lastKnown || b.target;
+    const goal = game.mode === 'bomb' ? bombBotGoal(b, dt) : null;
+    if (goal === 'hold') { b.g.rotation.y = b.yaw; if (b.g.userData.anim) b.g.userData.anim(performance.now(), 0); return; }
+    let tgt = b.lastKnown || (goal && goal.isVector3 ? goal : null) || b.target;
+    if (goal && goal.isVector3 && b.pos.distanceTo(goal) < 1.5 && !b.lastKnown) { b.g.rotation.y = b.yaw; return; }
     if (!tgt || b.pos.distanceTo(tgt) < 1.5) {
       if (b.lastKnown) b.lastKnown = null;
       // en rondas, los bots avanzan hacia la mitad del jugador; en otros modos, deambulan
-      const pool = waypoints.filter(w => game.mode === 'competitive' ? w.distanceTo(player.pos) < 40 : true);
+      const pool = waypoints.filter(w => isRounds() ? w.distanceTo(player.pos) < 40 : true);
       b.target = (pool.length ? pool : waypoints)[(Math.random() * (pool.length || waypoints.length)) | 0].clone();
       tgt = b.target;
     }
@@ -3342,12 +3356,13 @@ function damageBot(b, dmg, part, wkey, point) {
 }
 function killBot(b, wkey, hs) {
   b.alive = false; b.deadT = 0; b.respawnT = 3;
+  if (game.bomb && game.bomb.state === 'carried' && game.bomb.carrier === b) { dropBomb(b.pos); feed(b.name, 'soltó la bomba', '', false, false); }
   game.kills++; if (hs) game.hs++;
   game.streak++; game.bestStreak = Math.max(game.bestStreak, game.streak);
   { const wc = WCLASS[(WEAPONS[wkey] || {}).model]; if (wc) game.wk[wc] = (game.wk[wc] || 0) + 1; }
   feed(P.name, WEAPONS[wkey].name, b.name, hs, true);
   sfx.kill();
-  if (game.mode === 'competitive') { player.money = Math.min(16000, player.money + WEAPONS[wkey].reward); }
+  if (isRounds()) { player.money = Math.min(16000, player.money + WEAPONS[wkey].reward); }
   if (game.mode === 'gungame') {
     game.ggKills++;
     if (game.ggKills >= GG_KILLS_PER) {
@@ -3373,7 +3388,7 @@ function damagePlayer(dmg, from) {
     player.hp = 0; player.alive = false; game.deaths++; game.streak = 0;
     feed(from ? from.name : '—', WEAPONS.rifle.name, P.name, false, false);
     player.scoped = false;
-    if (game.mode === 'competitive') { /* fin de ronda en el bucle */ }
+    if (isRounds()) { /* fin de ronda en el bucle */ }
     else { player.respawnT = 2.5; banner('ELIMINADO', 'Reapareces en 2 s…', 2); }
   }
 }
@@ -3406,7 +3421,7 @@ function muzzleWorldPos(origin, fwd, right, up) {
 // Cuchillo: clic izquierdo = tajo rápido (alterna lado), clic derecho = estocada fuerte. Por la espalda hace el doble.
 function meleeAttack(now, heavy) {
   if (!player.alive || game.paused || game.buyOpen || game.phase === 'over') return;
-  if (game.mode === 'competitive' && game.phase === 'buy') return;
+  if (isRounds() && game.phase === 'buy') return;
   const W = WEAPONS.knife; if (vm.swapT > 0 || (vm.drawT || 0) > 0.15) return;
   if (now - player.lastShot < (heavy ? W.heavyRate : W.rate) * 1000) return;
   player.lastShot = now;
@@ -3438,7 +3453,7 @@ function meleeAttack(now, heavy) {
 }
 function tryShoot(now) {
   if (!player.alive || game.paused || game.buyOpen || game.phase === 'over') return;
-  if (game.mode === 'competitive' && game.phase === 'buy') return;
+  if (isRounds() && game.phase === 'buy') return;
   const wk = curW(), W = WEAPONS[wk], am = player.ammo[wk];
   if (W.melee) return meleeAttack(now, false);
   if (player.reloading > 0 || vm.swapT > 0) return;
@@ -3504,13 +3519,13 @@ function startMatch() {
   Object.assign(game, { active: true, paused: false, round: 0, us: 0, them: 0, kills: 0, deaths: 0, hs: 0, shots: 0, hits: 0, lossStreak: 0, ggIdx: 0, ggKills: 0, buyOpen: false, phase: 'live',
     streak: 0, bestStreak: 0, wk: {}, roundsWon: 0, perfect: 0, roundHurt: false });
   buildMap(game.map); applyQuality();
-  clearBots(); resetLoadout(); player.money = 800; player.armor = 0;
+  clearBots(); resetLoadout(); player.money = 800; player.armor = 0; game.bomb = null; if (bombMesh) { gameScene.remove(bombMesh); bombMesh.visible = false; }
   $('lobby').classList.add('hidden'); $('hud').classList.remove('hidden'); $('feed').innerHTML = '';
-  $('money-wrap').classList.toggle('hidden', game.mode !== 'competitive');
+  $('money-wrap').classList.toggle('hidden', !isRounds());
   $('ggbar').classList.toggle('hidden', game.mode !== 'gungame');
-  $('hints').innerHTML = game.mode === 'competitive' ? '<b>B</b> Comprar · <b>R</b> Recargar · <b>F</b> Inspeccionar · <b>1/2/3</b> Armas y cuchillo · <b>Clic der.</b> Mira · <b>Esc</b> Pausa'
+  $('hints').innerHTML = isRounds() ? (game.mode === 'bomb' ? '<b>X</b> Plantar / desactivar · ' : '') + '<b>B</b> Comprar · <b>R</b> Recargar · <b>F</b> Inspeccionar · <b>1/2/3</b> Armas y cuchillo · <b>Clic der.</b> Mira · <b>Esc</b> Pausa'
     : game.mode === 'deathmatch' ? '<b>1-' + Math.min(9, Object.keys(WEAPONS).filter(x => !WEAPONS[x].melee).length) + '</b> Elegir arma · <b>E</b> Cuchillo · <b>R</b> Recargar · <b>Clic der.</b> Mira · <b>Esc</b> Pausa' : '<b>R</b> Recargar · <b>E</b> Cuchillo · <b>Clic der.</b> Mira · <b>Esc</b> Pausa';
-  if (game.mode === 'competitive') startRound();
+  if (isRounds()) startRound();
   else {
     placePlayer(spawnsP()[(Math.random() * spawnsP().length) | 0]);
     for (let i = 0; i < 6; i++) spawnBot(BOT_NAMES[i], farSpawn(player.pos));
@@ -3527,16 +3542,145 @@ function setGunGameWeapon() {
   player.slots = { primary: null, secondary: null, melee: 'knife' }; player.ammo = { knife: { mag: 1, res: 0 } };
   giveWeapon(k);
 }
+/* ---------------- MODO BOMBA ---------------- */
+// Configurable por el dueño (DB.bombCfg): tiempos, rondas para ganar, cambio de bando y premios
+const BOMB_DEF = { round: 115, bomb: 40, plant: 3.2, defuse: 6, win: 5, swap: 4, plantBonus: 300, defuseBonus: 300, radius: 16 };
+function bombCfg() { return { ...BOMB_DEF, ...((typeof DB !== 'undefined' && DB.bombCfg) || {}) }; }
+const SITE_R = 5.8;
+const winRounds = () => game.mode === 'bomb' ? bombCfg().win : 5;
+const mapSites = () => ((MAPS[game.map] || {}).sites || [[-26, -20], [26, -20]]).map(([x, z]) => new THREE.Vector3(x, 0, z));
+function siteAt(pos) { const S = mapSites(); for (let i = 0; i < S.length; i++) { const d = Math.hypot(pos.x - S[i].x, pos.z - S[i].z); if (d < SITE_R) return i; } return -1; }
+const SITE_NAME = i => i === 0 ? 'A' : i === 1 ? 'B' : '—';
+let bombMesh = null;
+function makeBombMesh() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.26), new THREE.MeshStandardMaterial({ color: 0x2a2d31, roughness: 0.6, metalness: 0.4 })); body.position.y = 0.07; g.add(body);
+  [-0.12, 0, 0.12].forEach(x => { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.22, 10), new THREE.MeshStandardMaterial({ color: 0xb98a3a, roughness: 0.5 })); c.rotation.x = Math.PI / 2; c.position.set(x, 0.17, 0); g.add(c); });
+  const pad = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.02, 0.1), new THREE.MeshStandardMaterial({ color: 0x0a0a0a, emissive: 0x113322 })); pad.position.set(0, 0.15, 0.08); g.add(pad);
+  const led = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff2020 })); led.position.set(0.15, 0.16, 0.09); g.add(led); g.userData.led = led;
+  return g;
+}
+function setBombMesh(pos, show) {
+  if (!bombMesh) bombMesh = makeBombMesh();
+  if (bombMesh.parent !== gameScene) gameScene.add(bombMesh);
+  bombMesh.visible = !!show; if (pos) { bombMesh.position.set(pos.x, groundAt(pos.x, pos.z, 0.3, 0), pos.z); }
+}
+function bombSetupRound() {
+  const C = bombCfg(), half = Math.floor((game.round - 1) / C.swap) % 2;
+  game.attack = half === 0;
+  game.bomb = { state: 'carried', carrier: null, pos: new THREE.Vector3(), timer: 0, site: -1, prog: 0, beepT: 0, target: Math.random() < 0.5 ? 0 : 1 };
+  if (game.attack) game.bomb.carrier = 'player';
+  else { const c = bots[(Math.random() * bots.length) | 0]; game.bomb.carrier = c; }
+  setBombMesh(null, false);
+  if (game.round === C.swap + 1) banner('CAMBIO DE BANDO', 'Ahora defiendes los sitios A y B', 3);
+}
+function dropBomb(at) { const B = game.bomb; if (!B || B.state !== 'carried') return; B.state = 'dropped'; B.carrier = null; B.pos.copy(at); B.pos.y = 0; setBombMesh(B.pos, true); }
+function plantBomb(at, byPlayer) {
+  const B = game.bomb, C = bombCfg(); B.state = 'planted'; B.carrier = null; B.pos.copy(at); B.pos.y = 0; B.site = siteAt(at); B.timer = C.bomb; B.prog = 0;
+  setBombMesh(B.pos, true); sfx.tone(1200, 'square', 0.12, 0.2, 1);
+  if (byPlayer) { player.money = Math.min(16000, player.money + C.plantBonus); }
+  banner('BOMBA PLANTADA', 'Sitio ' + SITE_NAME(B.site) + ' · ' + Math.round(C.bomb) + ' s', 2.5);
+  bots.forEach(b => { b.target = null; });
+}
+function explodeBomb() {
+  const B = game.bomb, C = bombCfg(); B.state = 'exploded'; setBombMesh(null, false);
+  sfx.burst(280, 1.5, 1.3); sfx.tone(60, 'sawtooth', 1.2, 0.5, 0.3);
+  // destello y esfera de fuego
+  const fb = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), new THREE.MeshBasicMaterial({ color: 0xffb040, transparent: true, opacity: 0.95, depthWrite: false }));
+  fb.position.copy(B.pos); fb.position.y = 1; gameScene.add(fb); const t0 = performance.now();
+  const grow = () => { const k = (performance.now() - t0) / 900; if (k >= 1 || !game.active) { gameScene.remove(fb); fb.geometry.dispose(); fb.material.dispose(); return; } fb.scale.setScalar(1 + k * C.radius * 0.8); fb.material.opacity = 0.95 * (1 - k); requestAnimationFrame(grow); }; grow();
+  $('vignette').style.opacity = 1; setTimeout(() => $('vignette').style.opacity = 0, 500);
+  const d = Math.hypot(player.pos.x - B.pos.x, player.pos.z - B.pos.z); if (player.alive && d < C.radius) damagePlayer(d < C.radius * 0.55 ? 999 : 120 * (1 - d / C.radius) + 10, null);
+  bots.forEach(b => { if (b.alive && b.pos.distanceTo(B.pos) < C.radius * 0.6) { b.alive = false; b.deadT = 0; } });
+  renderAlive();
+}
+function defuseBomb(byPlayer) {
+  const B = game.bomb; B.state = 'defused'; if (bombMesh) bombMesh.userData.led.material.color.set(0x20ff60);
+  sfx.buy(); if (byPlayer) player.money = Math.min(16000, player.money + bombCfg().defuseBonus);
+}
+// Lógica por fotograma: progreso de plantar/desactivar del jugador, recogida de la bomba, cuenta atrás y condiciones de ronda
+function bombTick(dt) {
+  const B = game.bomb, C = bombCfg(); if (!B) return;
+  const hold = keys['KeyX'] && player.alive && game.phase === 'live';
+  const still = player.vel.lengthSq() < 2;
+  if (B.state === 'carried' && B.carrier === 'player') {
+    if (!player.alive) dropBomb(player.pos);
+    else if (hold && still && siteAt(player.pos) >= 0) { B.prog += dt / C.plant; if (B.prog >= 1) plantBomb(player.pos, true); }
+    else B.prog = 0;
+  } else if (B.state === 'dropped') {
+    if (game.attack && player.alive && Math.hypot(player.pos.x - B.pos.x, player.pos.z - B.pos.z) < 1.4) { B.state = 'carried'; B.carrier = 'player'; setBombMesh(null, false); sfx.click(); toast('Recogiste la bomba'); }
+  } else if (B.state === 'planted') {
+    B.timer -= dt; B.beepT -= dt;
+    if (B.beepT <= 0) { B.beepT = clamp(B.timer / C.bomb, 0.12, 1) * 1.1; sfx.tone(1700, 'square', 0.05, 0.12, 1); if (bombMesh) bombMesh.userData.led.visible = !bombMesh.userData.led.visible; }
+    if (!game.attack) { const near = player.alive && Math.hypot(player.pos.x - B.pos.x, player.pos.z - B.pos.z) < 2.2;
+      if (hold && near) { B.prog += dt / C.defuse; if (B.prog >= 1) defuseBomb(true); } else B.prog = 0; }
+    if (B.state === 'planted' && B.timer <= 0) explodeBomb();
+  }
+  if (game.phase !== 'live') return;
+  const aliveBots = bots.some(b => b.alive);
+  // condiciones de fin de ronda (win = gana tu bando)
+  if (B.state === 'exploded') return endRound(game.attack, game.attack ? 'La bomba explotó' : 'La bomba explotó en el sitio ' + SITE_NAME(B.site));
+  if (B.state === 'defused') return endRound(!game.attack, game.attack ? 'Desactivaron la bomba' : 'Bomba desactivada');
+  if (game.attack) {
+    if (!aliveBots && B.state !== 'planted') return endRound(true, 'Todos los defensores eliminados');
+    if (!aliveBots && B.state === 'planted') return; // la cuenta atrás sigue
+    if (!player.alive && B.state !== 'planted') return endRound(false, 'Has sido eliminado');
+    if (B.state !== 'planted' && game.timer <= 0) return endRound(false, 'Se acabó el tiempo sin plantar');
+  } else {
+    if (!player.alive) return endRound(false, 'Has sido eliminado');
+    if (!aliveBots && B.state !== 'planted') return endRound(true, 'Todos los atacantes eliminados');
+    if (B.state !== 'planted' && game.timer <= 0) return endRound(true, 'Se acabó el tiempo: sitios defendidos');
+  }
+}
+// Objetivo de los bots cuando no ven al jugador (devuelve un punto o null para usar el comportamiento normal)
+function bombBotGoal(b, dt) {
+  const B = game.bomb; if (!B || game.phase !== 'live') return null;
+  const S = mapSites(), C = bombCfg();
+  if (!game.attack) { // los bots atacan
+    if (B.state === 'carried' && B.carrier === b) {
+      const site = S[B.target];
+      if (Math.hypot(b.pos.x - site.x, b.pos.z - site.z) < SITE_R - 1.5) { b.plantT = (b.plantT || 0) + dt; if (b.plantT >= C.plant) { b.plantT = 0; plantBomb(b.pos, false); } return 'hold'; }
+      b.plantT = 0; return site;
+    }
+    if (B.state === 'dropped') { const near = bots.filter(x => x.alive).sort((x, y) => x.pos.distanceTo(B.pos) - y.pos.distanceTo(B.pos))[0];
+      if (near === b) { if (b.pos.distanceTo(B.pos) < 1.3) { B.state = 'carried'; B.carrier = b; setBombMesh(null, false); } return B.pos; } }
+    if (B.state === 'planted') return b.guard || (b.guard = B.pos.clone().add(new THREE.Vector3(rand(-6, 6), 0, rand(-6, 6))));
+    const site = S[B.target]; return b.escort || (b.escort = site.clone().add(new THREE.Vector3(rand(-5, 5), 0, rand(-5, 5))));
+  }
+  // los bots defienden: tras plantar, van a la bomba y la desactivan
+  if (B.state === 'planted') {
+    const near = bots.filter(x => x.alive).sort((x, y) => x.pos.distanceTo(B.pos) - y.pos.distanceTo(B.pos))[0];
+    if (near === b) { if (Math.hypot(b.pos.x - B.pos.x, b.pos.z - B.pos.z) < 1.4) { b.defT = (b.defT || 0) + dt; B.botDef = b.defT / C.defuse; if (b.defT >= C.defuse) defuseBomb(false); return 'hold'; } b.defT = 0; return B.pos; }
+    return b.guard || (b.guard = B.pos.clone().add(new THREE.Vector3(rand(-7, 7), 0, rand(-7, 7))));
+  }
+  return b.post || (b.post = S[b.name.length % S.length].clone().add(new THREE.Vector3(rand(-6, 6), 0, rand(-6, 6))));
+}
+function bombHUD() {
+  const el = $('bomb-hud'); if (!el) return;
+  const on = game.active && game.mode === 'bomb' && game.bomb; el.classList.toggle('hidden', !on); if (!on) return;
+  const B = game.bomb, C = bombCfg(); let st, k, pr = 0;
+  const side = game.attack ? 'ATACAS' : 'DEFIENDES';
+  if (B.state === 'planted') { st = `BOMBA EN ${SITE_NAME(B.site)} · ${Math.max(0, B.timer).toFixed(1)} s`; k = game.attack ? 'Protégela hasta que explote' : 'Acércate y mantén X para desactivar'; pr = B.prog || B.botDef || 0; }
+  else if (B.state === 'carried' && B.carrier === 'player') { const i = siteAt(player.pos); st = `${side} · LLEVAS LA BOMBA`; k = i >= 0 ? `Sitio ${SITE_NAME(i)}: mantén X quieto para plantar` : 'Ve al sitio A o B'; pr = B.prog; }
+  else if (B.state === 'dropped') { st = `${side} · BOMBA EN EL SUELO`; k = game.attack ? 'Pasa por encima para recogerla' : 'Los atacantes la buscan'; }
+  else if (B.state === 'defused') { st = 'BOMBA DESACTIVADA'; k = ''; }
+  else if (B.state === 'exploded') { st = 'BOMBA EXPLOTADA'; k = ''; }
+  else { st = `${side} · ${game.attack ? 'UN COMPAÑERO LLEVA LA BOMBA' : 'DEFIENDE A y B'}`; k = 'Impide que planten la bomba'; }
+  setText('bh-s', st); setText('bh-k', k); el.classList.toggle('armed', B.state === 'planted');
+  $('bh-p').style.width = Math.round(clamp(pr, 0, 1) * 100) + '%';
+}
 function startRound() {
   game.round++; game.phase = 'buy'; game.timer = 10; game.roundHurt = false;
   const keepArmor = player.alive ? player.armor : 0;
   if (!player.alive) resetLoadout();
-  placePlayer(spawnsP()[2]); player.armor = keepArmor; refillAmmo();
+  const def = game.mode === 'bomb' && Math.floor((game.round - 1) / bombCfg().swap) % 2 === 1;   // en Bomba, a mitad de partida se cambia de bando
+  placePlayer((def ? spawnsE() : spawnsP())[2]); player.armor = keepArmor; refillAmmo();
   clearBots();
   const names = BOT_NAMES.slice().sort(() => Math.random() - 0.5);
-  for (let i = 0; i < 5; i++) { const s = spawnsE()[i]; spawnBot(names[i], new THREE.Vector3(s[0], 0, s[1])); }
+  for (let i = 0; i < 5; i++) { const s = (def ? spawnsP() : spawnsE())[i % (def ? spawnsP() : spawnsE()).length]; spawnBot(names[i], new THREE.Vector3(s[0] + (def ? rand(-1, 1) : 0), 0, s[1] + (def ? rand(-1, 1) : 0))); }
+  if (game.mode === 'bomb') bombSetupRound(); else game.bomb = null;
   renderAlive();
-  banner('RONDA ' + game.round, 'Fase de compra · pulsa B', 2.5);
+  banner('RONDA ' + game.round, game.mode === 'bomb' ? (game.attack ? 'ATACAS · planta la bomba en A o B' : 'DEFIENDES · protege A y B') + ' · pulsa B para comprar' : 'Fase de compra · pulsa B', 2.5);
 }
 function endRound(win, reason) {
   if (game.phase !== 'live') return;
@@ -3545,8 +3689,8 @@ function endRound(win, reason) {
   else { game.them++; player.money += 1400 + Math.min(game.lossStreak, 4) * 500; game.lossStreak++; }
   player.money = Math.min(16000, player.money);
   banner(win ? 'RONDA GANADA' : 'RONDA PERDIDA', reason, 3.5);
-  if (game.us >= 5) setTimeout(() => endMatch(true, `Ganaste ${game.us}–${game.them}`), 2500);
-  else if (game.them >= 5) setTimeout(() => endMatch(false, `Perdiste ${game.us}–${game.them}`), 2500);
+  if (game.us >= winRounds()) setTimeout(() => endMatch(true, `Ganaste ${game.us}–${game.them}`), 2500);
+  else if (game.them >= winRounds()) setTimeout(() => endMatch(false, `Perdiste ${game.us}–${game.them}`), 2500);
 }
 function endMatch(win, reason) {
   if (game.phase === 'over') return;
@@ -3612,7 +3756,7 @@ function showHitmark(hs) {
   requestAnimationFrame(() => { h.style.transition = 'opacity .25s'; h.style.opacity = 0; });
 }
 function renderAlive() {
-  $('alive').innerHTML = game.mode === 'competitive' ? bots.map(b => `<i class="${b.alive ? '' : 'dead'}"></i>`).join('') : '';
+  $('alive').innerHTML = isRounds() ? bots.map(b => `<i class="${b.alive ? '' : 'dead'}"></i>`).join('') : '';
 }
 const hudCache = {};
 function setText(id, v) { if (hudCache[id] !== v) { hudCache[id] = v; $(id).textContent = v; } }
@@ -3623,15 +3767,16 @@ function updateHUD() {
   const mel = WEAPONS[wk].melee;
   setText('h-wn', mel ? skinLabel(skinFor('knife')).replace(/ \| .*/, '').toUpperCase() : WEAPONS[wk].name.toUpperCase());
   setText('h-mag', mel ? '∞' : player.reloading > 0 ? '··' : am.mag); setText('h-res', mel ? '—' : am.res);
-  if (game.mode === 'competitive') {
+  if (isRounds()) {
     setText('s-us', game.us); setText('s-them', game.them);
-    setText('s-phase', game.phase === 'buy' ? 'COMPRA · R' + game.round : 'RONDA ' + game.round);
+    setText('s-phase', (game.phase === 'buy' ? 'COMPRA · R' + game.round : 'RONDA ' + game.round) + (game.mode === 'bomb' ? (game.attack ? ' · ATAQUE' : ' · DEFENSA') : ''));
   } else {
     setText('s-us', game.kills); setText('s-them', game.deaths);
     setText('s-phase', game.mode === 'deathmatch' ? 'BAJAS / MUERTES · META 20' : 'BAJAS / MUERTES');
     if (game.mode === 'gungame') setText('ggbar', `ARMA ${game.ggIdx + 1}/${GG_LADDER.length} · ${WEAPONS[GG_LADDER[Math.min(game.ggIdx, GG_LADDER.length - 1)]].name.toUpperCase()} · ${game.ggKills}/${GG_KILLS_PER}`);
   }
-  setText('s-clock', fmtTime(game.timer));
+  setText('s-clock', game.mode === 'bomb' && game.bomb && game.bomb.state === 'planted' ? 'C4 · ' + Math.max(0, Math.ceil(game.bomb.timer)) : fmtTime(Math.max(0, game.timer)));
+  bombHUD();
   // mira dinámica
   { const c = xhCfg(), sp = c.dyn ? Math.round(currentSpread() * 260 * 2) / 2 : 0, k = JSON.stringify(c) + sp;
     if (hudCache.xh !== k) { hudCache.xh = k; layoutXH([...$('xh').children], c, sp); } }
@@ -3641,7 +3786,7 @@ function updateHUD() {
 }
 
 /* ---------------- MENÚ DE COMPRA ---------------- */
-function canBuy() { return game.mode === 'competitive' && game.phase === 'buy' && player.alive; }
+function canBuy() { return isRounds() && game.phase === 'buy' && player.alive; }
 function renderBuy() {
   $('buy-money').textContent = '$' + player.money;
   $('buy-sub').textContent = canBuy() ? `Fase de compra · ${Math.ceil(game.timer)} s` : 'Solo disponible en la fase de compra';
@@ -3665,7 +3810,7 @@ $('buycols').addEventListener('click', e => {
 });
 function toggleBuy(open) {
   if (open === undefined) open = !game.buyOpen;
-  if (open && game.mode !== 'competitive') return;
+  if (open && !isRounds()) return;
   game.buyOpen = open; $('buy').classList.toggle('hidden', !open);
   if (open) { renderBuy(); if (document.pointerLockElement) document.exitPointerLock(); }
   else if (game.active && game.phase !== 'over') requestLock();
@@ -3731,10 +3876,10 @@ document.addEventListener('keyup', e => { keys[e.code] = false; });
 /* ---------------- ACTUALIZACIÓN DEL JUGADOR ---------------- */
 function updatePlayer(dt, now) {
   if (!player.alive) {
-    if (game.mode !== 'competitive') { player.respawnT -= dt; if (player.respawnT <= 0) { const p = farSpawn(averageBotPos()); placePlayer([p.x, p.z]); refillAmmo(); if (game.mode === 'deathmatch') player.armor = 100; } }
+    if (!isRounds()) { player.respawnT -= dt; if (player.respawnT <= 0) { const p = farSpawn(averageBotPos()); placePlayer([p.x, p.z]); refillAmmo(); if (game.mode === 'deathmatch') player.armor = 100; } }
     return;
   }
-  const frozen = game.mode === 'competitive' && game.phase === 'buy';
+  const frozen = isRounds() && game.phase === 'buy';
   const W = WEAPONS[curW()];
   player.crouch = clamp(player.crouch + (keys.KeyC ? dt : -dt) * 8, 0, 1);
   let speed = W.speed * (player.scoped ? 0.55 : 1);
@@ -3862,17 +4007,18 @@ function loop() {
   }
   if (!game.paused && game.phase !== 'over') {
     updatePlayer(dt, now);
-    const frozen = game.mode === 'competitive' && game.phase === 'buy';
+    const frozen = isRounds() && game.phase === 'buy';
     bots.forEach(b => updateBot(b, dt, frozen));
     // fases
-    if (game.mode === 'competitive') {
-      if (game.phase === 'buy') { game.timer -= dt; if (game.buyOpen) renderBuy(); if (game.timer <= 0) { game.phase = 'live'; game.timer = 105; toggleBuy(false); banner('¡ADELANTE!', 'Elimina a todos los hostiles', 1.5); } }
+    if (isRounds()) {
+      if (game.phase === 'buy') { game.timer -= dt; if (game.buyOpen) renderBuy(); if (game.timer <= 0) { game.phase = 'live'; game.timer = game.mode === 'bomb' ? bombCfg().round : 105; toggleBuy(false); banner('¡ADELANTE!', game.mode === 'bomb' ? (game.attack ? 'Planta la bomba en A o B' : 'Defiende los sitios A y B') : 'Elimina a todos los hostiles', 1.5); } }
+      else if (game.mode === 'bomb' && game.phase === 'live') { if (game.phase === 'live' && !(game.bomb && game.bomb.state === 'planted')) game.timer -= dt; bombTick(dt); }
       else if (game.phase === 'live') {
         game.timer -= dt;
         if (!player.alive) endRound(false, 'Has sido eliminado');
         else if (bots.every(b => !b.alive)) endRound(true, 'Todos los hostiles eliminados');
         else if (game.timer <= 0) endRound(false, 'Se acabó el tiempo');
-      } else if (game.phase === 'end') { game.endT -= dt; if (game.endT <= 0 && game.us < 5 && game.them < 5) startRound(); }
+      } else if (game.phase === 'end') { game.endT -= dt; if (game.endT <= 0 && game.us < winRounds() && game.them < winRounds()) startRound(); }
     } else if (game.phase === 'live') {
       game.timer -= dt;
       if (game.timer <= 0) endMatch(game.mode === 'deathmatch' ? game.kills >= 20 : false, game.mode === 'deathmatch' ? `Tiempo: ${game.kills} bajas` : 'Se acabó el tiempo');
@@ -5294,7 +5440,20 @@ const FIREBASE_CONFIG = {
 const CLOUD_CFG_KEY = 'tstrike_cloud_cfg';
 const FB_VERSION = '11.6.1';
 const cloud = { on: false, fb: null, auth: null, db: null, worldRef: null, unsub: null, inTx: false, saveT: null, pendingName: null };
-const SHARED_KEYS = ['market', 'clans', 'tournaments', 'customSkins', 'customWeapons', 'minted', 'accounts', 'owner', 'roles', 'inbox', 'customBadges', 'customChallenges', 'chalCfg', 'customCrates', 'econ', 'customCosm', 'feeCfg', 'trophyCfg', 'crateSold'];
+const BOMB_FIELDS = [['round', 'Tiempo de ronda (s)', 40, 240], ['bomb', 'Cuenta atrás de la bomba (s)', 15, 90], ['plant', 'Tiempo para plantar (s)', 1, 10], ['defuse', 'Tiempo para desactivar (s)', 2, 15],
+  ['win', 'Rondas para ganar', 2, 16], ['swap', 'Cambio de bando cada (rondas)', 1, 15], ['plantBonus', 'Premio por plantar ($)', 0, 3000], ['defuseBonus', 'Premio por desactivar ($)', 0, 3000]];
+function renderBombEd() {
+  const el = $('bm-ed'); if (!el || el.dataset.v === JSON.stringify(DB.bombCfg || {})) return; el.dataset.v = JSON.stringify(DB.bombCfg || {}); const C = bombCfg();
+  el.innerHTML = BOMB_FIELDS.map(([k, n, mi, ma]) => `<label style="display:flex;flex-direction:column;gap:4px;font-size:11px;color:#aaa;letter-spacing:.06em">${n}<input class="inp" type="number" min="${mi}" max="${ma}" step="${k === 'plant' || k === 'defuse' ? 0.5 : 1}" data-bm="${k}" value="${C[k]}" style="margin:0"></label>`).join('');
+}
+setInterval(() => { if ($('bm-ed') && $('bm-ed').offsetParent) renderBombEd(); }, 700);
+document.addEventListener('click', e => {
+  const t = e.target; if (!t || (t.id !== 'bm-save' && t.id !== 'bm-reset')) return;
+  const cfg = {}; if (t.id === 'bm-save') BOMB_FIELDS.forEach(([k, , mi, ma]) => { const v = parseFloat(document.querySelector(`[data-bm="${k}"]`).value); if (!isNaN(v)) cfg[k] = clamp(v, mi, ma); });
+  commit(() => { if (!isOwner()) return admErr(NOT_OWNER); DB.bombCfg = cfg; admOk(t.id === 'bm-save' ? 'Modo Bomba guardado.' : 'Modo Bomba restaurado.'); });
+  $('bm-ed').dataset.v = ''; renderBombEd();
+});
+const SHARED_KEYS = ['market', 'clans', 'tournaments', 'customSkins', 'customWeapons', 'minted', 'accounts', 'owner', 'roles', 'inbox', 'customBadges', 'customChallenges', 'chalCfg', 'customCrates', 'econ', 'customCosm', 'feeCfg', 'trophyCfg', 'bombCfg', 'crateSold'];
 
 function cloudConfig() {
   if (FIREBASE_CONFIG) return FIREBASE_CONFIG;
