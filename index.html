@@ -993,6 +993,12 @@ html.th-red .t1-slots i{background:linear-gradient(90deg,#8f0710,var(--red))}
 html.th-red #mk.t3 .mk-t{color:#fff;text-shadow:0 0 22px rgba(225,15,26,1),0 4px 0 #000}
 html.th-red #mk .mk-fl{background:radial-gradient(ellipse at center,rgba(255,120,110,.5),rgba(225,15,26,.18) 45%,transparent 70%)}
 
+
+/* Centrado de ventanas (.drawer) sin transform: la animación panelIn lo anulaba */
+.drawer{left:0!important;right:0!important;margin:0 auto!important;transform:none!important;width:min(1100px,calc(100% - 44px))!important;max-width:calc(100% - 44px)!important;box-sizing:border-box}
+html:not(.no-anim) #lobby main>section:not(.hidden) .drawer{animation-name:drawerIn}
+@keyframes drawerIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+.lad-tbl-wrap{overflow-x:auto}.lad-row{min-width:860px}
 </style>
 </head>
 <body>
