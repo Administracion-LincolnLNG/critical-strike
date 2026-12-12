@@ -1722,6 +1722,16 @@ SKINS.push(
   // ---- Objetos especiales de la Caja de Suministro ----
   { id: 'k_garra_tigre',   w: 'knife', km: 'garra',   name: 'Tigre Rojo', rarity: 'ESPECIAL', c1: '#ff2424', c2: '#0a0a0a', pat: 'tiger' },
   { id: 'k_tactico_senal', w: 'knife', km: 'tactico', name: 'Señal',      rarity: 'ESPECIAL', c1: '#050505', c2: '#ff4040', pat: 'circuit', glow: true },
+  { id: 'mys_k_garra',   crate: 'misterio', w: 'knife', km: 'garra',    name: 'Brasa Nocturna',      rarity: 'ÉPICA',      c1: '#1a0606', c2: '#ff3a1a', pat: 'tiger' },
+  { id: 'mys_k_tac',     crate: 'misterio', w: 'knife', km: 'tactico',  name: 'Asfalto Urbano',      rarity: 'RARA',       c1: '#3a3d42', c2: '#0f1012', pat: 'camo' },
+  { id: 'mys_k_mach',    crate: 'misterio', w: 'knife', km: 'machete',  name: 'Selva Húmeda',        rarity: 'RARA',       c1: '#243a1c', c2: '#8fb04a', pat: 'moss' },
+  { id: 'mys_k_daga',    crate: 'misterio', w: 'knife', km: 'daga',     name: 'Hielo Azul',          rarity: 'ÉPICA',      c1: '#dff4ff', c2: '#3a7ecf', pat: 'hex' },
+  { id: 'mys_k_bay',     crate: 'misterio', w: 'knife', km: 'bayoneta', name: 'Acero Forjado',       rarity: 'RARA',       c1: '#8a9099', c2: '#2a2e33', pat: 'carbon' },
+  { id: 'mys_k_mar',     crate: 'misterio', w: 'knife', km: 'mariposa', name: 'Violeta Eléctrica',   rarity: 'LEGENDARIA', c1: '#2a0f4a', c2: '#b48cff', c3: '#ffffff', pat: 'circuit', glow: true },
+  { id: 'mys_k_pleg',    crate: 'misterio', w: 'knife', km: 'plegable', name: 'Carbono Rojo',        rarity: 'ÉPICA',      c1: '#141414', c2: '#ff2424', pat: 'carbon' },
+  { id: 'mys_k_gan',     crate: 'misterio', w: 'knife', km: 'gancho',   name: 'Arena del Desierto',  rarity: 'RARA',       c1: '#d9b77a', c2: '#7a5a2c', pat: 'waves' },
+  { id: 'mys_k_caz',     crate: 'misterio', w: 'knife', km: 'cazador',  name: 'Dragón Dorado',       rarity: 'LEGENDARIA', c1: '#e2bd63', c2: '#3a2c12', pat: 'scales', glow: true },
+  { id: 'mys_k_emp',     crate: 'misterio', w: 'knife', km: 'empuje',   name: 'Mármol Negro',        rarity: 'MÍTICA',     c1: '#0a0a0a', c2: '#f2f2f2', pat: 'stripes', glow: true },
   { id: 'g_tac_carbono',   w: 'gloves', gm: 'tacticos', name: 'Carbono',  rarity: 'ESPECIAL', c1: '#1c1c1c', c2: '#3a3a3a', pat: 'carbon' },
   { id: 'g_moto_asfalto',  w: 'gloves', gm: 'moto',   name: 'Asfalto Rojo', rarity: 'ESPECIAL', c1: '#2a2a2a', c2: '#ff2424', pat: 'stripes', patAlpha: 0.8 }
 );
@@ -1962,6 +1972,7 @@ const CRATES = [
   { id: 'joyas', name: 'Caja Joyas', theme: 'Filigrana · pavé · armadura dorada', price: 3500, c1: '#f2e2b0', c2: '#14110a', icon: '❖', desc: 'Diamantes con filigrana, pavé de brillantes y placas de armadura dorada para armas y cuchillos ★.' },
   { id: 'guantera', name: 'Caja Guantera', theme: 'Solo guantes · de Rara a ★', price: 1800, c1: '#c9ced6', c2: '#121418', icon: '◈', desc: 'Solo guantes: 12 acabados para los 4 modelos (táctico, deportivo, explorador y moto), desde camuflaje hasta Escama Imperial y Armadura de Campeón ★.' },
   { id: 'filos', name: 'Caja Filos', theme: 'Solo cuchillos · 8 modelos nuevos', price: 2200, c1: '#d8dde3', c2: '#1a1d22', icon: '✦', desc: 'Solo cuchillos: bayoneta, mariposa, navaja plegable, gancho de campo, cazador, dagas de empuje, estilete y esqueleto. De Rara a Escama Imperial ★.' },
+  { id: 'misterio', name: 'Cuchillo Misterioso Aleatorio', theme: 'Un cuchillo al azar · 10 ramas', price: 2800, c1: '#7a5cff', c2: '#0b0a14', icon: '?', desc: 'Un cuchillo al azar entre 10 modelos, uno por rama: garra, táctico, machete, daga, bayoneta, mariposa, plegable, gancho, cazador y empuje.' },
   { id: 'torneo', name: 'Caja de Torneo', theme: 'Serie Pro League · exclusiva · 500 cajas', price: 5000, stock: 500, c1: '#39ff7a', c2: '#06100a', icon: '★', desc: 'Exclusiva: skins MÍTICAS de la serie Pro League (neón, franjas y estrella con «PRO LEAGUE») para fusil, DMR, subfusil, escopeta, francotirador, ametralladora y cuchillo. Solo existen 500 cajas.' },
   { id: 'mystic', name: 'Caja Mystic', theme: 'Premio de la clasificación · solo míticas y ★', price: 0, reward: true, rar: ['MÍTICA', 'ESPECIAL'], c1: '#b06bff', c2: '#0d0816', icon: '✧', desc: 'No se vende: solo la ganan los 3 primeros de la clasificación mensual. Contiene objetos MÍTICOS y especiales ★ de todas las cajas.' },
   { id: 'obsidiana', name: 'Caja Obsidiana', theme: 'Edición limitada · 999 cajas', price: 5999, stock: 999, c1: '#e2bd63', c2: '#0a0908', icon: '◆', desc: 'Escamas negras con filos de oro y diamantes. Solo existen 999 cajas y cada skin tiene suministro limitado (Común 999 → ★ 25).' }
@@ -4145,7 +4156,7 @@ function killBot(b, wkey, hs) {
   { const wc = WCLASS[(WEAPONS[wkey] || {}).model]; if (wc) game.wk[wc] = (game.wk[wc] || 0) + 1; }
   feed(P.name, WEAPONS[wkey].name, b.name, hs, true);
   sfx.kill(); multiKill();
-  if (isRounds()) { player.money = Math.min(16000, player.money + WEAPONS[wkey].reward); }
+  if (isRounds() || game.mode === 'deathmatch') { player.money = Math.min(16000, player.money + WEAPONS[wkey].reward); }
   if (game.mode === 'gungame') {
     game.ggKills++;
     if (game.ggKills >= GG_KILLS_PER) {
@@ -4570,17 +4581,19 @@ function updateHUD() {
 }
 
 /* ---------------- MENÚ DE COMPRA ---------------- */
-function canBuy() { return isRounds() && game.phase === 'buy' && player.alive; }
+function canBuy() { return ((isRounds() && game.phase === 'buy') || game.mode === 'deathmatch') && player.alive; }
+let lastBuyHtml = '';
 function renderBuy() {
   $('buy-money').textContent = '$' + player.money;
-  $('buy-sub').textContent = canBuy() ? `Fase de compra · ${Math.ceil(game.timer)} s` : 'Solo disponible en la fase de compra';
+  $('buy-sub').textContent = game.mode === 'deathmatch' && canBuy() ? 'Duelo libre · compra cuando quieras' : canBuy() ? `Fase de compra · ${Math.ceil(game.timer)} s` : 'Solo disponible en la fase de compra';
   const item = (label, sub, price, act) => `<button class="buyitem ${price > player.money || !canBuy() ? 'no' : ''}" data-act="${act}"><span>${label}<small>${sub}</small></span><span class="p">$${price}</span></button>`;
-  $('buycols').innerHTML =
+  const _bh =
     `<div><h4>EQUIPO</h4>${item('Blindaje + casco', 'Reduce el daño recibido', 650, 'armor')}${item('Munición completa', 'Recarga todas tus armas', 200, 'ammo')}</div>` +
     [['Pistolas', 'Subfusiles', 'Escopetas'], ['Fusiles', 'Francotiradores', 'Ametralladoras']].map(cats => `<div>${cats.map(c => {
       const ks = Object.keys(WEAPONS).filter(k => WEAPONS[k].cat === c && WEAPONS[k].price > 0);
       return ks.length ? `<h4>${c.toUpperCase()}</h4>` + ks.map(k => item(WEAPONS[k].name, WEAPONS[k].desc || '', WEAPONS[k].price, 'w:' + k)).join('') : '';
     }).join('')}</div>`).join('');
+  if (_bh !== lastBuyHtml) { lastBuyHtml = _bh; $('buycols').innerHTML = _bh; } // no rehacer los botones cada fotograma: el clic se perdía
 }
 $('buycols').addEventListener('click', e => {
   const b = e.target.closest('.buyitem'); if (!b || !canBuy()) return;
@@ -4594,7 +4607,7 @@ $('buycols').addEventListener('click', e => {
 });
 function toggleBuy(open) {
   if (open === undefined) open = !game.buyOpen;
-  if (open && !isRounds()) return;
+  if (open && !isRounds() && game.mode !== 'deathmatch') return;
   game.buyOpen = open; $('buy').classList.toggle('hidden', !open);
   if (open) { renderBuy(); if (document.pointerLockElement) document.exitPointerLock(); }
   else if (game.active && game.phase !== 'over') requestLock();
@@ -4871,6 +4884,7 @@ function loop() {
       else if (game.mode === 'bomb' && game.phase === 'live') { if (game.phase === 'live' && !(game.bomb && game.bomb.state === 'planted')) game.timer -= dt; bombTick(dt); }
       else if (game.phase === 'live') {
         game.timer -= dt;
+        if (game.buyOpen && game.mode === 'deathmatch') renderBuy();
         if (!player.alive) endRound(false, 'Has sido eliminado');
         else if (bots.every(b => !b.alive)) endRound(true, 'Todos los hostiles eliminados');
         else if (game.timer <= 0) endRound(false, 'Se acabó el tiempo');
