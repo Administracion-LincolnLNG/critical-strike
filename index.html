@@ -12,7 +12,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
 :root{
-  --red:#f2b233; --red-hi:#ffd36b; --red-dk:#9c7214; --steel:#8b939c;
+  --red:#f2b233; --red-hi:#ffd36b; --red-dk:#9c7214; --acc:242,178,51; --steel:#8b939c;
   --black:#0c0e10; --ink:#111111; --ink2:#1b1b1b; --line:rgba(255,255,255,.12);
   --white:#f5f5f5; --grey:#9a9a9a;
 }
@@ -27,10 +27,10 @@ input,select{font-family:inherit}
 /* ---------- Componentes ---------- */
 .panel{background:linear-gradient(160deg,rgba(20,20,20,.92),rgba(6,6,6,.95));border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.6);backdrop-filter:blur(10px)}
 .btn{border:1px solid var(--line);background:rgba(255,255,255,.04);padding:8px 12px;font-weight:700;font-size:13px;letter-spacing:.04em;transition:.15s;text-transform:uppercase}
-.btn:hover{border-color:var(--red);background:rgba(242,178,51,.12)}
-.btn.sel{border-color:var(--red);background:rgba(242,178,51,.22);box-shadow:inset 0 0 0 1px var(--red)}
+.btn:hover{border-color:var(--red);background:rgba(var(--acc),.12)}
+.btn.sel{border-color:var(--red);background:rgba(var(--acc),.22);box-shadow:inset 0 0 0 1px var(--red)}
 .btn-red{background:var(--red);color:#fff;border:0;font-family:'Oxanium';font-weight:900;letter-spacing:.06em;transition:.15s;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
-.btn-red:hover{background:var(--red-hi);box-shadow:0 0 30px rgba(242,178,51,.6)}
+.btn-red:hover{background:var(--red-hi);box-shadow:0 0 30px rgba(var(--acc),.6)}
 .label{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--grey);text-transform:uppercase}
 .tag{font-size:10px;font-weight:700;padding:2px 6px;letter-spacing:.05em;text-transform:uppercase}
 .bar{height:4px;background:#222;overflow:hidden}.bar>i{display:block;height:100%;background:var(--red);transition:width .3s}
@@ -128,7 +128,7 @@ input,select{font-family:inherit}
 #hitmark:before,#hitmark:after{content:'';position:absolute;background:#fff;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;clip-path:polygon(0 0,100% 0,100% 35%,0 35%,0 65%,100% 65%,100% 100%,0 100%)}
 #hitmark:after{transform:rotate(90deg)}
 #hitmark.hs:before,#hitmark.hs:after{background:var(--red-hi)}
-#vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(242,178,51,.55));opacity:0;transition:opacity .25s}
+#vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(var(--acc),.55));opacity:0;transition:opacity .25s}
 #dmgdir{position:absolute;left:50%;top:50%;width:220px;height:220px;margin:-110px;opacity:0;transition:opacity .4s}
 #dmgdir:before{content:'';position:absolute;left:50%;top:0;margin-left:-26px;border:26px solid transparent;border-bottom:16px solid var(--red);border-top:0}
 #scope{position:absolute;inset:0;background:radial-gradient(circle at center,transparent 0,transparent 33vh,#000 33.3vh)}
@@ -167,7 +167,7 @@ input,select{font-family:inherit}
 .inp{width:100%;background:#0b0b0b;border:1px solid var(--line);color:#fff;padding:10px 12px;font-size:15px;font-weight:600;margin:4px 0 10px;outline:none}
 .inp:focus{border-color:var(--red)}
 select.inp{padding:9px 10px}
-.msg{padding:8px 12px;font-weight:700;font-size:13px;margin-bottom:10px;border-left:3px solid var(--red);background:rgba(242,178,51,.12)}
+.msg{padding:8px 12px;font-weight:700;font-size:13px;margin-bottom:10px;border-left:3px solid var(--red);background:rgba(var(--acc),.12)}
 .msg.ok{border-color:#fff;background:rgba(255,255,255,.08)}
 .card{border:1px solid var(--line);background:#0b0b0b;padding:14px;margin-bottom:12px}
 .card h4{font-size:12px;letter-spacing:.08em;color:var(--red-hi);margin-bottom:10px;text-transform:uppercase}
@@ -220,15 +220,15 @@ body{background:#080b10}
 .card h4{font-family:var(--mono);font-weight:400;letter-spacing:.09em}
 .card h4::before{content:'▌';color:var(--red);margin-right:6px}
 .li{background:#070707;border-color:rgba(255,255,255,.07)}
-.li:hover{border-color:rgba(242,178,51,.5)}
+.li:hover{border-color:rgba(var(--acc),.5)}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:#080b10}::-webkit-scrollbar-thumb{background:#2a2a2a;border:1px solid #000}::-webkit-scrollbar-thumb:hover{background:var(--red)}
 
 /* barra superior + teletipo de estado */
-#topbar{background:linear-gradient(180deg,rgba(0,0,0,.95),rgba(0,0,0,.75));border-bottom:1px solid rgba(242,178,51,.45);box-shadow:0 1px 0 rgba(0,0,0,.8),0 6px 30px rgba(0,0,0,.6)}
+#topbar{background:linear-gradient(180deg,rgba(0,0,0,.95),rgba(0,0,0,.75));border-bottom:1px solid rgba(var(--acc),.45);box-shadow:0 1px 0 rgba(0,0,0,.8),0 6px 30px rgba(0,0,0,.6)}
 #nav button{font-family:var(--mono);font-weight:400;letter-spacing:.05em;position:relative;padding:8px 11px}
 @media (max-width:1500px){#nav button small{display:none}.wallet div{padding:5px 8px}}
 #nav button small{color:var(--red);font-size:10px;margin-right:5px;opacity:.85}
-#nav button.on{background:linear-gradient(0deg,rgba(242,178,51,.22),transparent)}
+#nav button.on{background:linear-gradient(0deg,rgba(var(--acc),.22),transparent)}
 .wallet div{font-family:var(--mono);font-weight:400;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
 #ticker{display:flex;gap:22px;align-items:center;padding:4px 22px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#8a8a8a;background:rgba(0,0,0,.7);border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap;overflow:hidden}
 #ticker b{color:#fff;font-weight:400}
@@ -318,7 +318,7 @@ body{background:#080b10}
 .sbar{height:6px;background:#1c1c1c;margin:3px 0 8px}.sbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--red-dk),var(--red-hi))}
 .texgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;max-height:200px;overflow:auto;padding:2px}
 .texgrid button{height:58px;background-color:#1a1a1a;background-size:cover;background-position:center;border:2px solid transparent;position:relative;font-size:10px;font-family:var(--mono);color:#fff;text-shadow:0 1px 2px #000;display:flex;align-items:flex-end;padding:3px;text-align:left;line-height:1.1}
-.texgrid button.on{border-color:var(--red);box-shadow:0 0 10px rgba(242,178,51,.6)}
+.texgrid button.on{border-color:var(--red);box-shadow:0 0 10px rgba(var(--acc),.6)}
 .urow{display:grid;grid-template-columns:1.4fr 1.6fr auto;gap:10px;align-items:center}
 .urow .acts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
 .urow .acts .btn{padding:5px 8px;font-size:11px}
@@ -334,7 +334,7 @@ body{background:#080b10}
 .ars-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:auto;flex:1;align-content:start;padding-right:4px}
 .wtile{border:1px solid rgba(255,255,255,.08);background:#080808;padding:8px;cursor:pointer;text-align:left;position:relative;transition:.12s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
 .wtile:hover{border-color:rgba(255,255,255,.4)}
-.wtile.on{border-color:var(--red);background:linear-gradient(180deg,rgba(242,178,51,.18),rgba(242,178,51,.04))}
+.wtile.on{border-color:var(--red);background:linear-gradient(180deg,rgba(var(--acc),.18),rgba(var(--acc),.04))}
 .wtile .sw{height:44px;background-size:cover;background-position:center;margin-bottom:6px;position:relative;border-left:3px solid var(--sk,#555)}
 .wtile .sw:after{content:'';position:absolute;left:10%;right:10%;top:40%;height:20%;background:rgba(0,0,0,.35)}
 .wtile .n{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -360,18 +360,18 @@ body{background:#080b10}
    ===================================================================== */
 :root{--r:16px;--r-sm:10px;--glass:rgba(14,14,16,.42);--glass-b:rgba(255,255,255,.14);--blur:blur(18px) saturate(150%)}
 #fx-scan{background:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.5) 100%)}
-.panel{background:linear-gradient(140deg,rgba(255,255,255,.09),rgba(255,255,255,.015) 45%,rgba(242,178,51,.05)),rgba(18,20,23,.5);
+.panel{background:linear-gradient(140deg,rgba(255,255,255,.09),rgba(255,255,255,.015) 45%,rgba(var(--acc),.05)),rgba(18,20,23,.5);
   -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-b);border-radius:20px;
   box-shadow:0 24px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.4)}
 .panel::before{left:0;top:0;right:0;bottom:0;width:auto;height:auto;border:0;border-radius:inherit;z-index:-1;
-  background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 35%),radial-gradient(circle at 0 0,rgba(242,178,51,.10),transparent 40%)}
+  background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 35%),radial-gradient(circle at 0 0,rgba(var(--acc),.10),transparent 40%)}
 .panel::after{display:none}
 .btn,.btn-red,.skin,.wtile,.wallet div,#radar,#score>div,#banner,#toast,#plate .av,.logo b,.btn.sel{clip-path:none}
 .btn{border-radius:var(--r-sm);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.btn:hover{background:rgba(242,178,51,.16);border-color:rgba(255,160,77,.6);box-shadow:0 6px 22px rgba(242,178,51,.22)}
-.btn.sel{background:linear-gradient(180deg,rgba(242,178,51,.38),rgba(242,178,51,.16));border-color:rgba(255,170,90,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 20px rgba(242,178,51,.25)}
+.btn:hover{background:rgba(var(--acc),.16);border-color:rgba(255,160,77,.6);box-shadow:0 6px 22px rgba(var(--acc),.22)}
+.btn.sel{background:linear-gradient(180deg,rgba(var(--acc),.38),rgba(var(--acc),.16));border-color:rgba(255,170,90,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 20px rgba(var(--acc),.25)}
 .btn.sel::after{border-radius:50%}
-.btn-red{border-radius:14px;color:#1a1305;background:linear-gradient(180deg,#ffd76e,#e0a321 55%,#b98112);box-shadow:0 10px 32px rgba(242,178,51,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-red{border-radius:14px;color:#1a1305;background:linear-gradient(180deg,#ffd76e,#e0a321 55%,#b98112);box-shadow:0 10px 32px rgba(var(--acc),.45),inset 0 1px 0 rgba(255,255,255,.4)}
 .btn-red:hover{background:linear-gradient(180deg,#ffe49a,#f0b432 55%,#c98d16)}
 .inp,.field input[type=text]{border-radius:var(--r-sm);background:rgba(0,0,0,.32)!important;border-color:rgba(255,255,255,.14)!important}
 .card{border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.09);border-left:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
@@ -379,7 +379,7 @@ body{background:#080b10}
 .li{border-radius:12px;background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.07)}
 .skin,.wtile{border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);overflow:hidden}
 .skin .sw,.wtile .sw{border-radius:9px}
-.skin.eq,.wtile.on{border-color:rgba(255,160,77,.8);box-shadow:0 0 0 1px rgba(242,178,51,.5),0 8px 26px rgba(242,178,51,.25);background:linear-gradient(180deg,rgba(242,178,51,.16),rgba(255,255,255,.03))}
+.skin.eq,.wtile.on{border-color:rgba(255,160,77,.8);box-shadow:0 0 0 1px rgba(var(--acc),.5),0 8px 26px rgba(var(--acc),.25);background:linear-gradient(180deg,rgba(var(--acc),.16),rgba(255,255,255,.03))}
 .wtile .k{border-radius:20px}
 .stat{border-radius:14px;background:rgba(255,255,255,.04)}
 .badge{border-radius:14px;background:rgba(255,255,255,.035)}
@@ -394,8 +394,8 @@ body{background:#080b10}
 #topbar{margin:10px 14px 0;border-radius:18px;background:rgba(18,20,23,.5);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.15)}
 #nav{gap:2px}
 #nav button{border-radius:12px;border-bottom:0}
-#nav button.on{background:linear-gradient(180deg,rgba(242,178,51,.4),rgba(242,178,51,.15));box-shadow:inset 0 0 0 1px rgba(255,170,90,.6),0 4px 18px rgba(242,178,51,.3)}
-.logo b{border-radius:10px;box-shadow:0 4px 16px rgba(242,178,51,.5)}
+#nav button.on{background:linear-gradient(180deg,rgba(var(--acc),.4),rgba(var(--acc),.15));box-shadow:inset 0 0 0 1px rgba(255,170,90,.6),0 4px 18px rgba(var(--acc),.3)}
+.logo b{border-radius:10px;box-shadow:0 4px 16px rgba(var(--acc),.5)}
 #cloud-badge{border-radius:8px}
 .wallet div{border-radius:12px;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
 #ticker{margin:6px 14px 0;border-radius:12px;background:rgba(0,0,0,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.06)}
@@ -405,8 +405,8 @@ body{background:#080b10}
 .overlay .box{border-radius:24px}
 .tabs2{border-radius:14px}.tabs2 button{border-radius:10px}
 .own-tabs button{border-radius:14px;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
-.own-tabs button.on{background:linear-gradient(180deg,#ffd76e,#e0a321 55%,#b98112);color:#1a1305;box-shadow:0 8px 24px rgba(242,178,51,.35)}
-.step>.n{border-radius:50%;background:rgba(242,178,51,.12)}
+.own-tabs button.on{background:linear-gradient(180deg,#ffd76e,#e0a321 55%,#b98112);color:#1a1305;box-shadow:0 8px 24px rgba(var(--acc),.35)}
+.step>.n{border-radius:50%;background:rgba(var(--acc),.12)}
 .own-prev{border-radius:16px;background:rgba(0,0,0,.3)}.own-prev .sw{border-radius:12px}
 .texgrid button{border-radius:10px}
 .desc{border-left:0;padding:8px 10px;background:rgba(255,255,255,.04);border-radius:10px}
@@ -426,7 +426,7 @@ body{background:#080b10}
 #alive i{border-radius:3px}
 /* Retos */
 #nav button{position:relative}
-#nav .dot{position:absolute;top:3px;right:4px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;font-size:10px;font-weight:700;line-height:16px;font-style:normal;box-shadow:0 0 12px rgba(242,178,51,.8)}
+#nav .dot{position:absolute;top:3px;right:4px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;font-size:10px;font-weight:700;line-height:16px;font-style:normal;box-shadow:0 0 12px rgba(var(--acc),.8)}
 .ch-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 4px}
 .ch-sum div{border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:10px 12px}
 .ch-sum b{display:block;font-family:Oxanium;font-size:20px;margin-top:2px}
@@ -434,13 +434,13 @@ body{background:#080b10}
 .ch-grp span{color:#8a8a8a;letter-spacing:.04em;text-transform:none}
 .ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
 .chal{border-radius:16px;padding:12px 14px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);display:flex;flex-direction:column;gap:7px}
-.chal.ready{border-color:rgba(255,160,77,.85);box-shadow:0 0 0 1px rgba(242,178,51,.45),0 8px 26px rgba(242,178,51,.28);background:linear-gradient(180deg,rgba(242,178,51,.16),rgba(255,255,255,.02))}
+.chal.ready{border-color:rgba(255,160,77,.85);box-shadow:0 0 0 1px rgba(var(--acc),.45),0 8px 26px rgba(var(--acc),.28);background:linear-gradient(180deg,rgba(var(--acc),.16),rgba(255,255,255,.02))}
 .chal.got{opacity:.5}
 .chal .hd{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .chal .hd b{font-size:15px}
 .chal .hd .tag{border:1px solid rgba(255,255,255,.2);color:#ccc}
 .chal .ds{font-size:13px;color:#bdbdbd}
-.chal .rw{font-size:12px;color:#fff;background:rgba(242,178,51,.14);border:1px solid rgba(242,178,51,.35);border-radius:10px;padding:4px 9px;align-self:flex-start}
+.chal .rw{font-size:12px;color:#fff;background:rgba(var(--acc),.14);border:1px solid rgba(var(--acc),.35);border-radius:10px;padding:4px 9px;align-self:flex-start}
 .chal .pr{display:flex;align-items:center;gap:8px;font-size:12px;color:#aaa}
 .chal .pr .bar{flex:1;height:6px;background:rgba(255,255,255,.08)}
 .chal .btn-red{padding:9px 16px;font-size:12px;align-self:flex-start}
@@ -469,7 +469,7 @@ body{background:#080b10}
 .gs-users{display:flex;flex-direction:column;gap:6px;max-height:380px;overflow:auto}
 .gs-u{display:flex;gap:8px;align-items:center;text-align:left;padding:6px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
 .gs-u small{display:block;font-family:var(--mono);font-size:10px;color:#9aa4b0}
-.gs-u.on{border-color:var(--red);background:rgba(242,178,51,.14)}
+.gs-u.on{border-color:var(--red);background:rgba(var(--acc),.14)}
 .gs-items{max-height:380px;overflow:auto}
 .gs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .gs-it{border-radius:12px;border:1px solid rgba(255,255,255,.1);padding:6px;cursor:pointer;text-align:center;font-size:12px}.gs-it.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
@@ -490,7 +490,7 @@ body{background:#080b10}
 .rk-line b{font-family:var(--mono);font-size:12px;letter-spacing:.06em}
 .rk-line>div{display:flex;gap:6px;flex-wrap:wrap}
 .rk-cell{width:72px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--mono);font-size:9px;color:#9aa4b0}
-.rk-cell.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 6px 18px rgba(242,178,51,.3);color:#fff}
+.rk-cell.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 6px 18px rgba(var(--acc),.3);color:#fff}
 .dir-row{grid-template-columns:44px 1fr auto auto}.dir-rk{display:grid;place-items:center}
 .pp-rank{display:flex;flex-direction:column;align-items:center;font-family:var(--mono);font-size:10px;color:#ccc;order:3;margin-left:auto}
 .rank-row{display:inline-flex;align-items:center;gap:8px}
@@ -506,20 +506,38 @@ body{background:#080b10}
 .mini.th{width:46px;height:26px;border:0;background-color:rgba(255,255,255,.04);border-radius:6px}
 #reel .skin .sw.th{height:70px}
 /* ---------- Tienda ---------- */
-.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:14px}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:6px}
+.cart{width:100%;height:auto;display:block;font-family:Inter,sans-serif;font-size:11px;overflow:visible}
+.cart .cg line{stroke:rgba(255,255,255,.07)}.cart .cg text,.cart .cx text{fill:#8e979f}.cart .cx line{stroke:rgba(255,255,255,.35)}
+.cart .ax{stroke:rgba(255,255,255,.45);stroke-width:1.2}.cart .at{fill:#aab2ba;font-size:11px;font-weight:600}
+.cart .ln{fill:none;stroke:var(--red);stroke-width:2;stroke-linejoin:round}.cart .pt{fill:var(--red);stroke:#0e1013;stroke-width:2;cursor:pointer}.cart .pt:hover,.cart .pt2:hover{r:7}
+.cart .pt2{stroke:#0e1013;stroke-width:2;cursor:pointer;opacity:.95}.cart .r1{stroke:#e9edf2;stroke-dasharray:5 4;stroke-width:1.2}.cart .r2{stroke:#8fb4d9;stroke-dasharray:2 4;stroke-width:1.6}
+.cart .rl{fill:#c9d0d7;font-size:10.5px}.cart .b1{fill:var(--red)}.cart .b2{fill:#8fb4d9}.cart .b1:hover,.cart .b2:hover{filter:brightness(1.2)}
+.ch-t{font-family:Oxanium;font-size:13px;letter-spacing:.05em;text-transform:uppercase}.ch-empty{padding:40px 10px;text-align:center;border:1px dashed rgba(255,255,255,.12);border-radius:12px}
+.ch-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:#c9ced4;margin-top:4px}.ch-legend span{display:inline-flex;align-items:center;gap:6px}
+.ch-legend i{display:inline-block}.lg-ln{width:16px;height:2px;background:var(--red)}.lg-r1{width:16px;border-top:1.5px dashed #e9edf2}.lg-r2{width:16px;border-top:2px dotted #8fb4d9}.lg-dot{width:9px;height:9px;border-radius:50%}
+.bot-tag{font-family:Oxanium;font-weight:800;font-size:9px;letter-spacing:.1em;padding:1px 6px;border-radius:999px;border:1px solid rgba(255,255,255,.3);color:#cfd6df;vertical-align:middle}
+.shop-sec{margin:14px 0 8px}.shop-sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 2px 8px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.08)}
+.shop-sh b{font-family:Oxanium;font-size:15px;letter-spacing:.06em;text-transform:uppercase}.shop-sh span{font-size:12px;color:#9aa3ad}
+.econ-row{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:10px 0 2px;font-size:12px;color:#c9ced4}
+.econ-row>span{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:5px 10px}.econ-row b{color:var(--red-hi)}.econ-row i{color:#8a9199;font-style:normal}
+.econ-row .econ-t{background:none;border:0;padding:0 4px 0 0;font-family:Oxanium;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.crate-tier{position:absolute;left:10px;top:10px;font-family:Oxanium;font-weight:800;font-size:9.5px;letter-spacing:.12em;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid var(--c1);color:#fff}
+.crate-buy{display:inline-flex;align-items:center;gap:6px}.crate-buy .coin{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe8a6,var(--red) 55%,#a5701a);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
 .crate-card{border-radius:18px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));cursor:pointer;overflow:hidden;transition:.15s;display:flex;flex-direction:column}
 .crate-card:hover{border-color:rgba(255,255,255,.35);transform:translateY(-2px)}
 .crate-card.on{border-color:var(--c1);box-shadow:0 0 0 1px var(--c1),0 10px 30px rgba(0,0,0,.4)}
-.crate-art{height:150px;background-size:contain;background-repeat:no-repeat;background-position:center;position:relative;background-color:rgba(0,0,0,.25)}
+.crate-art{height:156px;background-size:contain;background-repeat:no-repeat;background-position:center;position:relative;background-color:rgba(0,0,0,.28);background-image:none;border-bottom:1px solid rgba(255,255,255,.06)}
+.crate-card:hover .crate-art{filter:brightness(1.08)}
 .ci-box{}#cloud-err{border-radius:12px;padding:6px 12px;background:rgba(220,40,40,.25);border:1px solid #ff5a5a;color:#ffb0b0;font-weight:700;margin-right:8px;cursor:pointer}#cloud-err.hidden{display:none}
 .ci-box{width:min(1100px,95vw);max-height:90vh;overflow:auto;text-align:left;position:relative}
 .ci-x{position:absolute;right:14px;top:14px;padding:6px 12px}
 .ci-head{display:flex;gap:18px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
 .ci-art{width:150px;height:110px;background-size:contain;background-repeat:no-repeat;background-position:center;flex:none}
-.ci-own{display:inline-flex;align-items:baseline;gap:6px;border-radius:12px;padding:6px 12px;background:rgba(242,178,51,.14);border:1px solid rgba(242,178,51,.5);font-weight:700}
-.ci-own b{font-family:Oxanium;font-size:22px;color:#ffd36b}
-.crate-have{font-size:12px;color:#bfc4ca;margin-top:2px}.crate-have b{color:#ffd36b}
-.crate-n{position:absolute;right:10px;top:10px;font-family:Oxanium;font-weight:900;font-size:14px;background:var(--red);border-radius:10px;padding:3px 9px;box-shadow:0 4px 14px rgba(242,178,51,.5)}
+.ci-own{display:inline-flex;align-items:baseline;gap:6px;border-radius:12px;padding:6px 12px;background:rgba(var(--acc),.14);border:1px solid rgba(var(--acc),.5);font-weight:700}
+.ci-own b{font-family:Oxanium;font-size:22px;color:var(--red-hi)}
+.crate-have{font-size:12px;color:#bfc4ca;margin-top:2px}.crate-have b{color:var(--red-hi)}
+.crate-n{position:absolute;right:10px;top:10px;font-family:Oxanium;font-weight:900;font-size:14px;background:var(--red);border-radius:10px;padding:3px 9px;box-shadow:0 4px 14px rgba(var(--acc),.5)}
 .crate-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px}
 .crate-theme{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:#9a9a9a;text-transform:uppercase}
 .crate-name{font-family:Oxanium;font-size:15px;letter-spacing:.04em}
@@ -540,10 +558,10 @@ body{background:#080b10}
 .badge .md span{position:relative;z-index:1;text-shadow:0 0 10px rgba(255,255,255,.35)}
 .badge.t2 .md{background:linear-gradient(160deg,#ffb070,#a8500e)}
 .badge.t2 .md::after{background:linear-gradient(160deg,#3a220d,#140c04)}
-.badge.t3 .md{background:linear-gradient(160deg,#ffffff,#f2b233 55%,#2a1c00)}
-.badge.t3 .md::after{background:radial-gradient(circle at 50% 35%,#f2b233,#141000 70%)}
-.badge .md{background:none!important;clip-path:none!important;flex:0 0 60px;height:60px}.badge .md::after{display:none!important}.badge .md .badge-svg{display:block;width:60px;height:60px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}.badge.t3 .md .badge-svg{filter:drop-shadow(0 0 8px rgba(242,178,51,.35)) drop-shadow(0 3px 6px rgba(0,0,0,.6))}
-.badge.t3:not(.lock) .md{filter:drop-shadow(0 0 8px rgba(242,178,51,.7))}
+.badge.t3 .md{background:linear-gradient(160deg,#ffffff,var(--red) 55%,#2a1c00)}
+.badge.t3 .md::after{background:radial-gradient(circle at 50% 35%,var(--red),#141000 70%)}
+.badge .md{background:none!important;clip-path:none!important;flex:0 0 60px;height:60px}.badge .md::after{display:none!important}.badge .md .badge-svg{display:block;width:60px;height:60px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}.badge.t3 .md .badge-svg{filter:drop-shadow(0 0 8px rgba(var(--acc),.35)) drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+.badge.t3:not(.lock) .md{filter:drop-shadow(0 0 8px rgba(var(--acc),.7))}
 .badge .bt{min-width:0;flex:1}
 .badge .bt b{display:block;font-size:14px}
 .badge .bt .meta{font-size:11px;line-height:1.25}
@@ -552,9 +570,9 @@ body{background:#080b10}
 .badge .pg{height:4px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:5px;overflow:hidden}.badge .pg i{display:block;height:100%;background:var(--red);border-radius:3px}
 .badge .pv{font-family:var(--mono);font-size:10px;color:#9a9a9a;margin-top:2px}
 .badge.lock{opacity:1;cursor:default}.badge.lock .md{filter:grayscale(1) brightness(.55)}.badge.lock .bt b{color:#9a9a9a}
-.badge.on{border-color:rgba(255,160,77,.8);box-shadow:0 0 0 1px rgba(242,178,51,.5),0 8px 24px rgba(242,178,51,.2)}
+.badge.on{border-color:rgba(255,160,77,.8);box-shadow:0 0 0 1px rgba(var(--acc),.5),0 8px 24px rgba(var(--acc),.2)}
 .badge.on::after{content:'LUCIENDO';position:absolute;right:8px;bottom:6px;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--red-hi)}
-.medal-mini{display:inline-grid;place-items:center;width:22px;height:25px;font-size:12px;vertical-align:middle;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,#ffd36b,#a8500e);color:#fff;margin-right:4px}
+.medal-mini{display:inline-grid;place-items:center;width:22px;height:25px;font-size:12px;vertical-align:middle;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,var(--red-hi),#a8500e);color:#fff;margin-right:4px}
 .badge-sum{display:flex;gap:10px;align-items:center;font-size:12px;color:#aaa;margin:-4px 0 10px;flex-wrap:wrap}
 .badge-sum .bar{flex:1;min-width:120px;height:6px}
 /* ---------- Perfiles públicos ---------- */
@@ -566,12 +584,12 @@ body{background:#080b10}
 .dir-row .meta{font-size:12px;color:#999}
 #pp-ov .box{width:min(860px,94vw);text-align:left;max-height:90vh;overflow:auto}
 .pp-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
-.pp-head .av{width:64px;height:64px;font-size:22px;border-radius:18px;box-shadow:0 0 24px rgba(242,178,51,.35)}
+.pp-head .av{width:64px;height:64px;font-size:22px;border-radius:18px;box-shadow:0 0 24px rgba(var(--acc),.35)}
 .pp-head .nm{font-family:Oxanium;font-size:22px;font-weight:900;letter-spacing:.04em}
 .pp-head .rk{font-family:var(--mono);font-size:12px;color:#bbb;margin-top:2px}
 .pp-load{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .fee-tbl{width:100%;border-collapse:separate;border-spacing:0;background:rgba(18,20,23,.55);border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden;font-size:13px}
-.fee-tbl th{text-align:left;font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red-hi);padding:10px 12px;background:rgba(242,178,51,.07);border-bottom:1px solid rgba(255,255,255,.08)}
+.fee-tbl th{text-align:left;font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red-hi);padding:10px 12px;background:rgba(var(--acc),.07);border-bottom:1px solid rgba(255,255,255,.08)}
 .fee-tbl td{padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.05);color:#e8eef5}
 .fee-tbl tfoot td{border-bottom:0;color:#9aa4b0;font-size:12px}
 .fee-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:middle}
@@ -606,36 +624,36 @@ body{background:#080b10}
 @media (max-width:900px){.xh-edit,.gx-grid{grid-template-columns:1fr}}
 .crate-stock{margin:6px 0 2px;font-size:11px;color:#c9d2dc}.crate-stock i{display:block;height:4px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:3px;overflow:hidden}.crate-stock i b{display:block;height:100%;background:linear-gradient(90deg,#e2bd63,#fff1c4)}
 .logo span{white-space:nowrap;font-size:14px}.logo-img{height:46px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
-.logo.big{justify-content:center}.logo.big .logo-img{height:min(42vh,320px);filter:drop-shadow(0 10px 40px rgba(242,178,51,.25))}
+.logo.big{justify-content:center}.logo.big .logo-img{height:min(42vh,320px);filter:drop-shadow(0 10px 40px rgba(var(--acc),.25))}
 .logo.mid{justify-content:center}.logo.mid .logo-img{height:130px}
-.logo span{color:#d9dee4}.logo span em{background:linear-gradient(180deg,#ffe08a,#f2b233 60%,#b98516);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo span{color:#d9dee4}.logo span em{background:linear-gradient(180deg,#ffe08a,var(--red) 60%,#b98516);-webkit-background-clip:text;background-clip:text;color:transparent}
 #tab-owner .own-full{width:min(1480px,96vw);max-width:none}
 .nav-owner{color:#1a1305!important;background:linear-gradient(180deg,#ffd76e,#e0a321 60%,#b98112)!important;border-radius:12px;font-weight:700}
-.own-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid rgba(242,178,51,.25)}
-.own-head h2{margin:0}.own-crown{font-size:30px;color:var(--red);text-shadow:0 0 18px rgba(242,178,51,.6);float:left;margin-right:12px;line-height:1}
-.own-head-kpi{display:flex;gap:10px}.own-head-kpi div{padding:8px 14px;border-radius:12px;background:rgba(242,178,51,.08);border:1px solid rgba(242,178,51,.25);text-align:right}
+.own-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid rgba(var(--acc),.25)}
+.own-head h2{margin:0}.own-crown{font-size:30px;color:var(--red);text-shadow:0 0 18px rgba(var(--acc),.6);float:left;margin-right:12px;line-height:1}
+.own-head-kpi{display:flex;gap:10px}.own-head-kpi div{padding:8px 14px;border-radius:12px;background:rgba(var(--acc),.08);border:1px solid rgba(var(--acc),.25);text-align:right}
 .own-head-kpi small{display:block;font-size:10px;letter-spacing:.06em;color:#b9a77a;text-transform:uppercase}.own-head-kpi b{font-size:20px;color:#ffd76e}
 .own-layout{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:start}
 .own-side{display:flex;flex-direction:column;gap:4px;position:sticky;top:0;padding:8px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.07)}
 .own-side button{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:11px;border:1px solid transparent;background:transparent;color:#c9ced6;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;cursor:pointer}
 .own-side button b{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:rgba(255,255,255,.06);color:var(--red);font-weight:400}
-.own-side button:hover{background:rgba(255,255,255,.05)}.own-side button.on{background:linear-gradient(90deg,rgba(242,178,51,.28),rgba(242,178,51,.06));border-color:rgba(242,178,51,.45);color:#fff}
+.own-side button:hover{background:rgba(255,255,255,.05)}.own-side button.on{background:linear-gradient(90deg,rgba(var(--acc),.28),rgba(var(--acc),.06));border-color:rgba(var(--acc),.45);color:#fff}
 .own-side button.on b{background:var(--red);color:#1a1305}
 #owner-panel.own-in{background:none;border:0;padding:0;margin:0;box-shadow:none}#owner-panel.own-in>h4,#owner-panel.own-in>.sub{display:none}
 .own-card{padding:14px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);margin-bottom:12px}
-.own-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.own-kpi{padding:14px;border-radius:14px;background:linear-gradient(160deg,rgba(242,178,51,.14),rgba(255,255,255,.02));border:1px solid rgba(242,178,51,.22)}
+.own-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.own-kpi{padding:14px;border-radius:14px;background:linear-gradient(160deg,rgba(var(--acc),.14),rgba(255,255,255,.02));border:1px solid rgba(var(--acc),.22)}
 .own-kpi small{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#b9a77a}.own-kpi b{font-size:26px;color:#fff}
 .own-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.own-q{display:flex;align-items:center;gap:8px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.25);color:#ddd;font-family:var(--mono);font-size:12px;cursor:pointer}
-.own-q b{color:var(--red);font-size:16px}.own-q:hover{border-color:rgba(242,178,51,.5)}
+.own-q b{color:var(--red);font-size:16px}.own-q:hover{border-color:rgba(var(--acc),.5)}
 .rk-table{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.rk-row{display:flex;align-items:center;gap:8px;padding:8px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.25);cursor:pointer;text-align:left;color:#ddd}
-.rk-row small{display:block;color:#8a929c;font-size:11px}.rk-row:hover{border-color:rgba(242,178,51,.5)}
+.rk-row small{display:block;color:#8a929c;font-size:11px}.rk-row:hover{border-color:rgba(var(--acc),.5)}
 .pr-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pr-it{display:grid;grid-template-columns:64px 1fr;grid-template-rows:auto auto;gap:4px 10px;align-items:center;padding:8px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.08)}
 .pr-it .crate-art{grid-row:span 2;height:46px;background-size:contain;background-repeat:no-repeat;background-position:center}.pr-it b{font-size:13px}
 @media (max-width:1000px){.own-layout{grid-template-columns:1fr}.own-side{flex-direction:row;flex-wrap:wrap;position:static}.own-kpis,.own-quick,.rk-table{grid-template-columns:repeat(2,1fr)}.pr-list{grid-template-columns:1fr}}
-#bomb-hud{position:absolute;left:50%;top:112px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;background:rgba(12,14,16,.72);border:1px solid rgba(242,178,51,.35);backdrop-filter:blur(8px);min-width:260px;font-family:var(--mono)}
+#bomb-hud{position:absolute;left:50%;top:112px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;background:rgba(12,14,16,.72);border:1px solid rgba(var(--acc),.35);backdrop-filter:blur(8px);min-width:260px;font-family:var(--mono)}
 #bomb-hud .bh-ic svg{width:26px;height:26px;fill:none;stroke:var(--red);stroke-width:1.8}#bomb-hud.armed{border-color:#ff3b3b;box-shadow:0 0 24px rgba(255,59,59,.35)}#bomb-hud.armed .bh-ic svg{stroke:#ff3b3b;animation:bhb 1s infinite}
 @keyframes bhb{50%{opacity:.3}}#bomb-hud .bh-t{display:flex;flex-direction:column;flex:1}#bomb-hud .bh-t b{font-size:13px;letter-spacing:.05em;color:#fff}#bomb-hud .bh-t small{font-size:11px;color:#aab;letter-spacing:.06em}
-#bomb-hud .bh-bar{position:absolute;left:12px;right:12px;bottom:3px;height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}#bomb-hud .bh-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd76e,#f2b233)}
+#bomb-hud .bh-bar{position:absolute;left:12px;right:12px;bottom:3px;height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}#bomb-hud .bh-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd76e,var(--red))}
 
 /* ---- Tipografía limpia: Inter para texto, Oxanium para títulos y cifras ---- */
 html,body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:"cv11" 1,"ss01" 1}
@@ -674,33 +692,33 @@ h1,h2,h3,h4{text-shadow:none!important}
 #inv .skin .r{display:inline-block;padding:2px 9px;border-radius:999px;font-size:10px;letter-spacing:.06em;background:color-mix(in srgb,var(--rc,#555) 20%,transparent);border:1px solid color-mix(in srgb,var(--rc,#555) 45%,transparent)}
 #inv .skin::before{left:0;right:0;height:3px;border-radius:0;box-shadow:none}
 #inv .skin:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--rc,#555) 70%,#fff)}
-#inv .skin.eq{border-color:#f2b233;box-shadow:0 0 0 1px rgba(242,178,51,.55)}
-#inv .skin.eq::after{content:'EQUIPADA';position:absolute;top:16px;left:16px;font-size:9px;font-weight:700;letter-spacing:.08em;color:#14110a;background:#f2b233;border-radius:6px;padding:2px 6px}
+#inv .skin.eq{border-color:var(--red);box-shadow:0 0 0 1px rgba(var(--acc),.55)}
+#inv .skin.eq::after{content:'EQUIPADA';position:absolute;top:16px;left:16px;font-size:9px;font-weight:700;letter-spacing:.08em;color:#14110a;background:var(--red);border-radius:6px;padding:2px 6px}
 .skin .cnt{position:absolute;top:16px;right:16px;font-size:11px;font-weight:700;color:#fff;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:1px 7px}
 /* Tarjeta de jugador competitiva */
-.pcx{position:relative;width:340px;border-radius:16px;overflow:hidden;color:#fff;font-family:Inter,sans-serif;background:linear-gradient(160deg,#1b1d22 0%,#0e0f12 55%,#08090b 100%);border:1px solid rgba(242,178,51,.35);box-shadow:0 18px 48px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
+.pcx{position:relative;width:340px;border-radius:16px;overflow:hidden;color:#fff;font-family:Inter,sans-serif;background:linear-gradient(160deg,#1b1d22 0%,#0e0f12 55%,#08090b 100%);border:1px solid rgba(var(--acc),.35);box-shadow:0 18px 48px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
 .pcx::before{content:'';position:absolute;inset:0 0 auto 0;height:132px;background:var(--bn);opacity:.55;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);pointer-events:none}
-.pcx::after{content:'';position:absolute;right:-40px;top:0;width:120px;height:100%;background:linear-gradient(100deg,transparent 0 40%,rgba(242,178,51,.05) 40% 44%,transparent 46%);pointer-events:none}
+.pcx::after{content:'';position:absolute;right:-40px;top:0;width:120px;height:100%;background:linear-gradient(100deg,transparent 0 40%,rgba(var(--acc),.05) 40% 44%,transparent 46%);pointer-events:none}
 .pcx>*{position:relative}
-.pcx-top{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:rgba(0,0,0,.45);border-bottom:2px solid #f2b233;font-family:Oxanium;font-size:10px;font-weight:700;letter-spacing:.12em;color:#d9dce1}
+.pcx-top{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:rgba(0,0,0,.45);border-bottom:2px solid var(--red);font-family:Oxanium;font-size:10px;font-weight:700;letter-spacing:.12em;color:#d9dce1}
 .pcx-lg{display:flex;align-items:center;gap:7px}.pcx-lg img{width:20px;height:20px;object-fit:contain}
-.pcx-reg{color:#f2b233}
+.pcx-reg{color:var(--red)}
 .pcx-id{display:flex;align-items:center;gap:12px;padding:14px 14px 6px}
 .pcx-nm{flex:1;min-width:0}
 .pcx-nm .n{font-family:Oxanium;font-size:21px;font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pcx-nm .n em{font-style:normal;color:#f2b233}
+.pcx-nm .n em{font-style:normal;color:var(--red)}
 .pcx-nm .m{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
 .pcx-nm .m i{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.08em;padding:2px 7px;border-radius:5px;background:rgba(255,255,255,.08);color:#c9ccd2}
-.pcx-nm .m i.role{background:#f2b233;color:#16120a}
-.pcx-rank{display:flex;justify-content:space-between;align-items:baseline;margin:6px 14px 0;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,rgba(242,178,51,.16),rgba(242,178,51,.02));border-left:3px solid #f2b233}
+.pcx-nm .m i.role{background:var(--red);color:#16120a}
+.pcx-rank{display:flex;justify-content:space-between;align-items:baseline;margin:6px 14px 0;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,rgba(var(--acc),.16),rgba(var(--acc),.02));border-left:3px solid var(--red)}
 .pcx-rank span{font-family:Oxanium;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 .pcx-rank b{font-family:Oxanium;font-size:20px;font-variant-numeric:tabular-nums}.pcx-rank small{font-size:10px;color:#9a9ea5}
 .pcx-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:10px 14px 0;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.06)}
 .pcx-st{background:#121317;padding:8px 4px;text-align:center}
 .pcx-st b{display:block;font-family:Oxanium;font-size:17px;font-variant-numeric:tabular-nums}
 .pcx-st span{font-size:8.5px;letter-spacing:.1em;color:#8d9198;font-weight:600}
-.pcx-st.hi b{color:#f2b233}
-.pcx-wr{height:3px;margin:0 14px;background:rgba(255,255,255,.06)}.pcx-wr i{display:block;height:100%;background:linear-gradient(90deg,#f2b233,#ffd77a)}
+.pcx-st.hi b{color:var(--red)}
+.pcx-wr{height:3px;margin:0 14px;background:rgba(255,255,255,.06)}.pcx-wr i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#ffd77a)}
 .pcx-row{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;padding:10px 14px 4px}
 .pcx-cap{font-size:9px;font-weight:700;letter-spacing:.12em;color:#8d9198}
 .pcx-md{display:flex;gap:6px;align-items:center;min-height:34px}.pcx-md small{color:#555}
@@ -712,16 +730,16 @@ h1,h2,h3,h4{text-shadow:none!important}
 /* Barra inferior, chat global y pines */
 #foot-bar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:60;display:flex;gap:6px}
 #foot-bar button{display:flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;background:rgba(12,14,18,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);color:#cfd2d7;font:600 12px Inter,sans-serif;cursor:pointer}
-#foot-bar button:hover{border-color:rgba(242,178,51,.6);color:#fff}
+#foot-bar button:hover{border-color:rgba(var(--acc),.6);color:#fff}
 #foot-bar .dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84}
 #foot-bar b{color:#fff;font-family:Oxanium;font-variant-numeric:tabular-nums}
-#fb-unread{background:#f2b233;color:#16120a;border-radius:999px;padding:0 6px;font-size:10px;font-weight:800}
+#fb-unread{background:var(--red);color:#16120a;border-radius:999px;padding:0 6px;font-size:10px;font-weight:800}
 #chat-box{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);z-index:61;width:min(460px,94vw);height:340px;display:flex;flex-direction:column;border-radius:16px;background:rgba(12,14,18,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 50px rgba(0,0,0,.55)}
 .ch-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.07);font:700 13px Oxanium}
 .ch-head span{flex:1;font:11px Inter;color:#e07a5f}.ch-head button{background:none;border:0;color:#999;cursor:pointer;font-size:14px}
 #gc-list{flex:1;overflow:auto;padding:8px 12px;display:flex;flex-direction:column;gap:8px}
 .ch-m{display:flex;gap:8px;align-items:flex-start}.ch-m .ch-pin{flex:0 0 26px}
-.ch-who{display:flex;gap:6px;align-items:baseline;font-size:12px;font-weight:700}.ch-who a{color:#f2b233}.ch-who i{font-style:normal;font-size:9px;background:#f2b233;color:#16120a;border-radius:4px;padding:0 4px}.ch-who small{color:#6f737a;font-weight:400}
+.ch-who{display:flex;gap:6px;align-items:baseline;font-size:12px;font-weight:700}.ch-who a{color:var(--red)}.ch-who i{font-style:normal;font-size:9px;background:var(--red);color:#16120a;border-radius:4px;padding:0 4px}.ch-who small{color:#6f737a;font-weight:400}
 .ch-m.me .ch-who a{color:#fff}
 .ch-t{font-size:13px;color:#dfe2e6;word-break:break-word;line-height:1.35}
 .ch-del{margin-left:auto;background:none;border:0;color:#666;cursor:pointer;font-size:11px}.ch-del:hover{color:#e07a5f}
@@ -729,12 +747,12 @@ h1,h2,h3,h4{text-shadow:none!important}
 #gc-form{display:flex;gap:6px;padding:10px;border-top:1px solid rgba(255,255,255,.07)}#gc-form input{flex:1;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#fff;padding:8px 10px;font:13px Inter}
 .pin{position:relative;display:inline-block;line-height:0}
 .pin-pos{position:absolute;right:-6px;bottom:-4px;font:800 9px Oxanium;font-style:normal;line-height:1;padding:2px 4px;border-radius:5px;background:#16181d;color:#cfd2d7;border:1px solid rgba(255,255,255,.18)}
-.pin-pos.top{background:#f2b233;color:#16120a;border-color:#f2b233}
+.pin-pos.top{background:var(--red);color:#16120a;border-color:var(--red)}
 #pl-rk{cursor:pointer}
-.pcx-rank em{font-style:normal;color:#f2b233}
+.pcx-rank em{font-style:normal;color:var(--red)}
 .pin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
 .pin-opt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#fff;cursor:pointer;font:12px Inter}
-.pin-opt b{font-size:12px}.pin-opt small{color:#8d9198;font-size:10px}.pin-opt.on{border-color:#f2b233;box-shadow:0 0 0 1px rgba(242,178,51,.5)}
+.pin-opt b{font-size:12px}.pin-opt small{color:#8d9198;font-size:10px}.pin-opt.on{border-color:var(--red);box-shadow:0 0 0 1px rgba(var(--acc),.5)}
 #pin-ov .box{width:min(640px,94vw)}
 body.ingame #foot-bar,body.ingame #chat-box{display:none!important}
 
@@ -742,17 +760,17 @@ body.ingame #foot-bar,body.ingame #chat-box{display:none!important}
 .lad-prizes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
 .lad-prizes .lp{border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
 .lad-prizes .lp b{display:block;font-family:Oxanium;font-size:15px;color:#fff}.lad-prizes .lp span{font-size:11px;color:#aab;line-height:1.35;display:block;margin-top:3px}
-.lad-prizes .lp.pod{border-color:rgba(242,178,51,.45);background:linear-gradient(160deg,rgba(242,178,51,.14),rgba(255,255,255,.02))}.lad-prizes .lp.pod b{color:#F2B233}
+.lad-prizes .lp.pod{border-color:rgba(var(--acc),.45);background:linear-gradient(160deg,rgba(var(--acc),.14),rgba(255,255,255,.02))}.lad-prizes .lp.pod b{color:var(--red)}
 .lad-me{margin:6px 0 10px;font-size:13px;color:#ccd}
 .lad-tbl-wrap{max-height:56vh;overflow:auto;border-radius:14px;border:1px solid rgba(255,255,255,.08);padding:0 6px 6px}
 .lad-row{display:grid;grid-template-columns:56px 2fr 1.4fr .6fr .65fr .85fr .5fr .7fr .7fr 1.5fr;align-items:center;gap:8px;padding:8px 12px;margin-top:5px;border-radius:12px;background:rgba(255,255,255,.03);font-size:13px;white-space:nowrap}
 .lad-row>span{overflow:hidden;text-overflow:ellipsis;position:relative;z-index:2}
 .lad-h{position:sticky;top:0;z-index:3;background:#101318;margin-top:0;border-radius:0 0 10px 10px;font-family:Oxanium;font-size:10px;letter-spacing:.06em;color:#8a92a0;text-transform:uppercase;font-weight:600}
 .lad-row .pos{font-family:Oxanium;font-weight:800;font-size:15px}
-.lad-row .pl .pp{font-weight:700;color:#fff;cursor:pointer}.lad-row .pl em{color:#F2B233;font-style:normal}
+.lad-row .pl .pp{font-weight:700;color:#fff;cursor:pointer}.lad-row .pl em{color:var(--red);font-style:normal}
 .lad-row .rk{display:flex;align-items:center;gap:6px;font-size:12px;color:#dde}.lad-row small{color:#99a}
 .lad-row .pz{font-size:11px;color:#c9ccd6;white-space:normal;line-height:1.3}
-.lad-row.me{box-shadow:inset 0 0 0 1px rgba(242,178,51,.6)}
+.lad-row.me{box-shadow:inset 0 0 0 1px rgba(var(--acc),.6)}
 .lad-row.top{background:linear-gradient(90deg,rgba(8,9,12,.82),rgba(8,9,12,.5) 45%,rgba(8,9,12,.15)),var(--tb) center/cover,#111;padding:12px;border:1px solid rgba(255,255,255,.14)}
 .lad-row.t1,.lad-row.t2,.lad-row.t3{padding:15px 12px}
 .lad-row.top .pos,.lad-row.top .pl .pp{text-shadow:0 0 12px rgba(255,255,255,.6)}
@@ -767,19 +785,19 @@ body.ingame #foot-bar,body.ingame #chat-box{display:none!important}
 .lad-row .pl{display:flex;flex-direction:column;gap:3px}.lad-row .plq{display:block;width:100%;max-width:200px;height:36px;background:left center/contain no-repeat}
 .lad-row.t1 .plq,.lad-row.t2 .plq,.lad-row.t3 .plq{height:42px;max-width:230px}
 .pcx-plq{height:56px;background:center/contain no-repeat;margin:6px 8px -2px;position:relative;z-index:2}
-.t1-h{margin:16px 0 6px;font-family:Oxanium;letter-spacing:.06em;color:#F2B233}
-.t1-slots{height:6px;border-radius:4px;background:rgba(255,255,255,.08);margin:8px 0 4px;width:260px;overflow:hidden}.t1-slots i{display:block;height:100%;background:linear-gradient(90deg,#b07a10,#F2B233)}
+.t1-h{margin:16px 0 6px;font-family:Oxanium;letter-spacing:.06em;color:var(--red)}
+.t1-slots{height:6px;border-radius:4px;background:rgba(255,255,255,.08);margin:8px 0 4px;width:260px;overflow:hidden}.t1-slots i{display:block;height:100%;background:linear-gradient(90deg,#b07a10,var(--red))}
 .t1-br{display:flex;gap:12px;margin-top:12px;overflow-x:auto;padding-bottom:4px}.t1-col{display:flex;flex-direction:column;justify-content:space-around;gap:8px;min-width:170px}
 .t1-rt{font-family:Oxanium;font-size:11px;letter-spacing:.08em;color:#8a92a0;text-transform:uppercase;text-align:center}
 .t1-m{border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.3);overflow:hidden}
 .t1-p{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 9px;font-size:12px;min-height:30px}.t1-p+.t1-p{border-top:1px solid rgba(255,255,255,.06)}
-.t1-p.w{background:linear-gradient(90deg,rgba(242,178,51,.22),transparent);font-weight:700}.t1-p.w .pp{color:#F2B233}.t1-p.l{opacity:.45}
+.t1-p.w{background:linear-gradient(90deg,rgba(var(--acc),.22),transparent);font-weight:700}.t1-p.w .pp{color:var(--red)}.t1-p.l{opacity:.45}
 .t1-p .pp{color:#fff;cursor:pointer}.t1-win{padding:3px 8px!important;font-size:10px!important}
 #mk{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);z-index:40;pointer-events:none;text-align:center}
 #mk.hidden{display:none}#mk.on{animation:mkIn 1.7s cubic-bezier(.2,1.4,.4,1) forwards}
-#mk .mk-t{font-family:Oxanium;font-weight:800;font-size:64px;letter-spacing:.04em;color:#fff;text-shadow:0 0 18px rgba(242,178,51,.9),0 4px 0 #000,0 0 40px rgba(242,178,51,.6);-webkit-text-stroke:1px rgba(0,0,0,.6);white-space:nowrap}
-#mk .mk-s{font-family:Oxanium;font-weight:700;font-size:18px;letter-spacing:.3em;color:#F2B233;margin-top:2px;text-shadow:0 2px 0 #000}
-#mk .mk-fl{position:absolute;left:50%;top:50%;width:620px;height:140px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(255,226,140,.55),rgba(242,178,51,.15) 45%,transparent 70%);animation:mkFl .6s ease-out forwards}
+#mk .mk-t{font-family:Oxanium;font-weight:800;font-size:64px;letter-spacing:.04em;color:#fff;text-shadow:0 0 18px rgba(var(--acc),.9),0 4px 0 #000,0 0 40px rgba(var(--acc),.6);-webkit-text-stroke:1px rgba(0,0,0,.6);white-space:nowrap}
+#mk .mk-s{font-family:Oxanium;font-weight:700;font-size:18px;letter-spacing:.3em;color:var(--red);margin-top:2px;text-shadow:0 2px 0 #000}
+#mk .mk-fl{position:absolute;left:50%;top:50%;width:620px;height:140px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(255,226,140,.55),rgba(var(--acc),.15) 45%,transparent 70%);animation:mkFl .6s ease-out forwards}
 #mk.t3 .mk-t{color:#ffe08a;font-size:74px}#mk.t4 .mk-t{color:#ff6a3a;font-size:80px;text-shadow:0 0 22px rgba(255,90,40,.9),0 4px 0 #000}
 @keyframes mkIn{0%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}12%{opacity:1;transform:translate(-50%,-50%) scale(.94)}20%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-56%) scale(1.02)}}
 @keyframes mkFl{0%{opacity:1;transform:translate(-50%,-50%) scaleX(.2)}100%{opacity:0;transform:translate(-50%,-50%) scaleX(1.4)}}
@@ -790,11 +808,11 @@ body.ingame #foot-bar,body.ingame #chat-box{display:none!important}
 #touch.hidden{display:none}
 #t-look{position:absolute;inset:0}
 #t-stick{position:absolute;width:calc(130px*var(--tb));height:calc(130px*var(--tb));border-radius:50%;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.18);backdrop-filter:blur(4px);pointer-events:none;left:calc(70px*var(--tb));bottom:calc(60px*var(--tb));transform:translate(-50%,50%)}
-#t-knob{position:absolute;left:50%;top:50%;width:46%;height:46%;margin:-23% 0 0 -23%;border-radius:50%;background:rgba(242,178,51,.55);border:2px solid rgba(255,211,107,.9);box-shadow:0 0 14px rgba(242,178,51,.45)}
+#t-knob{position:absolute;left:50%;top:50%;width:46%;height:46%;margin:-23% 0 0 -23%;border-radius:50%;background:rgba(var(--acc),.55);border:2px solid rgba(255,211,107,.9);box-shadow:0 0 14px rgba(var(--acc),.45)}
 #touch .tb{position:absolute;width:calc(58px*var(--tb));height:calc(58px*var(--tb));border-radius:50%;border:2px solid rgba(255,255,255,.28);background:rgba(10,10,12,.45);backdrop-filter:blur(6px);color:#fff;font:600 calc(10px*var(--tb))/1.1 Inter,sans-serif;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;padding:0;touch-action:none}
 #touch .tb svg{width:42%;height:42%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#touch .tb.on,#touch .tb:active{background:rgba(242,178,51,.35);border-color:#ffd36b}
-#touch .tb.big{width:calc(84px*var(--tb));height:calc(84px*var(--tb));border-color:rgba(242,178,51,.85);background:rgba(242,178,51,.2)}
+#touch .tb.on,#touch .tb:active{background:rgba(var(--acc),.35);border-color:var(--red-hi)}
+#touch .tb.big{width:calc(84px*var(--tb));height:calc(84px*var(--tb));border-color:rgba(var(--acc),.85);background:rgba(var(--acc),.2)}
 #touch .tb.sm{width:calc(44px*var(--tb));height:calc(44px*var(--tb))}
 #tb-fire{right:calc(36px*var(--tb));bottom:calc(120px*var(--tb))}
 #tb-fire2{left:calc(150px*var(--tb));bottom:calc(170px*var(--tb))}
@@ -820,6 +838,161 @@ body.touchmode #ammo{top:8px;right:8px;bottom:auto;transform:scale(.62);transfor
 body.touchmode #radar{left:76px;top:10px;bottom:auto;width:104px;height:104px}
 body.touchmode #feed{top:96px}
 body.touchmode #compass{transform:translateX(-50%) scale(.8);transform-origin:50% 0}
+</style>
+<script>/* tema guardado (antes de pintar) */(function(){try{var t=localStorage.getItem('ts_theme')||'red',h=document.documentElement;h.classList.add('th-'+(t==='gold'?'gold':'red'));if(localStorage.getItem('ts_uianim')==='0')h.classList.add('no-anim');}catch(e){document.documentElement.classList.add('th-red');}})();</script>
+<style id="estilo-fps-v13">
+/* ===== 12-12-2026 · Tema ROJO TÁCTICO (rojo, blanco y negro) + estilo FPS + animaciones =====
+   El tema se elige en AJUSTES (localStorage ts_theme: 'red' por defecto o 'gold'). Todo es diseño propio. */
+html.th-red{--red:#e10f1a;--red-hi:#ff3b3b;--red-dk:#8f0710;--acc:225,15,26}
+html.th-red .btn-red,html.th-red .btn-red *{color:#fff}
+html.th-red .wallet b{color:#fff}
+html.th-red #nav-owner.on,html.th-red .nav-owner{color:#fff}
+@property --ra{syntax:'<angle>';inherits:false;initial-value:0deg}
+
+/* ---- Logo rojo: emblema + palabra ---- */
+.wm-rt{display:none;font-family:Oxanium;font-weight:800;color:#fff;line-height:.9;text-align:center}
+html.th-red .wm-rt{display:block}
+.wm-rt .a{font-size:20px;letter-spacing:.42em;padding-left:.42em}
+.wm-rt .b{font-size:52px;letter-spacing:.02em;color:var(--red);text-shadow:0 3px 0 #000,0 0 24px rgba(var(--acc),.35)}
+.wm-rt .c{display:inline-block;background:#fff;color:#0a0a0b;padding:2px 12px;font-size:22px;letter-spacing:.1em;margin-top:4px;transform:skewX(-12deg)}
+html.th-red #boot .logo.big{flex-direction:column;gap:14px}
+html.th-red #boot .logo.big .logo-img,html.th-red #auth .logo.mid .logo-img{width:150px!important;height:auto!important;max-height:none!important}
+html.th-red #auth .logo.mid{flex-direction:column;gap:8px}
+html.th-red #auth .wm-rt .b{font-size:36px}html.th-red #auth .wm-rt .a{font-size:15px}html.th-red #auth .wm-rt .c{font-size:16px}
+.emb-anim{width:170px;height:170px;overflow:visible}
+html:not(.no-anim) .emb-anim .e-shield{stroke-dasharray:1;stroke-dashoffset:1;animation:eDraw 1s .1s cubic-bezier(.6,0,.2,1) forwards}
+html:not(.no-anim) .emb-anim .e-fill{opacity:0;animation:eFade .5s .8s forwards}
+html:not(.no-anim) .emb-anim .e-wl{transform-origin:46px 100px;transform:scaleX(0);animation:eWing .5s 1s cubic-bezier(.2,1.5,.4,1) forwards}
+html:not(.no-anim) .emb-anim .e-wr{transform-origin:194px 100px;transform:scaleX(0);animation:eWing .5s 1s cubic-bezier(.2,1.5,.4,1) forwards}
+html:not(.no-anim) .emb-anim .e-ring{transform-origin:120px 112px;opacity:0;animation:eRing .8s .55s cubic-bezier(.2,1,.3,1) forwards}
+html:not(.no-anim) .emb-anim .e-spear{transform:translateY(40px);opacity:0;animation:eSpear .45s .95s cubic-bezier(.2,1.4,.4,1) forwards}
+html:not(.no-anim) .emb-anim .e-glow{opacity:0;animation:eGlow 2.4s 1.3s ease-in-out infinite}
+html:not(.no-anim) #boot .wm-rt{opacity:0;animation:wmIn .6s 1.1s cubic-bezier(.2,1,.3,1) forwards}
+@keyframes eDraw{to{stroke-dashoffset:0}}
+@keyframes eFade{to{opacity:1}}
+@keyframes eWing{to{transform:scaleX(1)}}
+@keyframes eRing{from{opacity:0;transform:rotate(-140deg) scale(.6)}to{opacity:1;transform:none}}
+@keyframes eSpear{to{transform:none;opacity:1}}
+@keyframes eGlow{0%,100%{opacity:.15}50%{opacity:.6}}
+@keyframes wmIn{from{opacity:0;letter-spacing:.5em;filter:blur(6px)}to{opacity:1;filter:none}}
+#boot .boot-scan{position:absolute;left:0;right:0;height:2px;top:0;background:linear-gradient(90deg,transparent,rgba(var(--acc),.9),transparent);box-shadow:0 0 18px rgba(var(--acc),.8);opacity:0;pointer-events:none}
+html.th-red:not(.no-anim) #boot .boot-scan{animation:bootScan 1.6s .2s ease-in-out forwards}
+@keyframes bootScan{0%{top:20%;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:80%;opacity:0}}
+
+/* ---- Lobby: marco de visor (esquinas) y barra superior ---- */
+#lobby::before{content:'';position:absolute;inset:8px;pointer-events:none;z-index:0;opacity:.55;
+  background:linear-gradient(var(--red),var(--red)) top left/26px 2px,linear-gradient(var(--red),var(--red)) top left/2px 26px,
+  linear-gradient(var(--red),var(--red)) top right/26px 2px,linear-gradient(var(--red),var(--red)) top right/2px 26px,
+  linear-gradient(var(--red),var(--red)) bottom left/26px 2px,linear-gradient(var(--red),var(--red)) bottom left/2px 26px,
+  linear-gradient(var(--red),var(--red)) bottom right/26px 2px,linear-gradient(var(--red),var(--red)) bottom right/2px 26px;background-repeat:no-repeat}
+body.ingame #lobby::before{display:none}
+#nav button{position:relative}
+#nav button::after{content:'';position:absolute;left:50%;right:50%;bottom:2px;height:2px;background:var(--red);box-shadow:0 0 10px var(--red);transition:left .22s cubic-bezier(.2,1,.3,1),right .22s cubic-bezier(.2,1,.3,1);pointer-events:none}
+#nav button:hover::after{left:22%;right:22%}
+#nav button.on::after{left:12%;right:12%}
+html.th-red #topbar{border-bottom-color:rgba(var(--acc),.35)}
+
+/* ---- Transiciones de pestañas y paneles ---- */
+html:not(.no-anim) #lobby main>section:not(.hidden){animation:tabIn .3s ease-out}
+html:not(.no-anim) #lobby main>section:not(.hidden) .panel{animation:panelIn .42s cubic-bezier(.2,1,.3,1) both}
+html:not(.no-anim) #lobby main>section:not(.hidden) .panel:nth-of-type(2){animation-delay:.05s}
+html:not(.no-anim) #lobby main>section:not(.hidden) .panel:nth-of-type(3){animation-delay:.1s}
+@keyframes tabIn{from{opacity:0}to{opacity:1}}
+@keyframes panelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+html:not(.no-anim) .overlay:not(.hidden)>.box{animation:boxIn .32s cubic-bezier(.2,1.2,.3,1)}
+@keyframes boxIn{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}
+/* tarjetas de skins, cajas y cosméticos: entrada escalonada y brillo al pasar el ratón */
+html:not(.no-anim) .skin{animation:cardIn .35s cubic-bezier(.2,1,.3,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.skin{transition:transform .15s,box-shadow .15s,border-color .15s}
+.skin:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 0 1px rgba(var(--acc),.55)}
+
+/* ---- Botón JUGAR: pulso y flechas ---- */
+html:not(.no-anim) #btn-play{animation:playPulse 2.4s ease-in-out infinite}
+#btn-play::before{content:'›››';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:.8em;letter-spacing:-.1em;opacity:.7}
+html:not(.no-anim) #btn-play::before{animation:chev 1.2s steps(3) infinite}
+#btn-play{padding-right:70px!important}
+@keyframes playPulse{0%,100%{box-shadow:0 0 0 0 rgba(var(--acc),.0),0 10px 30px rgba(0,0,0,.4)}50%{box-shadow:0 0 0 6px rgba(var(--acc),.18),0 0 38px rgba(var(--acc),.55)}}
+@keyframes chev{0%{opacity:.3}50%{opacity:1}100%{opacity:.3}}
+
+/* ---- HUD de partida ---- */
+html:not(.no-anim) #feed div{animation:feedIn .32s cubic-bezier(.2,1.3,.3,1)}
+html:not(.no-anim) #feed div.me{animation:feedIn .32s cubic-bezier(.2,1.3,.3,1),feedFlash 1.4s ease-out}
+#feed div.me{border-left:3px solid var(--red)!important}
+@keyframes feedIn{from{opacity:0;transform:translateX(46px) skewX(-14deg)}to{opacity:1;transform:none}}
+@keyframes feedFlash{0%{background-color:rgba(var(--acc),.65)}100%{}}
+#hitmark.kill:before,#hitmark.kill:after{background:var(--red)!important;width:3px;margin-left:-1.5px}
+html:not(.no-anim) #hitmark.kill{animation:hmKill .4s ease-out}
+@keyframes hmKill{from{transform:translate(-50%,-50%) rotate(45deg) scale(1.7)}to{transform:translate(-50%,-50%) rotate(45deg) scale(1)}}
+#killconf{position:absolute;left:50%;top:calc(50% + 58px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;opacity:0}
+#killconf .kc-ic{width:46px;height:46px;filter:drop-shadow(0 0 10px rgba(var(--acc),.8))}
+#killconf b{font-family:Oxanium;font-weight:800;font-size:17px;letter-spacing:.22em;color:#fff;text-shadow:0 2px 0 #000}
+#killconf span{font-family:Oxanium;font-size:12px;letter-spacing:.1em;color:#ddd;text-shadow:0 1px 3px #000}
+#killconf i{font-style:normal;font-family:Oxanium;font-weight:800;font-size:11px;letter-spacing:.16em;background:var(--red);color:#fff;padding:1px 8px;transform:skewX(-12deg)}
+#killconf.on{animation:kcIn 1.25s cubic-bezier(.2,1.4,.3,1) forwards}
+#killconf.on .kc-ring{animation:kcRing .55s ease-out forwards}
+@keyframes kcIn{0%{opacity:0;transform:translateX(-50%) scale(1.8)}14%{opacity:1;transform:translateX(-50%) scale(.96)}22%{transform:translateX(-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-8px)}}
+@keyframes kcRing{from{r:6;opacity:1}to{r:22;opacity:0}}
+html:not(.no-anim) #banner.go{animation:bnIn .5s cubic-bezier(.2,1.2,.3,1)}
+html:not(.no-anim) #banner.go .t{animation:bnT .7s .08s cubic-bezier(.2,1,.3,1) both}
+#banner::after{content:'';position:absolute;left:14%;right:14%;bottom:-1px;height:2px;background:var(--red);box-shadow:0 0 12px var(--red)}
+@keyframes bnIn{from{opacity:0;transform:translateX(-50%) scaleX(.08)}60%{opacity:1;transform:translateX(-50%) scaleX(1.03)}to{transform:translateX(-50%)}}
+@keyframes bnT{from{opacity:0;letter-spacing:.6em;filter:blur(4px)}to{opacity:1;filter:none}}
+html:not(.no-anim) body.lowhp #vignette{animation:hb 1.05s ease-in-out infinite}
+@keyframes hb{0%,100%{opacity:.28}18%{opacity:.75}36%{opacity:.4}54%{opacity:.62}}
+html:not(.no-anim) #end:not(.hidden) #end-t{animation:stamp .6s cubic-bezier(.2,1.6,.4,1) both}
+#end-t{font-size:40px!important}
+#end-t::after{content:'';display:block;height:4px;width:0;margin:8px auto 0;background:var(--red);box-shadow:0 0 14px var(--red)}
+#end:not(.hidden) #end-t::after{animation:slashW .45s .35s cubic-bezier(.2,1,.3,1) forwards}
+html.no-anim #end-t::after{width:40%}
+@keyframes stamp{from{opacity:0;transform:scale(2.4);letter-spacing:.5em}to{opacity:1;transform:none}}
+@keyframes slashW{to{width:46%}}
+html:not(.no-anim) #clickplay .btn-red{animation:playPulse 2.4s ease-in-out infinite}
+
+/* ---- Banners de perfil nuevos (animados) ---- */
+.cz-radar{animation:raSpin 3.2s linear infinite}
+@keyframes raSpin{to{--ra:360deg}}
+.cz-glitch{animation:glitch 2.6s steps(1) infinite}
+@keyframes glitch{0%,100%{background-position:0 0,0 0,0 0}91%{background-position:0 0,6px 0,0 -3px}94%{background-position:0 0,-9px 0,0 4px}97%{background-position:0 0,3px 0,0 0}}
+.cz-shine{animation:shine 4s ease-in-out infinite}
+@keyframes shine{0%,30%{background-position:160% 0,64% center,0 0}100%{background-position:-60% 0,64% center,0 0}}
+.cz-move{animation:bnMove 1.4s linear infinite}
+@keyframes bnMove{to{background-position:56px 0,0 0}}
+html.no-anim .cz-radar,html.no-anim .cz-glitch,html.no-anim .cz-shine,html.no-anim .cz-move,html.no-anim .fr-scope,html.no-anim .fr-pulse,html.no-anim .fr-cmd{animation:none}
+
+/* ---- Marcos nuevos ---- */
+.frm.fr-tac{background:none!important;padding:5px}
+.frm.fr-tac::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:linear-gradient(var(--fc),var(--fc)) top left/38% 3px,linear-gradient(var(--fc),var(--fc)) top left/3px 38%,
+  linear-gradient(var(--fc),var(--fc)) top right/38% 3px,linear-gradient(var(--fc),var(--fc)) top right/3px 38%,
+  linear-gradient(var(--fc),var(--fc)) bottom left/38% 3px,linear-gradient(var(--fc),var(--fc)) bottom left/3px 38%,
+  linear-gradient(var(--fc),var(--fc)) bottom right/38% 3px,linear-gradient(var(--fc),var(--fc)) bottom right/3px 38%;background-repeat:no-repeat}
+.frm.fr-tac .frm-in{border-radius:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.frm.fr-scope{border-radius:50%;animation:fspin 9s linear infinite}
+.frm.fr-scope .frm-in{border-radius:50%}
+.frm.fr-scope::after{content:'';position:absolute;inset:-5px;border-radius:50%;pointer-events:none;
+  background:linear-gradient(var(--fc),var(--fc)) top center/3px 9px,linear-gradient(var(--fc),var(--fc)) bottom center/3px 9px,linear-gradient(var(--fc),var(--fc)) left center/9px 3px,linear-gradient(var(--fc),var(--fc)) right center/9px 3px;background-repeat:no-repeat}
+.frm.fr-pulse{animation:frPulse 1.6s ease-in-out infinite}
+@keyframes frPulse{0%,100%{box-shadow:0 0 0 0 rgba(225,15,26,.0),0 0 6px var(--fc)}50%{box-shadow:0 0 0 4px rgba(225,15,26,.25),0 0 22px var(--fc)}}
+.frm.fr-blade{border-radius:0;clip-path:polygon(22% 0,100% 0,100% 78%,78% 100%,0 100%,0 22%)}
+.frm.fr-blade .frm-in{border-radius:0;clip-path:polygon(21% 0,100% 0,100% 79%,79% 100%,0 100%,0 21%)}
+.frm.fr-hazard .frm-in{border-radius:12px}
+.frm.fr-hazard{border-radius:14px;padding:4px}
+.frm.fr-cmd{animation:fspin 3.5s linear infinite;padding:4px}
+.frm.fr-cmd::after{content:'';position:absolute;left:50%;bottom:-9px;width:42%;aspect-ratio:1;transform:translateX(-50%);background:var(--emb) center/contain no-repeat;filter:drop-shadow(0 2px 3px #000);pointer-events:none;z-index:3}
+/* tema rojo: piezas que antes eran degradado dorado */
+html.th-red .btn-red{color:#fff;background:linear-gradient(180deg,#ff4a3f,#e10f1a 55%,#9c0812);box-shadow:0 10px 32px rgba(var(--acc),.45),inset 0 1px 0 rgba(255,255,255,.35)}
+html.th-red .btn-red:hover{background:linear-gradient(180deg,#ff6a5f,#f0222c 55%,#b00b16)}
+html.th-red .own-tabs button.on{background:linear-gradient(180deg,#ff4a3f,#e10f1a 55%,#9c0812);color:#fff}
+html.th-red .logo span em{background:linear-gradient(180deg,#ff6a5f,#e10f1a 60%,#a00a14);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.th-red .nav-owner{color:#0a0a0b!important;background:linear-gradient(180deg,#ffffff,#d9dbe0 60%,#a9adb5)!important}
+html.th-red .own-head-kpi b{color:#ff4a3f}
+html.th-red #bomb-hud .bh-bar i{background:linear-gradient(90deg,#ff6a5f,var(--red))}
+html.th-red .pcx-wr i{background:linear-gradient(90deg,var(--red),#ff8a80)}
+html.th-red .t1-slots i{background:linear-gradient(90deg,#8f0710,var(--red))}
+html.th-red #mk.t3 .mk-t{color:#fff;text-shadow:0 0 22px rgba(225,15,26,1),0 4px 0 #000}
+html.th-red #mk .mk-fl{background:radial-gradient(ellipse at center,rgba(255,120,110,.5),rgba(225,15,26,.18) 45%,transparent 70%)}
+
 </style>
 </head>
 <body>
@@ -935,8 +1108,9 @@ body.touchmode #compass{transform:translateX(-50%) scale(.8);transform-origin:50
     <section id="tab-shop" class="hidden">
       <div class="drawer panel">
         <h2>TIENDA <em>/</em> CAJAS</h2>
-        <div class="sub">Los objetos ★ son cuchillos y guantes.</div>
-        <div class="shop-grid" id="shop-grid"></div>
+        <div class="sub">Cajas ordenadas por nivel. Los objetos ★ son cuchillos y guantes.</div>
+        <div id="shop-econ"></div>
+        <div id="shop-grid"></div>
         <div class="card shop-detail" id="shop-detail"></div>
         <div class="card"><h4>Banners y marcos de perfil</h4><div class="sub" style="margin-bottom:8px">Personaliza tu tarjeta de perfil. Al comprarlos se equipan solos; puedes cambiarlos en PERFIL.</div><div class="cz-grid" id="shop-cosm"></div></div>
       </div>
@@ -1011,6 +1185,10 @@ body.touchmode #compass{transform:translateX(-50%) scale(.8);transform-origin:50
           <!-- Economía -->
           <div id="own-econ" class="hidden">
             <div id="econ-slot"></div>
+            <div class="own-card"><div class="label">Recompensas en créditos</div>
+              <div id="er-form" class="form" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px"></div>
+              <div class="row" style="margin-top:8px"><button class="btn-red" id="er-save" style="padding:10px 16px;font-size:12px">GUARDAR RECOMPENSAS</button><button class="btn" id="er-reset" style="padding:10px 16px;font-size:12px">VALORES POR DEFECTO</button></div>
+              <div class="h">Se aplican a todos los jugadores y se muestran en la TIENDA («Cómo ganar créditos»). Los precios de las cajas están en «Precios y comisiones».</div></div>
             <div class="own-card"><div class="label">Dar o quitar monedas a un jugador</div>
               <div class="form" style="grid-template-columns:1.4fr 1fr auto auto;gap:8px;align-items:center"><select class="inp" id="ec-user" style="margin:0"></select><input class="inp" id="ec-amt" type="number" min="1" max="1000000" value="1000" style="margin:0">
               <button class="btn-red" id="ec-give" style="padding:10px 16px;font-size:12px">+ DAR</button><button class="btn" id="ec-take" style="padding:10px 16px;font-size:12px">− QUITAR</button></div>
@@ -1025,7 +1203,16 @@ body.touchmode #compass{transform:translateX(-50%) scale(.8);transform-origin:50
             <div class="own-card" id="bm-slot"></div>
           </div>
           <!-- Torneos y clanes -->
-          <div id="own-tour" class="hidden"><div class="grid2"><div class="own-card"><div class="label">Torneos</div><div class="list" id="ot-list" style="max-height:420px"></div></div>
+          <div id="own-tour" class="hidden">
+            <div class="own-card" style="margin-bottom:10px"><div class="label">Liga de bots</div>
+              <div class="form" style="grid-template-columns:auto 1fr 1fr auto auto;gap:8px;align-items:end">
+                <label class="meta" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="bt-on"> Activos</label>
+                <label class="meta" style="display:flex;flex-direction:column;gap:3px">Cantidad de bots (0–40)<input class="inp" id="bt-n" type="number" min="0" max="40" style="margin:0"></label>
+                <label class="meta" style="display:flex;flex-direction:column;gap:3px">Juegan cada (minutos)<input class="inp" id="bt-every" type="number" min="1" max="1440" style="margin:0"></label>
+                <button class="btn-red" id="bt-save" style="padding:10px 16px;font-size:12px">GUARDAR</button><button class="btn" id="bt-now" style="padding:10px 16px;font-size:12px">JUGAR UNA JORNADA AHORA</button></div>
+              <div class="h" style="font-size:12px;color:#9aa3ad;margin-top:8px">Los bots juegan entre ellos y suben o bajan de MMR en la CLASIFICACIÓN con la etiqueta BOT. No cobran premios mensuales ni de torneo (los premios se reparten por puesto entre personas). En los torneos 1 vs 1 puedes inscribirlos con «+ Bot» o «Llenar con bots»; sus duelos entre ellos se resuelven solos.</div></div>
+            <div class="own-card" id="lad-bots" style="margin-bottom:10px"></div>
+            <div class="grid2"><div class="own-card"><div class="label">Torneos</div><div class="list" id="ot-list" style="max-height:420px"></div></div>
             <div class="own-card"><div class="label">Clanes</div><div class="list" id="oc-list" style="max-height:420px"></div></div></div></div>
           <!-- Rangos MMR -->
           <div id="own-rank" class="hidden">
@@ -1220,6 +1407,14 @@ body.touchmode #compass{transform:translateX(-50%) scale(.8);transform-origin:50
           <div class="sub" style="margin-bottom:8px">La skin pasa directo a su inventario. Pagas una comisión según la rareza; esas monedas se queman (salen de la economía). No se pueden enviar skins equipadas ni en venta.</div><div id="tf-fees" style="margin-bottom:10px"></div>
           <div id="tf-msg" class="msg hidden"></div>
           <div class="own-grid" style="grid-template-columns:1fr 220px"><div><select class="inp" id="tf-skin"></select><select class="inp" id="tf-to"></select><button class="btn-red" id="tf-send" style="padding:12px 24px;font-size:13px">TRANSFERIR</button></div><div id="tf-prev"></div></div></div>
+        <div class="card mk-charts"><h4>Gráficos del mercado</h4>
+          <div class="sub" style="margin-bottom:8px">Pasa el cursor sobre un punto o una barra para ver el detalle.</div>
+          <div class="grid2">
+            <div><div class="row" style="margin:0 0 6px;justify-content:space-between;align-items:center"><b class="ch-t">Historial de precio</b><select class="inp" id="mk-ch-skin" style="margin:0;max-width:260px;padding:6px 10px"></select></div><div id="mk-ch1"></div></div>
+            <div><b class="ch-t">Ventas recientes del servidor</b><div id="mk-ch2" style="margin-top:6px"></div></div>
+          </div>
+          <div style="margin-top:12px"><b class="ch-t">Oferta y demanda por rareza</b><div id="mk-ch3" style="margin-top:6px"></div></div>
+        </div>
         <div class="card"><h4>Suministro total de skins en el servidor</h4><div class="cards" id="mk-supply" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))"></div></div>
         <div class="grid2">
           <div class="card"><h4>Vender una de tus skins</h4>
@@ -1360,6 +1555,9 @@ body.touchmode #compass{transform:translateX(-50%) scale(.8);transform-origin:50
           <div class="meta" style="color:#aaa;font-size:13px;margin-bottom:8px">Las texturas fotográficas de skins y mapas son de <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a>, con licencia <a href="https://polyhaven.com/license" target="_blank" rel="noopener">CC0 (dominio público)</a>. No exigen atribución, pero la damos igual. Todo lo demás (armas, personajes, patrones, iconos) está generado por el propio juego.</div>
           <div class="list" id="tex-credits" style="max-height:220px"></div>
           <div class="row" style="margin-top:10px"><label class="label" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="in-scan" checked style="accent-color:var(--red)"> Efecto de líneas de escaneo</label></div>
+          <div class="row" style="margin-top:10px"><label class="label" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="in-uianim" checked style="accent-color:var(--red)"> Animaciones de la interfaz</label></div>
+          <div class="label" style="margin-top:12px">Tema de la interfaz</div>
+          <div class="row" id="sel-theme" style="margin-top:6px;gap:6px"><button class="btn" data-theme="red">Rojo táctico</button><button class="btn" data-theme="gold">Dorado</button></div>
         </div>
       </div>
     </section>
@@ -1410,6 +1608,7 @@ body.touchmode #compass{transform:translateX(-50%) scale(.8);transform-origin:50
   <div id="vignette"></div>
   <div id="dmgdir"></div>
   <div id="mk" class="hidden"><div class="mk-fl"></div><div class="mk-t" id="mk-t"></div><div class="mk-s" id="mk-s"></div></div>
+  <div id="killconf"><svg class="kc-ic" viewBox="0 0 48 48"><circle class="kc-ring" cx="24" cy="24" r="6" fill="none" stroke="var(--red)" stroke-width="2"/><circle cx="24" cy="24" r="15" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="18 5.6" transform="rotate(-50 24 24)"/><path d="M15 15 L33 33 M33 15 L15 33" stroke="var(--red)" stroke-width="4.5" stroke-linecap="square"/><path d="M24 2 V9 M24 39 V46 M2 24 H9 M39 24 H46" stroke="#fff" stroke-width="2.5"/></svg><b id="kc-t">ELIMINADO</b><span id="kc-n"></span><i id="kc-hs" class="hidden">TIRO A LA CABEZA</i></div>
   <div id="banner" class="hidden"><div class="t" id="b-t"></div><div class="s" id="b-s"></div></div>
   <div id="vitals">
     <div><div class="k">SALUD</div><div class="v" id="h-hp">100</div><div class="segs" id="seg-hp"></div></div>
@@ -1500,6 +1699,39 @@ body.touchmode #compass{transform:translateX(-50%) scale(.8);transform-origin:50
 <div id="toast"></div>
 
 <script>
+/* ===== 12-12-2026 · TEMA Y LOGO ROJO TÁCTICO =====
+   Emblema propio: escudo, mira y punta de lanza con alas angulares. Rojo, blanco y negro. Sin marcas de terceros. */
+const THEME = () => document.documentElement.classList.contains('th-red') ? 'red' : 'gold';
+const THEME_ACC = () => THEME() === 'red' ? 0xe10f1a : 0xf2b233;
+function emblemSVG(anim, uidp = 'e') {
+  const g = id => uidp + id;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"${anim ? ' class="emb-anim"' : ''}><defs>
+<linearGradient id="${g('r')}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b30"/><stop offset=".55" stop-color="#e10f1a"/><stop offset="1" stop-color="#8f0710"/></linearGradient>
+<linearGradient id="${g('w')}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9ccd1"/></linearGradient>
+<linearGradient id="${g('k')}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1f23"/><stop offset="1" stop-color="#050506"/></linearGradient>
+<radialGradient id="${g('gl')}"><stop offset="0" stop-color="#e10f1a" stop-opacity=".9"/><stop offset="1" stop-color="#e10f1a" stop-opacity="0"/></radialGradient></defs>
+${anim ? `<circle class="e-glow" cx="120" cy="112" r="118" fill="url(#${g('gl')})"/>` : ''}
+<g class="e-wl"><path d="M46 60 L2 44 L20 80 L0 90 L28 112 L12 126 L46 140 Z" fill="url(#${g('r')})"/><path d="M46 76 L16 70 L30 94 L46 100 Z" fill="#fff" opacity=".9"/></g>
+<g class="e-wr"><path d="M194 60 L238 44 L220 80 L240 90 L212 112 L228 126 L194 140 Z" fill="url(#${g('r')})"/><path d="M194 76 L224 70 L210 94 L194 100 Z" fill="#fff" opacity=".9"/></g>
+<path class="e-fill" d="M120 14 L204 42 L198 146 Q186 192 120 226 Q54 192 42 146 L36 42 Z" fill="url(#${g('k')})"/>
+<path class="e-shield" pathLength="1" d="M120 14 L204 42 L198 146 Q186 192 120 226 Q54 192 42 146 L36 42 Z" fill="none" stroke="url(#${g('r')})" stroke-width="7" stroke-linejoin="miter"/>
+<path class="e-fill" d="M120 30 L190 53 L185 143 Q175 180 120 208 Q65 180 55 143 L50 53 Z" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+<g class="e-ring"><circle cx="120" cy="112" r="50" fill="none" stroke="url(#${g('w')})" stroke-width="7" stroke-dasharray="62 16.5" transform="rotate(-50 120 112)"/>
+<circle cx="120" cy="112" r="34" fill="none" stroke="#e10f1a" stroke-width="2.5"/><path d="M120 50 V66 M120 158 V174 M58 112 H74 M166 112 H182" stroke="#e10f1a" stroke-width="5"/></g>
+<g class="e-spear"><path d="M120 36 L140 76 L129 76 L129 150 L138 162 L120 186 L102 162 L111 150 L111 76 L100 76 Z" fill="url(#${g('w')})" stroke="#050506" stroke-width="3"/>
+<path d="M120 48 L131 72 L120 72 Z" fill="#e10f1a"/><path d="M120 82 V150" stroke="#e10f1a" stroke-width="4"/>
+<path d="M92 124 L148 124 L142 132 L98 132 Z" fill="url(#${g('r')})" stroke="#050506" stroke-width="2"/></g>
+<path class="e-fill" d="M96 196 L120 210 L144 196 L144 204 L120 218 L96 204 Z" fill="url(#${g('r')})"/></svg>`;
+}
+const EMBLEM_URI = 'data:image/svg+xml;base64,' + btoa(emblemSVG(false));
+const WORDMARK_HTML = '<div class="wm-rt"><div class="a">TACTICAL</div><div class="b">STRIKES</div><div class="c">NB</div></div>';
+document.documentElement.style.setProperty('--emb', `url("${EMBLEM_URI}")`);
+(function applyThemeLogo() {
+  if (THEME() !== 'red') return;
+  const bootLogo = document.querySelector('#boot .logo.big');
+  if (bootLogo) { const img = bootLogo.querySelector('.logo-img'); if (img) img.src = EMBLEM_URI; bootLogo.innerHTML = emblemSVG(true, 'eb') + WORDMARK_HTML; bootLogo.insertAdjacentHTML('afterend', '<i class="boot-scan"></i>'); bootLogo.insertAdjacentHTML('afterbegin', `<img class="logo-img" alt="Tactical Strikes NB" src="${EMBLEM_URI}" style="display:none">`); }
+  const au = document.querySelector('#auth .logo.mid'); if (au) au.insertAdjacentHTML('beforeend', WORDMARK_HTML);
+})();
 'use strict';
 /* =========================================================
    TACTICAL STRIKE — prototipo FPS táctico (un solo archivo)
@@ -1562,7 +1794,7 @@ function loadPhoto(key, kind) {
 }
 // Cada skin pertenece a UN arma (campo w). 'Estándar' (base) es el acabado por defecto de todas.
 const SKINS = [
-  { id: 'base',      name: 'Estándar',          rarity: 'COMÚN',      c1: '#2a2a2a', c2: '#555555', pat: 'solid' },
+  { id: 'base',      name: 'Estándar',          rarity: 'COMÚN',      c1: '#2b2e33', c2: '#4a4f57', pat: 'solid' },
   { id: 'ceniza',    w: 'smg', name: 'Ceniza Digital',    rarity: 'COMÚN',      c1: '#4a4a4a', c2: '#9a9a9a', pat: 'digital' },
   { id: 'urb_sn',    w: 'sniper', name: 'Urbano Ártico',     rarity: 'RARA',       c1: '#d9dee6', c2: '#5d6b80', pat: 'digital' },
   { id: 'urb_sg',    w: 'shotgun', name: 'Urbano Ártico',    rarity: 'COMÚN',      c1: '#d9dee6', c2: '#5d6b80', pat: 'digital' },
@@ -1750,8 +1982,26 @@ const COSMETICS = [
   { id: 'fr_senal',   kind: 'frame',  name: 'Señal',           rarity: 'RARA',       c1: '#ff7a1a', c2: '#ff7a1a', mode: 'glow' },
   { id: 'fr_doble',   kind: 'frame',  name: 'Anillo Doble',    rarity: 'ÉPICA',      c1: '#e8eef5', c2: '#4da3ff', mode: 'double' },
   { id: 'fr_oro',     kind: 'frame',  name: 'Laurel Dorado',   rarity: 'LEGENDARIA', c1: '#ffd24a', c2: '#a8700e', mode: 'grad' },
-  { id: 'fr_plasma',  kind: 'frame',  name: 'Plasma',          rarity: 'MÍTICA',     c1: '#ff3b5c', c2: '#4da3ff', mode: 'anim' }
+  { id: 'fr_plasma',  kind: 'frame',  name: 'Plasma',          rarity: 'MÍTICA',     c1: '#ff3b5c', c2: '#4da3ff', mode: 'anim' },
+  // 12-12-2026 · colección ROJO TÁCTICO (rojo, blanco y negro; diseño propio). Los que se mueven llevan «animado» en la tienda.
+  { id: 'bn_peligro',  kind: 'banner', name: 'Cinta de Peligro', rarity: 'RARA',       c1: '#e10f1a', c2: '#0a0a0b', mode: 'hazard' },
+  { id: 'bn_reticula', kind: 'banner', name: 'Retícula',         rarity: 'RARA',       c1: '#e10f1a', c2: '#0a0a0b', mode: 'grid' },
+  { id: 'bn_impacto',  kind: 'banner', name: 'Impacto',          rarity: 'ÉPICA',      c1: '#e10f1a', c2: '#1a0204', mode: 'shatter' },
+  { id: 'bn_radar',    kind: 'banner', name: 'Barrido de Radar', rarity: 'ÉPICA',      c1: '#e10f1a', c2: '#140305', mode: 'radar' },
+  { id: 'bn_filo',     kind: 'banner', name: 'Filo Carmesí',     rarity: 'LEGENDARIA', c1: '#e10f1a', c2: '#f2f2f2', mode: 'blade' },
+  { id: 'bn_codigo',   kind: 'banner', name: 'Código Rojo',      rarity: 'LEGENDARIA', c1: '#e10f1a', c2: '#0a0a0b', mode: 'glitch' },
+  { id: 'bn_avance',   kind: 'banner', name: 'Avance',           rarity: 'MÍTICA',     c1: '#e10f1a', c2: '#0a0a0b', mode: 'chev' },
+  { id: 'bn_emblema',  kind: 'banner', name: 'Estandarte NB',    rarity: 'MÍTICA',     c1: '#e10f1a', c2: '#0a0a0b', mode: 'emblem' },
+  { id: 'fr_peligro',  kind: 'frame',  name: 'Peligro',          rarity: 'RARA',       c1: '#e10f1a', c2: '#0a0a0b', mode: 'hazard' },
+  { id: 'fr_tactico',  kind: 'frame',  name: 'Mira Táctica',     rarity: 'ÉPICA',      c1: '#e10f1a', c2: '#ffffff', mode: 'tac' },
+  { id: 'fr_latido',   kind: 'frame',  name: 'Latido Rojo',      rarity: 'ÉPICA',      c1: '#e10f1a', c2: '#e10f1a', mode: 'pulse' },
+  { id: 'fr_filo',     kind: 'frame',  name: 'Doble Filo',       rarity: 'LEGENDARIA', c1: '#e10f1a', c2: '#ffffff', mode: 'blade' },
+  { id: 'fr_visor',    kind: 'frame',  name: 'Visor',            rarity: 'LEGENDARIA', c1: '#e10f1a', c2: '#ffffff', mode: 'scope' },
+  { id: 'fr_comando',  kind: 'frame',  name: 'Comandante',       rarity: 'MÍTICA',     c1: '#e10f1a', c2: '#ffffff', mode: 'cmd' }
 ];
+const COSM_ANIM = { aurora: 'aur', radar: 'cz-radar', glitch: 'cz-glitch', emblem: 'cz-shine', chev: 'cz-move' };
+const cosmCls = c => (c && COSM_ANIM[c.mode]) || '';
+const cosmAnimated = c => !!(c && (COSM_ANIM[c.mode] || ['anim', 'scope', 'pulse', 'cmd'].includes(c.mode)));
 const COSM_PRICE = { 'COMÚN': 0, 'RARA': 800, 'ÉPICA': 2000, 'LEGENDARIA': 5000, 'MÍTICA': 12000, 'ESPECIAL': 15000 };
 const allCosm = () => COSMETICS.concat((typeof DB !== 'undefined' && DB && DB.customCosm) || []);
 const cosmById = id => String(id).startsWith('top_') ? TOP_COSM.find(c => c.id === id) : allCosm().find(c => c.id === id);
@@ -1797,7 +2047,7 @@ function seasonTick() {
   closeSeason(DB.season.id); return true;
 }
 function closeSeason(id) {
-  ladCache.t = 0; const list = ladderList().slice(0, 100), buyable = allCrates().filter(c => !c.reward && crateLeft(c) > 0), rows = [];
+  ladCache.t = 0; const list = ladderList().filter(p => !p.bot).slice(0, 100), buyable = allCrates().filter(c => !c.reward && crateLeft(c) > 0), rows = [];
   list.forEach((p, i) => {
     const pos = i + 1, t = tierFor(pos); if (!t) return;
     if (t.crates > 0 && crateById(t.crateId)) grant(p.key, { crates: t.crates, crateId: t.crateId });
@@ -1895,15 +2145,16 @@ function topPlaqueURL(pos) {
 function effBanner(k, chosen) { const t = topPos(k); return t ? 'top_' + t : (chosen || 'bn_base'); }
 /* ---- tabla ---- */
 function renderLadder() {
-  if (!$('lad-body')) return;
+  if (!$('lad-body')) return; renderBotLog();
   const list = ladderList(), me = DB.current;
   const C = seasonCfg(), now = new Date(), end = new Date(now.getFullYear(), now.getMonth() + 1, 1), days = Math.ceil((end - now) / 864e5);
   if (!$('lad-emb').innerHTML) $('lad-emb').innerHTML = leagueEmblemSVG(54);
   $('lad-sub').textContent = `Temporada de ${monthName(monthId())} · los premios se reparten en ${days} ${days === 1 ? 'día' : 'días'} según el MMR. Los 10 primeros lucen un banner animado exclusivo mientras mantengan el puesto.`;
   $('lad-prizes').innerHTML = C.map(t => `<div class="lp ${t.to <= 3 ? 'pod' : ''}"><b>${t.from === t.to ? 'Top ' + t.from : t.from + '–' + t.to}</b><span>${esc(prizeText(t))}</span></div>`).join('');
   const kd = s => (s.deaths ? s.kills / s.deaths : s.kills).toFixed(2), pc = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
+  const hum = {}; list.filter(p => !p.bot).forEach((p, i) => hum[p.key] = i + 1); // los premios se reparten por puesto entre personas
   $('lad-body').innerHTML = list.slice(0, 100).map((p, i) => {
-    const pos = i + 1, s = p.stats, t = tierFor(pos), top = pos <= 10;
+    const pos = i + 1, s = p.stats, t = p.bot ? null : tierFor(hum[p.key]), top = pos <= 10;
     return `<div class="lad-row ${top ? 'top t' + pos + ' topbn' : ''} ${p.key === me ? 'me' : ''}" ${top ? `style="--tb:${topBannerURL(pos).replace(/"/g, "'")}"` : ''}>
       <span class="pos">${pos <= 3 ? ['♛', '♚', '♜'][pos - 1] + ' ' : ''}${pos}</span>
       <span class="pl"><span data-pp="${esc(p.key)}" class="pp">${p.clan ? `<em>[${esc(p.clan.tag)}]</em> ` : ''}${esc(p.user)}</span>${top ? `<i class="plq" style="background-image:${topPlaqueURL(pos).replace(/"/g, "'")}"></i>` : ''}</span>
@@ -1913,7 +2164,7 @@ function renderLadder() {
   }).join('') || '<div class="meta" style="padding:12px">Aún no hay jugadores registrados.</div>';
   const myI = list.findIndex(p => p.key === me);
   $('lad-me').innerHTML = myI < 0 ? '<span class="meta">Las cuentas de invitado no entran en la clasificación. Crea una cuenta para competir.</span>'
-    : `Tu puesto: <b>#${myI + 1}</b> de ${list.length} · ${list[myI].mmr} MMR${tierFor(myI + 1) ? ' · premio actual: <b>' + esc(prizeText(tierFor(myI + 1))) + '</b>' : myI >= 100 ? ` · te faltan <b>${Math.max(0, list[99].mmr - list[myI].mmr + 1)}</b> MMR para el top 100` : ''}`;
+    : `Tu puesto: <b>#${myI + 1}</b> de ${list.length} · ${list[myI].mmr} MMR${tierFor(hum[me] || myI + 1) ? ' · premio actual: <b>' + esc(prizeText(tierFor(hum[me] || myI + 1))) + '</b>' : myI >= 100 ? ` · te faltan <b>${Math.max(0, list[99].mmr - list[myI].mmr + 1)}</b> MMR para el top 100` : ''}`;
   const log = (DB.season && DB.season.log) || [];
   $('lad-log').innerHTML = log.map(l => `<div class="card" style="margin-top:8px"><h4>${esc(monthName(l.month))} · ${l.rows.length} premiados</h4>${l.rows.slice(0, 20).map(r => `<div class="li"><span>#${r[0]} <b>${esc(r[1])}</b> <span class="meta">${r[2]} MMR</span></span><span class="meta">${esc(r[3])}</span></div>`).join('')}${l.rows.length > 20 ? `<div class="meta">…y ${l.rows.length - 20} más</div>` : ''}</div>`).join('') || '<div class="meta" style="margin-top:8px">Todavía no se ha cerrado ningún mes.</div>';
 }
@@ -1949,33 +2200,74 @@ function bannerCSS(b) {
     case 'carbon': return `radial-gradient(circle at 85% 20%, ${b.c1}88, transparent 45%), repeating-linear-gradient(45deg, ${b.c2} 0 6px, #20262e 6px 12px)`;
     case 'aurora': return `linear-gradient(120deg, ${b.c1}, #4da3ff, ${b.c2}, #ff3b5c, ${b.c1})`;
     case 'radial': return `radial-gradient(circle at 30% 30%, ${b.c1}, ${b.c2} 70%)`;
+    case 'hazard': return `linear-gradient(90deg, rgba(8,8,9,.94) 0 34%, rgba(8,8,9,.45) 68%, rgba(8,8,9,.1)), repeating-linear-gradient(135deg, ${b.c1} 0 16px, ${b.c2} 16px 32px)`;
+    case 'grid': return `radial-gradient(circle at 84% 50%, transparent 0 20px, ${b.c1} 20px 22px, transparent 22px 38px, ${b.c1}99 38px 39px, transparent 39px), linear-gradient(${b.c1}26 1px, transparent 1px) 0 0/18px 18px, linear-gradient(90deg, ${b.c1}26 1px, transparent 1px) 0 0/18px 18px, linear-gradient(120deg, #151517 30%, ${b.c2})`;
+    case 'shatter': return `radial-gradient(circle at 80% 46%, #fff 0 3px, ${b.c1} 4px 7px, transparent 8px), repeating-conic-gradient(from 7deg at 80% 46%, ${b.c1}66 0 2deg, transparent 2deg 23deg), radial-gradient(circle at 80% 46%, ${b.c1}55, transparent 62%), linear-gradient(120deg, #0c0c0e 35%, ${b.c2})`;
+    case 'radar': return `radial-gradient(circle at 82% 50%, transparent 0 26px, ${b.c1}66 26px 27px, transparent 27px 52px, ${b.c1}55 52px 53px, transparent 53px 80px, ${b.c1}44 80px 81px, transparent 81px), conic-gradient(from var(--ra, 0deg) at 82% 50%, ${b.c1} 0deg, ${b.c1}99 6deg, ${b.c1}22 50deg, transparent 80deg), linear-gradient(120deg, #0d0d0f 30%, ${b.c2})`;
+    case 'blade': return `linear-gradient(112deg, #0a0a0b 0 50%, ${b.c1} 50% 53%, ${b.c2} 53% 53.8%, ${b.c1} 53.8% 62%, #0a0a0b 62% 64%, ${b.c1}cc 64% 65%, #120203 65%)`;
+    case 'glitch': return `repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 4px), linear-gradient(90deg, transparent 0 18%, ${b.c1} 18% 19%, transparent 19% 63%, #fff 63% 63.5%, transparent 63.5%), linear-gradient(180deg, ${b.c2} 0 28%, ${b.c1}dd 28% 33%, ${b.c2} 33% 61%, ${b.c1}77 61% 63%, #1a0305 63%)`;
+    case 'chev': return `repeating-linear-gradient(120deg, ${b.c1}44 0 12px, transparent 12px 28px), linear-gradient(90deg, ${b.c2} 25%, ${b.c1} 160%)`;
+    case 'emblem': return `linear-gradient(100deg, transparent 35%, rgba(255,255,255,.22) 48%, transparent 60%) 0 0/250% 100% no-repeat, url('${EMBLEM_URI}') 64% center/auto 118% no-repeat, linear-gradient(110deg, ${b.c2} 35%, ${b.c1} 130%)`;
     default: return `linear-gradient(120deg, ${b.c1} 0%, ${b.c2} 55%, #0b0f15 100%)`;
   }
 }
 // Envuelve un avatar con el marco elegido
 function framed(f, inner, size = 64) {
   f = f || COSMETICS.find(c => c.id === 'fr_base');
+  const NEWF = {
+    hazard: [`repeating-linear-gradient(135deg, ${f.c1} 0 5px, ${f.c2} 5px 10px)`, `0 0 10px ${f.c1}66`, 'fr-hazard'],
+    tac: ['none', 'none', 'fr-tac'],
+    pulse: [f.c1, 'none', 'fr-pulse'],
+    blade: [`linear-gradient(135deg, ${f.c2} 0 28%, ${f.c1} 28% 72%, #0a0a0b 72%)`, 'none', 'fr-blade'],
+    scope: [`repeating-conic-gradient(from var(--fa, 0deg), ${f.c2} 0 4deg, #2a2a2e 4deg 15deg)`, `0 0 0 2px ${f.c1}`, 'fr-scope'],
+    cmd: [`conic-gradient(from var(--fa, 0deg), ${f.c1}, ${f.c2}, #0a0a0b, ${f.c1})`, `0 0 16px ${f.c1}99`, 'fr-cmd']
+  };
+  if (NEWF[f.mode]) { const [nb, ns, cl] = NEWF[f.mode]; return `<div class="frm ${cl}" style="width:${size}px;height:${size}px;--fbg:${nb};--fc:${f.c1};box-shadow:${ns}">${inner}</div>`; }
   const bg = f.mode === 'anim' ? `conic-gradient(from 0deg, ${f.c1}, ${f.c2}, ${f.c1})` : f.mode === 'grad' ? `linear-gradient(135deg, ${f.c1}, ${f.c2})` : f.mode === 'double' ? `${f.c2}` : f.c1;
   const sh = f.mode === 'glow' ? `0 0 16px ${f.c1}, 0 0 4px ${f.c1}` : f.mode === 'double' ? `0 0 0 3px #0b0f15, 0 0 0 5px ${f.c1}` : f.mode === 'anim' ? `0 0 18px ${f.c1}88` : 'none';
   return `<div class="frm ${f.mode === 'anim' ? 'spin' : ''}" style="width:${size}px;height:${size}px;--fbg:${bg};box-shadow:${sh}">${inner}</div>`;
 }
 function cosmCard(c, extra = '') {
   const r = rarOf(c.rarity) || rarOf('COMÚN');
-  const vis = c.kind === 'banner' ? `<div class="cz-bn ${c.mode === 'aurora' ? 'aur' : ''}" style="background:${bannerCSS(c)}"></div>` : `<div class="cz-fr">${framed(c, '<div class="frm-in">OP</div>', 52)}</div>`;
-  return `<div class="skin cz ${extra}" style="--rc:${r.color}">${vis}<div class="n">${esc(c.name)}</div><div class="wl">${c.kind === 'banner' ? 'Banner' : 'Marco'}</div><div class="r" style="color:${r.color}">${c.rarity}</div></div>`;
+  const vis = c.kind === 'banner' ? `<div class="cz-bn ${cosmCls(c)}" style="background:${bannerCSS(c)}"></div>` : `<div class="cz-fr">${framed(c, '<div class="frm-in">OP</div>', 52)}</div>`;
+  return `<div class="skin cz ${extra}" style="--rc:${r.color}">${vis}<div class="n">${esc(c.name)}</div><div class="wl">${c.kind === 'banner' ? 'Banner' : 'Marco'}${cosmAnimated(c) ? ' · animado' : ''}</div><div class="r" style="color:${r.color}">${c.rarity}</div></div>`;
 }
+/* ===== ECONOMÍA =====
+   Todo lo que da o cuesta créditos está aquí para que sea fácil de ajustar.
+   Cajas por niveles: Básicas (muchas skins, baratas) → Especialistas (un solo tipo) → Premium → Edición limitada → Premios (no se venden). */
+const ECON_BASE = {
+  kill: 20, hs: 5, win: 250, loss: 80,       // por partida
+  firstWin: 400,                             // primera victoria de cada día
+  level: 250,                                // al subir de nivel
+  winsToCrate: 5,                            // victorias para una Caja de Suministro gratis
+  streak2: 2, streak3: 1.5, streak4: 1.25    // racha: multiplicador con 2, 3 y 4+ victorias seguidas
+};
+const streakMult = n => n >= 4 ? ECON.streak4 : n === 3 ? ECON.streak3 : n === 2 ? ECON.streak2 : 1;
+const ECON = { ...ECON_BASE };                // el dueño puede cambiarlos en ♛ DUEÑO › Economía (DB.econCfg, compartido en la nube)
+const ECON_FIELDS = [['kill', 'Por baja', 0, 500], ['hs', 'Extra por tiro a la cabeza', 0, 500], ['win', 'Victoria', 0, 5000], ['loss', 'Derrota', 0, 5000], ['firstWin', 'Primera victoria del día', 0, 20000], ['level', 'Subir de nivel', 0, 20000], ['winsToCrate', 'Victorias por caja gratis', 1, 50], ['streak2', 'Racha: 2 victorias (×)', 1, 10], ['streak3', 'Racha: 3 victorias (×)', 1, 10], ['streak4', 'Racha: 4 o más (×)', 1, 10]];
+function applyEconCfg() { const c = (typeof DB !== 'undefined' && DB.econCfg) || {}; Object.keys(ECON_BASE).forEach(k => { ECON[k] = c[k] != null && isFinite(c[k]) ? +c[k] : ECON_BASE[k]; }); }
+const CRATE_TIERS = {
+  basica:       { name: 'Básicas',          short: 'BÁSICA',       desc: 'Muchas skins para todas las armas a precio bajo. La mejor forma de empezar.' },
+  especialista: { name: 'Especialistas',    short: 'ESPECIALISTA', desc: 'Un solo tipo de objeto: guantes o cuchillos. Sin skins comunes.' },
+  premium:      { name: 'Premium',          short: 'PREMIUM',      desc: 'Acabados de lujo con objetos míticos asegurados o muy probables.' },
+  limitada:     { name: 'Edición limitada', short: 'LIMITADA',     desc: 'Solo existen unas pocas cajas. Cuando se agotan no vuelven.' },
+  premio:       { name: 'Premios',          short: 'PREMIO',       desc: 'No se venden: se ganan en la clasificación mensual.' },
+  creador:      { name: 'Del creador',      short: 'CREADOR',      desc: 'Cajas creadas por el dueño del juego.' }
+};
+const CRATE_TIER_ORDER = ['basica', 'especialista', 'premium', 'limitada', 'premio', 'creador'];
+const crateTier = c => (c && CRATE_TIERS[c.tier]) ? c.tier : c && c.reward ? 'premio' : c && c.stock ? 'limitada' : c && typeof CRATES !== 'undefined' && !CRATES.includes(c) ? 'creador' : 'basica';
 const CRATES = [
-  { id: 'suministro', name: 'Caja de Suministro', theme: 'Clásica · rojo y negro', price: 500, c1: '#ff2424', c2: '#151517', icon: '◆', desc: 'Las skins originales del arsenal y objetos especiales: cuchillo Garra, Táctico K1 y guantes.' },
-  { id: 'naturaleza', name: 'Caja Naturaleza', theme: 'Bosque · musgo · piedra', price: 650, c1: '#5fae4f', c2: '#101a11', icon: '❦', desc: 'Hojas, musgo, corteza y relieve topográfico. Especiales: Machete Corto y guantes de explorador.' },
-  { id: 'fade', name: 'Caja Fade', theme: 'Degradados y desteñidos', price: 750, c1: '#ffffff', c2: '#ff2424', icon: '◐', desc: 'Degradados de color, lavado ácido y espirales desteñidas. Especiales: Daga Fade y guantes deportivos.' },
-  { id: 'imperial', name: 'Caja Imperial', theme: 'Escamas de oro y diamantes · solo míticas', price: 2500, c1: '#e8b84a', c2: '#1a1206', icon: '♛', desc: 'Solo objetos MÍTICOS: francotiradores y cuchillos con escamas de oro y diamantes en cuatro acabados.' },
-  { id: 'joyas', name: 'Caja Joyas', theme: 'Filigrana · pavé · armadura dorada', price: 3500, c1: '#f2e2b0', c2: '#14110a', icon: '❖', desc: 'Diamantes con filigrana, pavé de brillantes y placas de armadura dorada para armas y cuchillos ★.' },
-  { id: 'guantera', name: 'Caja Guantera', theme: 'Solo guantes · de Rara a ★', price: 1800, c1: '#c9ced6', c2: '#121418', icon: '◈', desc: 'Solo guantes: 12 acabados para los 4 modelos (táctico, deportivo, explorador y moto), desde camuflaje hasta Escama Imperial y Armadura de Campeón ★.' },
-  { id: 'filos', name: 'Caja Filos', theme: 'Solo cuchillos · 8 modelos nuevos', price: 2200, c1: '#d8dde3', c2: '#1a1d22', icon: '✦', desc: 'Solo cuchillos: bayoneta, mariposa, navaja plegable, gancho de campo, cazador, dagas de empuje, estilete y esqueleto. De Rara a Escama Imperial ★.' },
-  { id: 'misterio', name: 'Cuchillo Misterioso Aleatorio', theme: 'Un cuchillo al azar · 10 ramas', price: 2800, c1: '#7a5cff', c2: '#0b0a14', icon: '?', desc: 'Un cuchillo al azar entre 10 modelos, uno por rama: garra, táctico, machete, daga, bayoneta, mariposa, plegable, gancho, cazador y empuje.' },
-  { id: 'torneo', name: 'Caja de Torneo', theme: 'Serie Pro League · exclusiva · 500 cajas', price: 5000, stock: 500, c1: '#39ff7a', c2: '#06100a', icon: '★', desc: 'Exclusiva: skins MÍTICAS de la serie Pro League (neón, franjas y estrella con «PRO LEAGUE») para fusil, DMR, subfusil, escopeta, francotirador, ametralladora y cuchillo. Solo existen 500 cajas.' },
-  { id: 'mystic', name: 'Caja Mystic', theme: 'Premio de la clasificación · solo míticas y ★', price: 0, reward: true, rar: ['MÍTICA', 'ESPECIAL'], c1: '#b06bff', c2: '#0d0816', icon: '✧', desc: 'No se vende: solo la ganan los 3 primeros de la clasificación mensual. Contiene objetos MÍTICOS y especiales ★ de todas las cajas.' },
-  { id: 'obsidiana', name: 'Caja Obsidiana', theme: 'Edición limitada · 999 cajas', price: 5999, stock: 999, c1: '#e2bd63', c2: '#0a0908', icon: '◆', desc: 'Escamas negras con filos de oro y diamantes. Solo existen 999 cajas y cada skin tiene suministro limitado (Común 999 → ★ 25).' }
+  { id: 'suministro', tier: 'basica', name: 'Caja de Suministro', theme: 'Clásica · rojo y negro', price: 600, c1: '#ff2424', c2: '#151517', icon: '◆', desc: 'Las skins originales del arsenal y objetos especiales: cuchillo Garra, Táctico K1 y guantes.' },
+  { id: 'naturaleza', tier: 'basica', name: 'Caja Naturaleza', theme: 'Bosque · musgo · piedra', price: 650, c1: '#5fae4f', c2: '#101a11', icon: '❦', desc: 'Hojas, musgo, corteza y relieve topográfico. Especiales: Machete Corto y guantes de explorador.' },
+  { id: 'fade', tier: 'basica', name: 'Caja Fade', theme: 'Degradados y desteñidos', price: 700, c1: '#ffffff', c2: '#ff2424', icon: '◐', desc: 'Degradados de color, lavado ácido y espirales desteñidas. Especiales: Daga Fade y guantes deportivos.' },
+  { id: 'imperial', tier: 'premium', name: 'Caja Imperial', theme: 'Escamas de oro y diamantes · solo míticas', price: 9000, c1: '#e8b84a', c2: '#1a1206', icon: '♛', desc: 'Solo objetos MÍTICOS: francotiradores y cuchillos con escamas de oro y diamantes en cuatro acabados.' },
+  { id: 'joyas', tier: 'premium', name: 'Caja Joyas', theme: 'Filigrana · pavé · armadura dorada', price: 3500, c1: '#f2e2b0', c2: '#14110a', icon: '❖', desc: 'Diamantes con filigrana, pavé de brillantes y placas de armadura dorada para armas y cuchillos ★.' },
+  { id: 'guantera', tier: 'especialista', name: 'Caja Guantera', theme: 'Solo guantes · de Rara a ★', price: 1800, c1: '#c9ced6', c2: '#121418', icon: '◈', desc: 'Solo guantes: 12 acabados para los 4 modelos (táctico, deportivo, explorador y moto), desde camuflaje hasta Escama Imperial y Armadura de Campeón ★.' },
+  { id: 'filos', tier: 'especialista', name: 'Caja Filos', theme: 'Solo cuchillos · 8 modelos nuevos', price: 2200, c1: '#d8dde3', c2: '#1a1d22', icon: '✦', desc: 'Solo cuchillos: bayoneta, mariposa, navaja plegable, gancho de campo, cazador, dagas de empuje, estilete y esqueleto. De Rara a Escama Imperial ★.' },
+  { id: 'misterio', tier: 'especialista', name: 'Cuchillo Misterioso Aleatorio', theme: 'Un cuchillo al azar · 10 ramas', price: 1500, c1: '#7a5cff', c2: '#0b0a14', icon: '?', desc: 'Un cuchillo al azar entre 10 modelos, uno por rama: garra, táctico, machete, daga, bayoneta, mariposa, plegable, gancho, cazador y empuje.' },
+  { id: 'torneo', tier: 'limitada', name: 'Caja de Torneo', theme: 'Serie Pro League · exclusiva · 500 cajas', price: 9000, stock: 500, c1: '#39ff7a', c2: '#06100a', icon: '★', desc: 'Exclusiva: skins MÍTICAS de la serie Pro League (neón, franjas y estrella con «PRO LEAGUE») para fusil, DMR, subfusil, escopeta, francotirador, ametralladora y cuchillo. Solo existen 500 cajas.' },
+  { id: 'mystic', tier: 'premio', name: 'Caja Mystic', theme: 'Premio de la clasificación · solo míticas y ★', price: 0, reward: true, rar: ['MÍTICA', 'ESPECIAL'], c1: '#b06bff', c2: '#0d0816', icon: '✧', desc: 'No se vende: solo la ganan los 3 primeros de la clasificación mensual. Contiene objetos MÍTICOS y especiales ★ de todas las cajas.' },
+  { id: 'obsidiana', tier: 'limitada', name: 'Caja Obsidiana', theme: 'Edición limitada · 999 cajas', price: 5999, stock: 999, c1: '#e2bd63', c2: '#0a0908', icon: '◆', desc: 'Escamas negras con filos de oro y diamantes. Solo existen 999 cajas y cada skin tiene suministro limitado (Común 999 → ★ 25).' }
 ];
 // Dibuja un estampado procedural (también se usa encima de las fotos)
 function drawPattern(x, s, N, R) {
@@ -2415,8 +2707,9 @@ const camera = new THREE.PerspectiveCamera(P.settings.fov, innerWidth / innerHei
 camera.rotation.order = 'YXZ';
 const vmScene = new THREE.Scene();
 const vmCam = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.01, 10);
-vmScene.add(new THREE.HemisphereLight(0xffffff, 0x222222, 1.1));
-const vmKey = new THREE.DirectionalLight(0xffffff, 0.9); vmKey.position.set(1, 2, 1); vmScene.add(vmKey);
+vmScene.add(new THREE.HemisphereLight(0xf4f6fa, 0x1a1816, 0.6));
+const vmKey = new THREE.DirectionalLight(0xfff4e6, 1.55); vmKey.position.set(1.2, 2.2, 0.6); vmScene.add(vmKey);
+{ const f = new THREE.DirectionalLight(0xdfe8ff, 0.35); f.position.set(-1.4, -0.4, 1.2); vmScene.add(f); }
 
 /* ---------- Mira personalizable ---------- */
 const XH_DEF = { style: 'cruz', len: 8, thick: 2, gap: 4, op: 1, outline: true, dyn: true };
@@ -2472,11 +2765,15 @@ lobbyScene.fog = new THREE.Fog(0x0c0e10, 7, 20);
 lobbyScene.add(new THREE.HemisphereLight(0xf2f2f5, 0x222226, 0.65));
 const lKey = new THREE.SpotLight(0xffffff, 2.1, 20, 0.5, 0.6); lKey.position.set(2.5, 5, 4); lKey.castShadow = true; lKey.shadow.mapSize.set(1024, 1024); lobbyScene.add(lKey);
 const lRim = new THREE.SpotLight(0xffffff, 3.2, 16, 0.7, 0.5); lRim.position.set(-2.5, 3, -3); lobbyScene.add(lRim);
-const lRim2 = new THREE.PointLight(0xf2b233, 0.8, 6); lRim2.position.set(2.5, 1.2, -2); lobbyScene.add(lRim2);
+const lRim2 = new THREE.PointLight(THEME() === 'red' ? 0xffe2dc : 0xf2b233, 0.8, 6); lRim2.position.set(2.5, 1.2, -2); lobbyScene.add(lRim2);
+// Luces de estudio del ARSENAL (solo se encienden en esa pestaña; se cambia la intensidad para no recompilar sombreadores)
+const arsKeyL = new THREE.DirectionalLight(0xffffff, 0); arsKeyL.position.set(1.2, 3.2, 3); arsKeyL.target.position.set(0, 1.45, 0); lobbyScene.add(arsKeyL, arsKeyL.target);
+const arsRimL = new THREE.DirectionalLight(0xffd58a, 0); arsRimL.position.set(-2.4, 2.2, -2.6); arsRimL.target.position.set(0, 1.45, 0); lobbyScene.add(arsRimL, arsRimL.target);
+const arsFillL = new THREE.DirectionalLight(0xbfd0ff, 0); arsFillL.position.set(-2, 0.6, 2.2); arsFillL.target.position.set(0, 1.45, 0); lobbyScene.add(arsFillL, arsFillL.target);
 {
   const floor = new THREE.Mesh(new THREE.CircleGeometry(9, 48), new THREE.MeshStandardMaterial({ color: 0x151a21, roughness: 0.3, metalness: 0.55 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; lobbyScene.add(floor);
-  const ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 0.96, 64), new THREE.MeshBasicMaterial({ color: 0xf2b233, toneMapped: false }));
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 0.96, 64), new THREE.MeshBasicMaterial({ color: THEME_ACC(), toneMapped: false }));
   ring.rotation.x = -Math.PI / 2; ring.position.y = 0.01; lobbyScene.add(ring);
   buildLobbyBase();
 }
@@ -2488,7 +2785,7 @@ function paintBaseSky(W = 2048, H = 768) {
   for (let i = 0; i < 260; i++) { x.globalAlpha = R() * 0.8; x.fillStyle = '#fff'; x.fillRect(R() * W, R() * H * 0.5, R() < 0.1 ? 2 : 1, R() < 0.1 ? 2 : 1); }
   x.globalAlpha = 1;
   // haces de reflectores
-  [[0.18, -0.35], [0.42, 0.25], [0.7, -0.15], [0.88, 0.4]].forEach(([fx, ang]) => { x.save(); x.translate(fx * W, H * 0.78); x.rotate(ang); const lg = x.createLinearGradient(0, 0, 0, -H * 0.9); lg.addColorStop(0, 'rgba(255,214,120,.32)'); lg.addColorStop(1, 'rgba(255,214,120,0)');
+  [[0.18, -0.35], [0.42, 0.25], [0.7, -0.15], [0.88, 0.4]].forEach(([fx, ang]) => { x.save(); x.translate(fx * W, H * 0.78); x.rotate(ang); const lg = x.createLinearGradient(0, 0, 0, -H * 0.9); lg.addColorStop(0, THEME() === 'red' ? 'rgba(255,236,232,.26)' : 'rgba(255,214,120,.32)'); lg.addColorStop(1, 'rgba(255,214,120,0)');
     x.fillStyle = lg; x.beginPath(); x.moveTo(-6, 0); x.lineTo(-90, -H * 0.9); x.lineTo(90, -H * 0.9); x.lineTo(6, 0); x.fill(); x.restore(); });
   // montañas lejanas
   x.fillStyle = '#16151a'; x.beginPath(); x.moveTo(0, H * 0.8); for (let i = 0; i <= 40; i++) x.lineTo(i / 40 * W, H * (0.7 + Math.sin(i * 0.9) * 0.03 + R() * 0.04)); x.lineTo(W, H); x.lineTo(0, H); x.fill();
@@ -2498,7 +2795,7 @@ function paintBaseSky(W = 2048, H = 768) {
   hangar(260, 300, 90); hangar(620, 220, 70); hangar(1500, 340, 100); hangar(1830, 200, 60);
   x.fillRect(0, base - 14, W, 40);
   // torre de control
-  x.fillRect(1010, base - 210, 34, 210); x.fillRect(985, base - 250, 84, 44); x.fillStyle = 'rgba(242,178,51,.55)'; x.fillRect(992, base - 242, 70, 14); x.fillStyle = '#0a0b0d';
+  x.fillRect(1010, base - 210, 34, 210); x.fillRect(985, base - 250, 84, 44); x.fillStyle = THEME() === 'red' ? 'rgba(225,15,26,.6)' : 'rgba(242,178,51,.55)'; x.fillRect(992, base - 242, 70, 14); x.fillStyle = '#0a0b0d';
   // radar y antenas
   x.beginPath(); x.ellipse(1240, base - 120, 46, 22, -0.4, Math.PI, 0); x.fill(); x.fillRect(1236, base - 118, 8, 118);
   [[860, 160], [1120, 230], [1690, 180], [420, 140]].forEach(([ax, ah]) => { x.fillRect(ax, base - ah, 4, ah); x.fillStyle = '#ff3b3b'; x.beginPath(); x.arc(ax + 2, base - ah, 4, 0, 7); x.fill(); x.fillStyle = '#0a0b0d'; });
@@ -2514,7 +2811,7 @@ function buildLobbyBase() {
   const back = new THREE.Mesh(new THREE.PlaneGeometry(64, 24), new THREE.MeshBasicMaterial({ map: sky, fog: false, toneMapped: false }));
   back.position.set(0, 7, -26); lobbyScene.add(back);
   const steel = new THREE.MeshStandardMaterial({ color: 0x2a3038, roughness: 0.45, metalness: 0.75 }), dark = new THREE.MeshStandardMaterial({ color: 0x14181d, roughness: 0.7, metalness: 0.3 });
-  const gold = new THREE.MeshBasicMaterial({ color: 0xf2b233, toneMapped: false }), grp = new THREE.Group();
+  const gold = new THREE.MeshBasicMaterial({ color: THEME_ACC(), toneMapped: false }), grp = new THREE.Group();
   // costillas del hangar (arcos) y vigas
   [-4, -8, -12, -16].forEach(z => { const r = new THREE.Mesh(new THREE.TorusGeometry(9, 0.16, 6, 40, Math.PI), steel); r.position.set(0, 0, z); r.scale.y = 0.95; grp.add(r); });
   [-7.5, 7.5].forEach(x0 => { const beam = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 14), steel); beam.position.set(x0, 4.6, -10); grp.add(beam); });
@@ -2522,7 +2819,7 @@ function buildLobbyBase() {
   [-1, 1].forEach(sd => { const w = new THREE.Mesh(new THREE.BoxGeometry(0.3, 3.2, 14), dark); w.position.set(sd * 8.6, 1.6, -10); grp.add(w);
     const st = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.08, 14), gold); st.position.set(sd * 8.42, 2.4, -10); grp.add(st); });
   // franjas de seguridad en el suelo
-  for (let i = 0; i < 9; i++) { const h = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.16), new THREE.MeshBasicMaterial({ color: i % 2 ? 0x15171a : 0xf2b233, toneMapped: false }));
+  for (let i = 0; i < 9; i++) { const h = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.16), new THREE.MeshBasicMaterial({ color: i % 2 ? 0x15171a : THEME_ACC(), toneMapped: false }));
     h.rotation.x = -Math.PI / 2; h.position.set(-2 + i * 0.5, 0.012, -3.2); grp.add(h); }
   // cajas apiladas y sacos terreros
   const crateM = new THREE.MeshStandardMaterial({ color: 0x3a3226, roughness: 0.85 });
@@ -2538,8 +2835,8 @@ function buildLobbyBase() {
 }
 /* ---------------- TEXTURAS PROCEDURALES (originales, sin copyright) ---------------- */
 const SUITS = {
-  sombra:  { cloth: ['#1b1c1e', '#2b2d30', '#0e0e0f'], accent: '#f2b233', vest: '#232427', helmet: 0x141516, lens: 0xffc04d },
-  nieve:   { cloth: ['#d9d9d9', '#b4b4b4', '#f2f2f2'], accent: '#f2b233', vest: '#8e8e8e', helmet: 0xe6e6e6, lens: 0xff5252, skinTone: 0xe0b48f },
+  sombra:  { cloth: ['#1b1c1e', '#2b2d30', '#0e0e0f'], accent: THEME() === 'red' ? '#e10f1a' : '#f2b233', vest: '#232427', helmet: 0x141516, lens: 0xffc04d },
+  nieve:   { cloth: ['#d9d9d9', '#b4b4b4', '#f2f2f2'], accent: THEME() === 'red' ? '#e10f1a' : '#f2b233', vest: '#8e8e8e', helmet: 0xe6e6e6, lens: 0xff5252, skinTone: 0xe0b48f },
   carmesi: { cloth: ['#3a0503', '#1a0a0a', '#7a0b06'], accent: '#ffffff', vest: '#141414', helmet: 0x0e0e0e, lens: 0xffffff },
   bosque:  { cloth: ['#3d4a2a', '#5e6b3c', '#232b18'], accent: '#ff7a1a', vest: '#4a5233', helmet: 0x3b4430, lens: 0x9fe870, skinTone: 0xc68e63 },
   desierto:{ cloth: ['#b59a6a', '#8f7650', '#d6c09a'], accent: '#ff7a1a', vest: '#9c8459', helmet: 0xa88d5f, lens: 0xffc46b, skinTone: 0xb07a52 },
@@ -2610,11 +2907,16 @@ fabricTex.userData = { keep: true };
 // Reflejos: entorno simple (estudio oscuro con luces blancas y rojas) para que el metal brille
 let envMap = null;
 try {
-  const envSrc = canvasTex(512, (x, N) => {
-    const g = x.createLinearGradient(0, 0, 0, N); g.addColorStop(0, '#3a3a3a'); g.addColorStop(0.5, '#0c0c0c'); g.addColorStop(1, '#050505');
+  const envSrc = canvasTex(1024, (x, N) => { // estudio fotográfico: techo con caja de luz, tiras laterales y rebote cálido del suelo
+    const H = N / 2, g = x.createLinearGradient(0, 0, 0, N); g.addColorStop(0, '#2c2f34'); g.addColorStop(0.32, '#141619'); g.addColorStop(0.5, '#090a0c'); g.addColorStop(0.62, '#0f0e0c'); g.addColorStop(1, '#1e1a15');
     x.fillStyle = g; x.fillRect(0, 0, N, N);
-    x.fillStyle = '#ffffff'; x.fillRect(N * 0.15, N * 0.18, N * 0.18, N * 0.05); x.fillRect(N * 0.6, N * 0.22, N * 0.12, N * 0.04);
-    x.fillStyle = '#ff5252'; x.fillRect(N * 0.4, N * 0.38, N * 0.3, N * 0.03);
+    const soft = (cx, cy, w, h, col, a = 1) => { const r = x.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, h)); r.addColorStop(0, col); r.addColorStop(0.55, col); r.addColorStop(1, 'rgba(0,0,0,0)'); x.globalAlpha = a; x.fillStyle = r; x.save(); x.translate(cx, cy); x.scale(w / Math.max(w, h), h / Math.max(w, h)); x.translate(-cx, -cy); x.fillRect(cx - Math.max(w, h), cy - Math.max(w, h), Math.max(w, h) * 2, Math.max(w, h) * 2); x.restore(); x.globalAlpha = 1; };
+    soft(N * 0.5, N * 0.05, N * 0.32, N * 0.06, '#e8e8e8', 0.9);                     // caja de luz cenital
+    soft(N * 0.12, H * 0.78, N * 0.02, N * 0.16, '#f4f6ff', 0.85);             // tira izquierda
+    soft(N * 0.62, H * 0.8, N * 0.018, N * 0.14, '#ffffff', 0.8);               // tira derecha
+    soft(N * 0.37, H * 0.9, N * 0.07, N * 0.05, '#ffd58a', 0.55);              // luz dorada de acento (tema del juego)
+    soft(N * 0.85, H * 0.95, N * 0.12, N * 0.03, '#b8c8ff', 0.4);              // contraluz frío
+    x.fillStyle = 'rgba(255,255,255,.08)'; x.fillRect(0, H - 2, N, 3);         // horizonte
   });
   envSrc.mapping = THREE.EquirectangularReflectionMapping;
   const pm = new THREE.PMREMGenerator(renderer); envMap = pm.fromEquirectangular(envSrc).texture; pm.dispose();
@@ -2623,8 +2925,21 @@ try {
 /* ---------------- MODELOS DE ARMAS (procedurales, con bisel) ---------------- */
 // Las piezas se dibujan de perfil (x = hacia delante, y = arriba) y se extruyen con bordes redondeados.
 let GUN_HI = false; // true = modelo detallado (más segmentos)
+// Contorno con esquinas redondeadas (filete en cada vértice): las piezas dejan de verse como polígonos rectos
+function filletPath(pts, R = 0.011, P = null) {
+  const n = pts.length, sh = P || new THREE.Shape(), V = i => pts[(i + n) % n];
+  const pt = (a, b, d) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [a[0] + dx / L * d, a[1] + dy / L * d]; };
+  const len = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+  for (let i = 0; i < n; i++) {
+    const a = V(i - 1), b = V(i), c = V(i + 1), r = Math.min(R, len(a, b) * 0.42, len(b, c) * 0.42);
+    const p1 = pt(b, a, r), p2 = pt(b, c, r);
+    if (i === 0) sh.moveTo(p1[0], p1[1]); else sh.lineTo(p1[0], p1[1]);
+    sh.quadraticCurveTo(b[0], b[1], p2[0], p2[1]);
+  }
+  sh.closePath(); return sh;
+}
 function profileMesh(pts, depth, mat, bevel = 0.004) {
-  const sh = new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], p[1])));
+  const sh = filletPath(pts, 0.011);
   const core = Math.max(0.002, depth - bevel * 2);
   const geo = new THREE.ExtrudeGeometry(sh, { depth: core, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel * 0.8, bevelSegments: GUN_HI ? 4 : 2, curveSegments: GUN_HI ? 12 : 6 });
   geo.translate(0, 0, -core / 2);
@@ -2636,6 +2951,7 @@ function roundRect(x0, y0, x1, y1, r) {
   s.lineTo(x0 + r, y1); s.quadraticCurveTo(x0, y1, x0, y1 - r); s.lineTo(x0, y0 + r); s.quadraticCurveTo(x0, y0, x0 + r, y0); return s;
 }
 function rrMesh(x0, y0, x1, y1, r, depth, mat, bevel = 0.004) {
+  r = Math.max(r, Math.min(Math.abs(x1 - x0), Math.abs(y1 - y0)) * 0.22); bevel = Math.max(bevel, Math.min(depth * 0.18, 0.006)); // cantos más suaves
   const core = Math.max(0.002, depth - bevel * 2);
   const geo = new THREE.ExtrudeGeometry(roundRect(x0, y0, x1, y1, r), { depth: core, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel * 0.8, bevelSegments: GUN_HI ? 4 : 2, curveSegments: GUN_HI ? 10 : 5 });
   geo.translate(0, 0, -core / 2); return new THREE.Mesh(geo, mat);
@@ -2647,13 +2963,17 @@ function tube(r, len, mat, x, y, seg = 14, r2) { // cilindro a lo largo de x
 }
 function gunMaterials(sk, simple) {
   const glow = sk.glow && !simple;
+  const M = gunMaterialsRaw(sk, simple, glow);
+  return M;
+}
+function gunMaterialsRaw(sk, simple, glow) {
   return {
-    skin: new THREE.MeshPhysicalMaterial({ map: skinTexture(sk), roughnessMap: simple ? null : wearTex, roughness: sk.id === 'base' ? 0.55 : 0.42, metalness: 0.35, envMapIntensity: 1, clearcoat: simple ? 0 : ({ 'COMÚN': 0.15, 'RARA': 0.4, 'ÉPICA': 0.65 }[sk.rarity] ?? 0.9), clearcoatRoughness: 0.12, emissive: glow ? sk.c2 : '#000', emissiveMap: glow ? skinTexture(sk) : null, emissiveIntensity: glow ? 0.3 : 0 }),
+    skin: new THREE.MeshPhysicalMaterial({ map: skinTexture(sk), roughnessMap: simple ? null : wearTex, roughness: sk.id === 'base' ? 0.46 : 0.38, metalness: sk.id === 'base' ? 0.5 : 0.35, envMapIntensity: sk.id === 'base' ? 0.9 : 1.05, clearcoat: simple ? 0 : sk.id === 'base' ? 0.25 : ({ 'COMÚN': 0.3, 'RARA': 0.5, 'ÉPICA': 0.7 }[sk.rarity] ?? 0.9), clearcoatRoughness: sk.id === 'base' ? 0.35 : 0.1, bumpMap: simple ? null : wearTex, bumpScale: 0.00025, emissive: glow ? sk.c2 : '#000', emissiveMap: glow ? skinTexture(sk) : null, emissiveIntensity: glow ? 0.3 : 0 }),
     accent: new THREE.MeshStandardMaterial({ color: sk.c2, roughness: 0.3, metalness: 0.7, emissive: glow ? sk.c2 : '#000', emissiveIntensity: glow ? 0.45 : 0 }),
-    metal: new THREE.MeshStandardMaterial({ map: metalTex, color: 0x8d939a, roughness: 0.4, roughnessMap: simple ? null : wearTex, metalness: 0.92, envMapIntensity: 1.15, bumpMap: simple ? null : metalTex, bumpScale: 0.0004 }),
-    poly: new THREE.MeshStandardMaterial({ map: polyTex, color: 0xcfd3d8, roughness: 0.72, envMapIntensity: 0.6, metalness: 0.05, bumpMap: simple ? null : polyTex, bumpScale: 0.0008 }),
-    brass: new THREE.MeshStandardMaterial({ color: 0xc9a25a, roughness: 0.3, metalness: 1 }),
-    dark: new THREE.MeshStandardMaterial({ color: 0x050505, roughness: 0.9 }),
+    metal: new THREE.MeshStandardMaterial({ map: metalTex, color: 0xb9bfc7, roughness: 0.3, roughnessMap: simple ? null : wearTex, metalness: 0.95, envMapIntensity: 1.6, bumpMap: simple ? null : metalTex, bumpScale: 0.0004 }),
+    poly: new THREE.MeshStandardMaterial({ map: polyTex, color: 0xd6dade, roughness: 0.62, envMapIntensity: 0.85, metalness: 0.05, bumpMap: simple ? null : polyTex, bumpScale: 0.0008 }),
+    brass: new THREE.MeshStandardMaterial({ color: 0xd8b26a, roughness: 0.22, metalness: 1, envMapIntensity: 1.5 }),
+    dark: new THREE.MeshStandardMaterial({ color: 0x0b0c0e, roughness: 0.55, metalness: 0.5, envMapIntensity: 0.8 }),
     rubber: new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.95, envMapIntensity: 0.12 }),
     shell: new THREE.MeshStandardMaterial({ color: 0xb3120b, roughness: 0.55, metalness: 0.1 }),
     white: new THREE.MeshBasicMaterial({ color: 0xffffff }),
@@ -2678,6 +2998,41 @@ function proLeagueDecal(g, skinMat) {
   const mat = new THREE.MeshBasicMaterial({ map: plDecalTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, toneMapped: false });
   [-1, 1].forEach(sd => { const d = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); d.position.set(c.x, c.y, sd > 0 ? best.max.z + 0.0012 : best.min.z - 0.0012); if (sd < 0) d.rotation.y = Math.PI; d.castShadow = false; d.userData.decal = true; g.add(d); });
 }
+// Acabados de fábrica del acabado «Estándar»: madera, acero inoxidable, compuesto oliva o arena según el arma (proporciones y materiales de armas reales; modelos propios)
+const FURN = (() => {
+  const keep = m => { m.userData.keep = true; if (m.map) m.map.userData = { keep: true }; return m; };
+  const wood = (base, dark, light) => { const t = canvasTex(512, (x, N) => {
+    const g = x.createLinearGradient(0, 0, 0, N); g.addColorStop(0, base); g.addColorStop(0.5, light); g.addColorStop(1, base); x.fillStyle = g; x.fillRect(0, 0, N, N);
+    for (let i = 0; i < 140; i++) { const y0 = Math.random() * N, a = 0.06 + Math.random() * 0.22; x.strokeStyle = `rgba(${Math.random() < 0.7 ? '40,18,6' : '255,214,160'},${a})`; x.lineWidth = 0.6 + Math.random() * 2.4; x.beginPath();
+      for (let px = 0; px <= N; px += 8) { const y = y0 + Math.sin(px * 0.012 + i) * 6 + Math.sin(px * 0.05 + i * 2) * 1.5; px ? x.lineTo(px, y) : x.moveTo(px, y); } x.stroke(); }
+    for (let i = 0; i < 18; i++) { const cx = Math.random() * N, cy = Math.random() * N, r = 4 + Math.random() * 10; x.strokeStyle = dark; x.globalAlpha = 0.25; x.lineWidth = 1.2; for (let k = 1; k < 4; k++) { x.beginPath(); x.ellipse(cx, cy, r * k * 1.6, r * k * 0.5, 0, 0, 6.283); x.stroke(); } x.globalAlpha = 1; }
+  }, 1); return keep(new THREE.MeshPhysicalMaterial({ map: t, roughness: 0.42, metalness: 0, clearcoat: 0.55, clearcoatRoughness: 0.25, envMapIntensity: 0.7 })); };
+  const comp = (col, rough = 0.7) => keep(new THREE.MeshStandardMaterial({ color: new THREE.Color(col).convertSRGBToLinear(), bumpMap: polyTex, bumpScale: 0.0006, roughnessMap: wearTex, roughness: rough, metalness: 0.05, envMapIntensity: 0.6 }));
+  return {
+    walnut: wood('#4a2812', '#1e0e04', '#6a3c1e'),
+    birch: wood('#7a4a26', '#33190a', '#9a6538'),
+    stainless: keep(new THREE.MeshStandardMaterial({ color: new THREE.Color(0x9aa1a9).convertSRGBToLinear(), bumpMap: metalTex, bumpScale: 0.0003, roughness: 0.3, metalness: 0.85, envMapIntensity: 1.6 })),
+    blued: keep(new THREE.MeshPhysicalMaterial({ map: metalTex, color: 0xc4cedc, roughness: 0.3, metalness: 0.9, clearcoat: 0.4, envMapIntensity: 1.4 })),
+    olive: comp(0x414a2e), sand: comp(0x957d52), black: comp(0x1c1d20, 0.6)
+  };
+})();
+function factoryFinish(g, model, M) {
+  const bb = new THREE.Box3(), c = new THREE.Vector3(); g.updateMatrixWorld(true);
+  const parts = []; g.children.forEach(m => { if (!m.isMesh || m.userData.decal) return; bb.setFromObject(m); bb.getCenter(c); parts.push({ m, x: c.x, y: c.y, sx: bb.max.x - bb.min.x }); });
+  const set = (from, test, to) => parts.forEach(p => { if (p.m.material === from && test(p)) p.m.material = to; });
+  const all = () => true;
+  switch (model) {
+    case 'pistol': set(M.skin, all, FURN.stainless); break;                                                  // corredera de acero inoxidable, armazón negro
+    case 'revolver': set(M.skin, all, FURN.stainless); set(M.poly, p => p.y < 0, FURN.walnut); break;        // inoxidable con cachas de nogal
+    case 'smg': set(M.poly, p => p.x > 0.04 || (p.y < -0.03 && p.x > -0.13 && p.x < -0.02), FURN.birch); set(M.skin, all, FURN.blued); break; // madera clara + pavonado
+    case 'shotgun': set(M.poly, p => p.x > 0.12 || (p.y < -0.03 && p.x > -0.13 && p.x < -0.02), FURN.walnut); set(M.skin, all, FURN.blued); break;
+    case 'sniper': set(M.skin, p => p.x < -0.3 || (p.y < -0.01 && p.x > 0), FURN.olive); break;           // culata y bastidor de compuesto oliva
+    case 'heavysniper': set(M.skin, p => p.x < -0.36, FURN.sand); set(M.poly, p => p.y < -0.03, FURN.sand); break;
+    case 'dmr': set(M.poly, p => p.x > 0.1 || p.x < -0.28 || p.y < -0.03, FURN.sand); break;               // guardamanos, culata y empuñadura arena
+    case 'lmg': set(M.poly, p => p.y < -0.08, FURN.olive); break;                                           // caja de munición oliva
+    default: set(M.poly, all, FURN.black);                                                                   // fusil: polímero negro sobre cajón gris
+  }
+}
 function buildGun(model, sk, simple = false, lowGeo = false) {
   const M = gunMaterials(sk, simple), g = new THREE.Group(); let muzzle = 0.5; GUN_HI = !simple && !lowGeo;
   const add = (m, x = 0, y = 0, z = 0) => { m.position.x += x; m.position.y += y; m.position.z += z; m.castShadow = true; g.add(m); return m; };
@@ -2687,7 +3042,7 @@ function buildGun(model, sk, simple = false, lowGeo = false) {
     add(new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.022, 0.006), M.metal), -0.022, -0.035);
   };
   const holed = (outer, hole, depth, mat, bev = 0.004) => { // perfil extruido con un hueco (guardamonte, culata esqueleto…)
-    const sh = new THREE.Shape(outer.map(q => new THREE.Vector2(q[0], q[1]))); sh.holes.push(new THREE.Path(hole.map(q => new THREE.Vector2(q[0], q[1]))));
+    const sh = filletPath(outer, 0.01); sh.holes.push(filletPath(hole, 0.008, new THREE.Path()));
     const core = Math.max(0.002, depth - bev * 2), geo = new THREE.ExtrudeGeometry(sh, { depth: core, bevelEnabled: true, bevelThickness: bev, bevelSize: bev * 0.8, bevelSegments: GUN_HI ? 3 : 1, curveSegments: 6 });
     geo.translate(0, 0, -core / 2); return add(new THREE.Mesh(geo, mat));
   };
@@ -2926,6 +3281,7 @@ function buildGun(model, sk, simple = false, lowGeo = false) {
     }
   }
   GUN_HI = false;
+  if (sk && sk.id === 'base') factoryFinish(g, model, M);
   if (sk && sk.pat === 'proleague') proLeagueDecal(g, M.skin);
   return { group: g, muzzle };
 }
@@ -3375,13 +3731,7 @@ function refreshLobbyOperator() {
   lobbyOp = buildOperator(P.suit, 1, { model: 'rifle', skin: equippedSkin() });
   lobbyScene.add(lobbyOp);
 }
-const lobbyDust = (() => {
-  const n = 220, geo = new THREE.BufferGeometry(), pos = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) { pos[i * 3] = rand(-6, 6); pos[i * 3 + 1] = rand(0, 5); pos[i * 3 + 2] = rand(-6, 3); }
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.022, transparent: true, opacity: 0.45 }));
-  lobbyScene.add(pts); return pts;
-})();
+// (sin partículas flotantes en el lobby: se quitaron a petición del dueño)
 let mouseNX = 0, mouseNY = 0;
 addEventListener('mousemove', e => { mouseNX = e.clientX / innerWidth - 0.5; mouseNY = e.clientY / innerHeight - 0.5; });
 
@@ -3822,7 +4172,7 @@ function buildMap(key) {
     decal(i ? 'siteB' : 'siteA', x + (x < 0 ? 3.2 : -3.2), z + 3.2, 2.6, 2.6, 0, { layer: 2, opacity: 0.85 });
   });
   if (MAP_DECO[th.deco]) MAP_DECO[th.deco](ctx);
-  mapFx = { p: makeParticles(th.fx), lights: flicker, t: 0 };
+  mapFx = { p: null, lights: flicker, t: 0 }; // sin nieve/brasas/polvo flotando
   { const obs = new Set(obstacleMeshes); mapGroup.userData.saved = mergeMeshes(mapGroup, m => obs.has(m)); }
 
   // Puntos de navegación para bots
@@ -3896,19 +4246,27 @@ function updateStreak(s) {
   s.m.rotateY(Math.PI);
 }
 const muzzleLight = new THREE.PointLight(0xffa060, 0, 7, 2); gameScene.add(muzzleLight);
+// Impactos: marca de bala plana pegada a la superficie (sin bolitas ni partículas)
+const holeTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
+  const g = x.createRadialGradient(32, 32, 2, 32, 32, 30); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.28, 'rgba(8,8,8,.95)'); g.addColorStop(0.42, 'rgba(40,38,36,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); t.userData = { keep: true }; return t; })();
 const puffs = [];
-const puffGeo = new THREE.SphereGeometry(0.07, 6, 6);
-for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(puffGeo, new THREE.MeshBasicMaterial({ color: 0x777777, transparent: true })); m.visible = false; gameScene.add(m); puffs.push({ m, t: 0 }); }
+const puffGeo = new THREE.PlaneGeometry(0.11, 0.11);
+for (let i = 0; i < 48; i++) { const m = new THREE.Mesh(puffGeo, new THREE.MeshBasicMaterial({ map: holeTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 })); m.visible = false; m.renderOrder = 2; gameScene.add(m); puffs.push({ m, t: 0 }); }
 let puffIdx = 0;
-function puff(pt, blood) {
-  const p = puffs[puffIdx++ % puffs.length]; p.m.position.copy(pt); p.m.visible = true; p.t = 0.35;
-  p.m.material.color.setHex(blood ? 0xb00000 : 0x888888); p.m.material.opacity = 1; p.m.scale.setScalar(1);
+const _pn = new THREE.Vector3(), _pm = new THREE.Matrix3();
+function puff(pt, blood, hit) {
+  if (blood || !hit || !hit.face) return;              // impactos en jugadores: solo marcador de acierto, sin salpicaduras
+  const p = puffs[puffIdx++ % puffs.length];
+  _pn.copy(hit.face.normal).applyMatrix3(_pm.getNormalMatrix(hit.object.matrixWorld)).normalize();
+  p.m.position.copy(pt).addScaledVector(_pn, 0.004); p.m.lookAt(pt.x + _pn.x, pt.y + _pn.y, pt.z + _pn.z); p.m.rotateZ(Math.random() * 6.28);
+  p.m.scale.setScalar(0.8 + Math.random() * 0.4); p.m.visible = true; p.t = 6; p.m.material.opacity = 1;
 }
 function updateFx(dt) {
   tracers.forEach(t => { if (t.t > 0) { t.t -= dt; t.l.material.opacity = Math.max(0, t.t / 0.05) * 0.25; if (t.t <= 0) t.l.visible = false; } });
   streaks.forEach(s => { if (!s.m.visible) return; s.t += dt; if (s.t >= s.dur + 0.02) { s.m.visible = false; return; } updateStreak(s); });
   if (muzzleLight.intensity > 0) muzzleLight.intensity = Math.max(0, muzzleLight.intensity - dt * 60);
-  puffs.forEach(p => { if (p.t > 0) { p.t -= dt; p.m.scale.multiplyScalar(1 + dt * 4); p.m.material.opacity = p.t / 0.35; if (p.t <= 0) p.m.visible = false; } });
+  puffs.forEach(p => { if (p.t > 0) { p.t -= dt; p.m.material.opacity = Math.min(1, p.t / 1.5); if (p.t <= 0) p.m.visible = false; } });
 }
 
 /* ---------------- ARMA EN PRIMERA PERSONA ---------------- */
@@ -4154,7 +4512,7 @@ function killBot(b, wkey, hs) {
   game.kills++; if (hs) game.hs++;
   game.streak++; game.bestStreak = Math.max(game.bestStreak, game.streak);
   { const wc = WCLASS[(WEAPONS[wkey] || {}).model]; if (wc) game.wk[wc] = (game.wk[wc] || 0) + 1; }
-  feed(P.name, WEAPONS[wkey].name, b.name, hs, true);
+  feed(P.name, WEAPONS[wkey].name, b.name, hs, true); killConfirm(b.name, hs);
   sfx.kill(); multiKill();
   if (isRounds() || game.mode === 'deathmatch') { player.money = Math.min(16000, player.money + WEAPONS[wkey].reward); }
   if (game.mode === 'gungame') {
@@ -4235,7 +4593,7 @@ function meleeAttack(now, heavy) {
     }
     if (!hit) return;
     const bot = hit.object.userData.bot;
-    if (!bot) { puff(hit.point, false); sfx.burst(5200, 0.05, 0.35); return; }
+    if (!bot) { puff(hit.point, false, hit); sfx.burst(5200, 0.05, 0.35); return; }
     let dmg = heavy ? W.heavy : W.dmg;
     const toBot = new THREE.Vector3().subVectors(bot.pos, player.pos).setY(0).normalize();
     const facing = new THREE.Vector3(-Math.sin(bot.yaw || 0), 0, -Math.cos(bot.yaw || 0));
@@ -4267,13 +4625,13 @@ function tryShoot(now) {
     const dir = fwd.clone().add(right.clone().multiplyScalar(Math.cos(a) * r)).add(up.clone().multiplyScalar(Math.sin(a) * r)).normalize();
     shootRay.set(origin, dir); shootRay.far = 200;
     const hits = shootRay.intersectObjects(targets, false); let hit = hits[0], pierced = false;
-    if (W.pierce && hit && !hit.object.userData.bot) { const nb = hits.find(h => h.object.userData.bot); const walls = hits.filter(h => !h.object.userData.bot && (!nb || h.distance < nb.distance)); if (nb && new Set(walls.map(h => h.object)).size <= 1) { puff(hit.point, false); hit = nb; pierced = true; } }
+    if (W.pierce && hit && !hit.object.userData.bot) { const nb = hits.find(h => h.object.userData.bot); const walls = hits.filter(h => !h.object.userData.bot && (!nb || h.distance < nb.distance)); if (nb && new Set(walls.map(h => h.object)).size <= 1) { puff(hit.point, false, hit); hit = nb; pierced = true; } }
     const end = hit ? hit.point : origin.clone().add(dir.multiplyScalar(120));
     if (i < 3) tracer(muzzleWorld, end, false);
     if (hit) {
       const bot = hit.object.userData.bot;
       if (bot) { damageBot(bot, pierced ? W.dmg * 0.6 : W.dmg, hit.object.userData.part, wk, hit.point); anyHit = true; }
-      else puff(hit.point, false);
+      else puff(hit.point, false, hit);
     }
   }
   if (anyHit) game.hits++;
@@ -4492,7 +4850,11 @@ function endMatch(win, reason) {
   game.phase = 'over'; toggleBuy(false);
   if (document.pointerLockElement) document.exitPointerLock();
   const xp = game.kills * 20 + game.hs * 10 + (win ? 150 : 50) + (game.mkXP || 0);
-  const coins = game.kills * 15 + (win ? 200 : 60);
+  const today = new Date().toISOString().slice(0, 10), firstWin = win && P.lastWinDay !== today;
+  if (firstWin) P.lastWinDay = today;
+  P.winStreak = win ? (P.winStreak || 0) + 1 : 0;
+  const mult = win ? streakMult(P.winStreak) : 1, baseCoins = game.kills * ECON.kill + game.hs * ECON.hs + (win ? ECON.win : ECON.loss);
+  const coins = Math.round(baseCoins * mult) + (firstWin ? ECON.firstWin : 0);
   const mmr = mmrChange(win), rkBefore = rankInfo(P.mmr);
   const s = P.stats;
   s.kills += game.kills; s.deaths += game.deaths; s.hs += game.hs; s.matches++; s.shots += game.shots; s.hits += game.hits;
@@ -4508,10 +4870,10 @@ function endMatch(win, reason) {
   const chDone = trackChallenges({ map: game.map, mode: game.mode, matches: 1, wins: win ? 1 : 0, kills: game.kills, hs: game.hs, rounds: game.roundsWon,
     perfect: game.perfect, flawless: flaw ? 1 : 0, streak: game.bestStreak, acc: game.shots >= 15 ? accM : 0, ...game.wk });
   let crateMsg = '';
-  if (P.winsToCrate >= 5) { P.winsToCrate = 0; P.crates++; crateMsg = '¡Caja gratis desbloqueada!'; }
+  if (P.winsToCrate >= ECON.winsToCrate) { P.winsToCrate = 0; P.crates++; crateMsg = '¡Caja gratis desbloqueada!'; }
   P.coins += coins; P.mmr = Math.max(0, P.mmr + mmr); P.xp += xp;
   let lvlMsg = '';
-  while (P.xp >= xpNeeded(P.level)) { P.xp -= xpNeeded(P.level); P.level++; P.coins += 250; lvlMsg = `¡Subiste a nivel ${P.level}! (+250 créditos)`; }
+  while (P.xp >= xpNeeded(P.level)) { P.xp -= xpNeeded(P.level); P.level++; P.coins += ECON.level; lvlMsg = `¡Subiste a nivel ${P.level}! (+${ECON.level} créditos)`; }
   applyLevelRewards(); checkBadges(P);
   save(); if (cloud.on) commit(() => {});
   $('end-t').textContent = win ? 'VICTORIA' : 'DERROTA';
@@ -4520,7 +4882,7 @@ function endMatch(win, reason) {
   const acc = game.shots ? Math.round(game.hits / game.shots * 100) : 0;
   $('end-tbl').innerHTML = [
     ['Bajas / Muertes', `${game.kills} / ${game.deaths}`], ['Tiros a la cabeza', game.hs], ['Precisión', acc + '%'],
-    ['Experiencia', '+' + xp + ' XP'], ['Créditos', '+' + coins], ['MMR', (mmr >= 0 ? '+' : '') + mmr + ' · ' + P.mmr + ' MMR'],
+    ['Experiencia', '+' + xp + ' XP'], ['Créditos', '+' + coins + (mult > 1 ? ` <span style="color:var(--red-hi)">(racha de ${P.winStreak} victorias ×${mult})</span>` : '') + (firstWin ? ` <span style="color:var(--red-hi)">(incluye +${ECON.firstWin} por la primera victoria del día)</span>` : '')], ['MMR', (mmr >= 0 ? '+' : '') + mmr + ' · ' + P.mmr + ' MMR'],
     [`<span class="rank-row">${rankSVG(P.mmr, 40)}<span>${esc(rankFor(P.mmr))}</span></span>`, rankInfo(P.mmr).label !== rkBefore.label ? (P.mmr > (P.mmr - mmr) ? '▲ ¡Subiste de rango!' : '▼ Bajaste de rango') : (rankInfo(P.mmr).next ? 'Próximo: ' + (rankInfo(P.mmr).next - P.mmr) + ' MMR' : '')],
     ...(lvlMsg ? [[lvlMsg, '']] : []), ...(crateMsg ? [[crateMsg, '']] : []),
     ...chDone.map(c => ['✔ Reto completado: ' + c.name, 'Reclámalo en RETOS'])
@@ -4528,7 +4890,7 @@ function endMatch(win, reason) {
   setTimeout(() => $('end').classList.remove('hidden'), 400);
 }
 function backToLobby() {
-  game.active = false; game.paused = false;
+  game.active = false; game.paused = false; document.body.classList.remove('lowhp'); updateHUD.low = false;
   ['end', 'pause', 'buy', 'clickplay'].forEach(id => $(id).classList.add('hidden'));
   $('hud').classList.add('hidden'); $('lobby').classList.remove('hidden'); document.body.classList.remove('ingame');
   clearBots(); disposeGroup(mapGroup);
@@ -4538,7 +4900,14 @@ function backToLobby() {
 
 /* ---------------- UI DE PARTIDA ---------------- */
 let bannerT = 0;
-function banner(t, s, dur) { $('b-t').textContent = t; $('b-s').textContent = s || ''; $('banner').classList.remove('hidden'); bannerT = dur; }
+function banner(t, s, dur) { $('b-t').textContent = t; $('b-s').textContent = s || ''; const bn = $('banner'); bn.classList.remove('hidden', 'go'); void bn.offsetWidth; bn.classList.add('go'); bannerT = dur; }
+// Confirmación de baja del jugador (centro, bajo la mira): icono, nombre de la víctima y aviso de tiro a la cabeza
+function killConfirm(victim, hs) {
+  const k = $('killconf'); if (!k) return;
+  $('kc-n').textContent = String(victim || '').toUpperCase(); $('kc-hs').classList.toggle('hidden', !hs);
+  k.classList.remove('on'); void k.offsetWidth; k.classList.add('on');
+  const h = $('hitmark'); h.classList.add('kill'); clearTimeout(killConfirm.t); killConfirm.t = setTimeout(() => h.classList.remove('kill'), 420);
+}
 function feed(killer, weapon, victim, hs, mine) {
   const d = document.createElement('div'); if (mine) d.className = 'me';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -4556,6 +4925,7 @@ function renderAlive() {
 const hudCache = {};
 function setText(id, v) { if (hudCache[id] !== v) { hudCache[id] = v; $(id).textContent = v; } }
 function updateHUD() {
+  const low = player.hp > 0 && player.hp < 30; if (updateHUD.low !== low) { updateHUD.low = low; document.body.classList.toggle('lowhp', low); }
   const wk = curW(), am = player.ammo[wk] || { mag: 0, res: 0 };
   setText('h-hp', Math.ceil(player.hp)); setText('h-ar', Math.ceil(player.armor)); setText('money', '$' + player.money);
   setText('h-sk', skinFor(wk).name);
@@ -4861,11 +5231,8 @@ function loop() {
     // Lobby
     const ars = curTab === 'arsenal';
     if (lobbyOp) { lobbyOp.visible = !ars; lobbyOp.rotation.y = -0.55 + Math.sin(now * 0.0005) * 0.3 + mouseNX * 0.6; if (lobbyOp.userData.anim) lobbyOp.userData.anim(now, 0); }
+    arsKeyL.intensity = ars ? 0.7 : 0; arsRimL.intensity = ars ? 1.1 : 0; arsFillL.intensity = ars ? 0.25 : 0;
     if (arsGun) { arsGun.visible = ars; arsGun.rotation.y = now * 0.0004 + mouseNX * 2.2; arsGun.rotation.x = mouseNY * 0.35; arsGun.position.y = 1.45 + Math.sin(now * 0.0015) * 0.02; if (ars && arsGun.userData.anim) arsGun.userData.anim(now); }
-    lobbyDust.rotation.y += dt * 0.03;
-    const pos = lobbyDust.geometry.attributes.position;
-    for (let i = 0; i < pos.count; i++) { let y = pos.getY(i) + dt * 0.12; if (y > 5) y = 0; pos.setY(i, y); }
-    pos.needsUpdate = true;
     if (ars) { camera.fov = 38; camera.updateProjectionMatrix(); camera.position.set(0, 1.52, 2.7); camera.rotation.set(-0.025, 0, 0); }
     else {
     camera.fov = 45; camera.updateProjectionMatrix();
@@ -4959,7 +5326,7 @@ function refreshArsGun() {
   if (arsSel === 'gloves') gun.group.rotation.set(-0.2, 0, 0); else gun.group.rotation.y = Math.PI / 2;
   try { // centrar y ajustar tamaño para que todas las armas se vean igual de grandes
     const box = new THREE.Box3().setFromObject(gun.group), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
-    const sc = (arsSel === 'gloves' ? 0.7 : arsSel === 'knife' ? 0.75 : 0.95) / Math.max(size.x, size.y, size.z, 0.01); inner.scale.setScalar(sc); gun.group.position.sub(c);
+    const cat = AW(arsSel).cat, sc = (arsSel === 'gloves' ? 0.7 : arsSel === 'knife' ? 0.75 : cat === 'Pistolas' ? 0.42 : cat === 'Subfusiles' || cat === 'Escopetas' ? 0.85 : 0.95) / Math.max(size.x, size.y, size.z, 0.01); inner.scale.setScalar(sc); gun.group.position.sub(c);
   } catch (e) {}
   arsGun = new THREE.Group(); arsGun.add(inner); arsGun.position.set(0, 1.45, 0); arsGun.visible = curTab === 'arsenal';
   // animación básica: los guantes abren y cierran los dedos; el cuchillo gira sobre sí mismo de vez en cuando
@@ -4972,7 +5339,7 @@ document.addEventListener('click', e => {
   const w = e.target.closest('[data-aw]'); if (w) { arsSel = w.dataset.aw; sfx.init(); sfx.click(); return renderArsenal(); }
 });
 function renderLobby() {
-  applyPriceCfg();
+  applyPriceCfg(); applyEconCfg();
   $('w-coins').textContent = P.coins.toLocaleString('es'); $('w-crates').textContent = totalCrates();
   $('pl-name').textContent = P.name; $('pl-av').textContent = P.name.slice(0, 2).toUpperCase();
   { const f = cosmById(P.frame) || cosmById('fr_base'), b = cosmById(effBanner(DB.current, P.banner)) || COSMETICS[0]; $('plate').classList.toggle('topbn', b.mode === 'top'); $('pl-av').style.borderColor = f.c1; $('pl-av').style.boxShadow = f.mode === 'solid' ? 'none' : `0 0 14px ${f.c1}`; $('plate').style.backgroundImage = `linear-gradient(90deg,rgba(10,13,18,.35),rgba(10,13,18,.75)),${bannerCSS(b)}`; }
@@ -5050,23 +5417,60 @@ const crateN = (id, pr = P) => id === 'suministro' ? (pr.crates || 0) : ((pr.cra
 function addCrate(pr, id, n) { if (!id || id === 'suministro' || !crateById(id)) pr.crates = (pr.crates || 0) + n; else { pr.crateInv = pr.crateInv || {}; pr.crateInv[id] = Math.max(0, (pr.crateInv[id] || 0) + n); } }
 const totalCrates = (pr = P) => (pr.crates || 0) + Object.entries(pr.crateInv || {}).reduce((a, [k, b]) => a + (crateById(k) ? b : 0), 0);
 const crateArtCache = {};
-function crateArt(c) { // caja dibujada con canvas (original, sin imágenes externas)
-  const k = c.id + c.c1 + c.c2 + c.icon; if (crateArtCache[k]) return crateArtCache[k];
+function crateArt(c) { // estuche rígido dibujado con canvas (diseño original, sin imágenes externas)
+  const tier = crateTier(c), k = c.id + c.c1 + c.c2 + c.icon + tier; if (crateArtCache[k]) return crateArtCache[k];
   const W = 360, H = 240, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
-  const glow = x.createRadialGradient(W / 2, H * 0.62, 10, W / 2, H * 0.62, 170); glow.addColorStop(0, c.c1 + '66'); glow.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = glow; x.fillRect(0, 0, W, H);
-  const fx = 86, fy = 92, fw = 188, fh = 118, d = 34;
-  const top = x.createLinearGradient(0, fy - d, 0, fy); top.addColorStop(0, '#ffffff22'); top.addColorStop(1, c.c2);
-  x.fillStyle = c.c2; x.beginPath(); x.moveTo(fx, fy); x.lineTo(fx + d, fy - d); x.lineTo(fx + fw + d, fy - d); x.lineTo(fx + fw, fy); x.closePath(); x.fill(); x.fillStyle = top; x.fill();
-  x.fillStyle = '#00000088'; x.beginPath(); x.moveTo(fx + fw, fy); x.lineTo(fx + fw + d, fy - d); x.lineTo(fx + fw + d, fy + fh - d); x.lineTo(fx + fw, fy + fh); x.closePath(); x.fill();
-  const fr = x.createLinearGradient(0, fy, 0, fy + fh); fr.addColorStop(0, c.c2); fr.addColorStop(1, '#050505'); x.fillStyle = fr; x.fillRect(fx, fy, fw, fh);
-  x.fillStyle = c.c1; [fy + 14, fy + fh - 22].forEach(y => x.fillRect(fx, y, fw, 8));
-  x.save(); x.beginPath(); x.moveTo(fx + fw, fy + 14); x.lineTo(fx + fw + d, fy + 14 - d); x.lineTo(fx + fw + d, fy + 22 - d); x.lineTo(fx + fw, fy + 22); x.closePath(); x.fillStyle = c.c1; x.globalAlpha = 0.6; x.fill(); x.restore();
-  x.strokeStyle = 'rgba(255,255,255,.25)'; x.lineWidth = 1.5; x.strokeRect(fx + 0.5, fy + 0.5, fw - 1, fh - 1);
-  x.beginPath(); x.arc(fx + fw / 2, fy + fh / 2, 27, 0, 6.283); x.fillStyle = '#0a0a0a'; x.fill(); x.lineWidth = 3; x.strokeStyle = c.c1; x.stroke();
-  x.fillStyle = '#fff'; x.font = '900 28px Oxanium, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(c.icon || '◆', fx + fw / 2, fy + fh / 2 + 1);
-  [[fx + 10, fy + 30], [fx + fw - 10, fy + 30], [fx + 10, fy + fh - 34], [fx + fw - 10, fy + fh - 34]].forEach(([a, b]) => { x.beginPath(); x.arc(a, b, 3, 0, 6.283); x.fillStyle = '#9a9a9a'; x.fill(); });
+  const hx = h => { h = String(h || '#888').replace('#', ''); if (h.length === 3) h = h.split('').map(q => q + q).join(''); const n = parseInt(h.slice(0, 6), 16) || 0; return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+  const mix = (a, b, t) => { const A = hx(a), B = hx(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
+  const A = c.c1, B = c.c2, lum = (([r, g, b]) => (r * 0.3 + g * 0.59 + b * 0.11) / 255)(hx(B));
+  const body = lum > 0.35 ? mix(B, '#000', 0.25) : B;                    // cuerpo siempre con algo de contraste
+  const fx = 52, fy = 98, fw = 214, fh = 112, dx = 46, dy = -34;
+  // halo suave del color de la caja y sombra en el suelo
+  const glow = x.createRadialGradient(W / 2, H * 0.58, 8, W / 2, H * 0.58, 175); glow.addColorStop(0, mix(A, '#000', 0.35).replace('rgb', 'rgba').replace(')', ',.55)')); glow.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = glow; x.fillRect(0, 0, W, H);
+  x.fillStyle = 'rgba(0,0,0,.55)'; x.beginPath(); x.ellipse(fx + fw / 2 + dx / 2, fy + fh + 8, fw * 0.62, 12, 0, 0, 6.283); x.fill();
+  const poly = (pts, fill) => { x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.fillStyle = fill; x.fill(); };
+  // cara lateral (más oscura) y tapa (más clara)
+  const sideG = x.createLinearGradient(fx + fw, 0, fx + fw + dx, 0); sideG.addColorStop(0, mix(body, '#000', 0.45)); sideG.addColorStop(1, mix(body, '#000', 0.7));
+  poly([[fx + fw, fy], [fx + fw + dx, fy + dy], [fx + fw + dx, fy + fh + dy], [fx + fw, fy + fh]], sideG);
+  const topG = x.createLinearGradient(0, fy + dy, 0, fy); topG.addColorStop(0, mix(body, '#fff', 0.22)); topG.addColorStop(1, mix(body, '#fff', 0.06));
+  poly([[fx, fy], [fx + dx, fy + dy], [fx + fw + dx, fy + dy], [fx + fw, fy]], topG);
+  // cara frontal con degradado y relieve de paneles
+  const frG = x.createLinearGradient(0, fy, 0, fy + fh); frG.addColorStop(0, mix(body, '#fff', 0.1)); frG.addColorStop(0.5, body); frG.addColorStop(1, mix(body, '#000', 0.5));
+  x.fillStyle = frG; x.fillRect(fx, fy, fw, fh);
+  x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = 2; [fy + 46, fy + 92].forEach(y => { x.beginPath(); x.moveTo(fx + 8, y); x.lineTo(fx + fw - 8, y); x.stroke(); });
+  x.strokeStyle = 'rgba(255,255,255,.07)'; x.lineWidth = 1; [fy + 47.5, fy + 93.5].forEach(y => { x.beginPath(); x.moveTo(fx + 8, y); x.lineTo(fx + fw - 8, y); x.stroke(); });
+  // junta de la tapa con franja de color
+  const seam = fy + 22;
+  x.fillStyle = 'rgba(0,0,0,.6)'; x.fillRect(fx, seam - 1, fw, 9);
+  x.fillStyle = A; x.fillRect(fx, seam, fw, 5);
+  poly([[fx + fw, seam], [fx + fw + dx, seam + dy], [fx + fw + dx, seam + dy + 5], [fx + fw, seam + 5]], mix(A, '#000', 0.4));
+  x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(fx, seam, fw, 1);
+  // asa sobre la tapa
+  const hcx = fx + fw / 2 + dx / 2, hcy = fy + dy / 2;
+  x.lineCap = 'round'; x.strokeStyle = '#0b0b0c'; x.lineWidth = 9; x.beginPath(); x.moveTo(hcx - 34, hcy + 3); x.quadraticCurveTo(hcx, hcy - 14, hcx + 34, hcy + 3); x.stroke();
+  x.strokeStyle = mix(body, '#fff', 0.35); x.lineWidth = 3; x.beginPath(); x.moveTo(hcx - 32, hcy); x.quadraticCurveTo(hcx, hcy - 15, hcx + 32, hcy); x.stroke(); x.lineCap = 'butt';
+  // esquineras metálicas
+  const gold = ['premium', 'limitada', 'premio'].includes(tier), M3 = gold ? ['#fff1c4', '#d9a940', '#7a5512'] : ['#e9edf2', '#8b939c', '#4b5158']; // herrajes dorados en los niveles altos
+  const steel = (x0, y0, w, h) => { const g = x.createLinearGradient(x0, y0, x0 + w, y0 + h); g.addColorStop(0, M3[0]); g.addColorStop(0.45, M3[1]); g.addColorStop(1, M3[2]); x.fillStyle = g; x.fillRect(x0, y0, w, h); x.fillStyle = 'rgba(0,0,0,.5)'; x.fillRect(x0, y0 + h - 1, w, 1); };
+  const cs = 16;
+  [[fx, fy], [fx + fw - cs, fy], [fx, fy + fh - cs], [fx + fw - cs, fy + fh - cs]].forEach(([a, b]) => { steel(a, b, cs, 4); steel(a, b, 4, cs); steel(a + cs - 4, b, 4, cs); steel(a, b + cs - 4, cs, 4);
+    [[a + 8, b + 8]].forEach(([p, q]) => { x.fillStyle = '#1a1c1f'; x.beginPath(); x.arc(p, q, 2.2, 0, 6.283); x.fill(); x.fillStyle = 'rgba(255,255,255,.5)'; x.beginPath(); x.arc(p - 0.6, q - 0.6, 0.9, 0, 6.283); x.fill(); }); });
+  // cierres
+  [fx + 40, fx + fw - 56].forEach(lx => { steel(lx, seam - 9, 16, 22); x.fillStyle = '#16181b'; x.fillRect(lx + 4, seam + 6, 8, 3); x.fillStyle = 'rgba(255,255,255,.55)'; x.fillRect(lx, seam - 9, 16, 1); });
+  // placa central con emblema
+  const ex = fx + fw / 2, ey = fy + 68, er = 27;
+  x.beginPath(); for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3; x.lineTo(ex + Math.cos(a) * er, ey + Math.sin(a) * er); } x.closePath();
+  const pg = x.createLinearGradient(0, ey - er, 0, ey + er); pg.addColorStop(0, '#1d1f23'); pg.addColorStop(1, '#060607'); x.fillStyle = pg; x.fill();
+  x.lineWidth = 2.5; x.strokeStyle = A; x.stroke();
+  x.fillStyle = '#fff'; x.font = '800 24px Oxanium, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(c.icon || '◆', ex, ey + 1);
+  // rótulo estarcido
+  x.font = '700 9px Oxanium, sans-serif'; x.textAlign = 'left'; x.fillStyle = 'rgba(255,255,255,.45)'; x.fillText('TS·NB', fx + 22, fy + fh - 10);
+  // brillo del borde superior
+  x.strokeStyle = 'rgba(255,255,255,.28)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(fx, fy + 0.5); x.lineTo(fx + fw, fy + 0.5); x.lineTo(fx + fw + dx, fy + dy + 0.5); x.stroke();
   return (crateArtCache[k] = cv.toDataURL('image/png'));
 }
+function crateValue(c) { return Math.round(crateOdds(c).reduce((a, [r, pct]) => a + pct / 100 * (PRICE_BASE[r] || 0), 0) / 10) * 10; } // según precios base del mercado
 function crateOdds(c) {
   const items = crateItems(c), tot = Object.keys(RARITY).reduce((a, r) => a + (items.some(s => s.rarity === r) ? rarOf(r).w : 0), 0);
   return Object.keys(RARITY).filter(r => items.some(s => s.rarity === r)).map(r => [r, rarOf(r).w / tot * 100, items.filter(s => s.rarity === r)]);
@@ -5074,19 +5478,24 @@ function crateOdds(c) {
 let shopSel = 'suministro', lastCrate = 'suministro';
 function renderShop() {
   const cs = allCrates(); if (!crateById(shopSel)) shopSel = 'suministro';
-  $('shop-grid').innerHTML = cs.map(c => {
-    const n = crateN(c.id), items = crateItems(c), sp = items.filter(s => rarOf(s.rarity).star).length;
-    return `<div class="crate-card ${c.id === shopSel ? 'on' : ''}" style="--c1:${esc(c.c1)}" data-crate-see="${esc(c.id)}">
-      <div class="crate-art" style="background-image:url(${crateArt(c)})">${n ? `<span class="crate-n">×${n}</span>` : ''}</div>
+  const card = c => {
+    const n = crateN(c.id), items = crateItems(c), sp = items.filter(s => rarOf(s.rarity).star).length, T = CRATE_TIERS[crateTier(c)];
+    return `<div class="crate-card t-${crateTier(c)} ${c.id === shopSel ? 'on' : ''}" style="--c1:${esc(c.c1)}" data-crate-see="${esc(c.id)}">
+      <div class="crate-art" style="background-image:url(${crateArt(c)})"><span class="crate-tier">${T.short}</span>${n ? `<span class="crate-n">×${n}</span>` : ''}</div>
       <div class="crate-body"><div class="crate-theme">${esc(c.theme || 'Caja especial')}</div><b class="crate-name">${esc(c.name)}</b>
-      <div class="crate-have">Tienes <b>${n}</b> ${n === 1 ? 'caja' : 'cajas'}</div>
-      <div class="crate-meta">${items.length} objetos${sp ? ` · <span style="color:${rarOf('ESPECIAL').color}">★ ${sp} ${sp === 1 ? 'especial' : 'especiales'}</span>` : ''}</div>
+      <div class="crate-meta">${items.length} objetos${sp ? ` · <span style="color:${rarOf('ESPECIAL').color}">★ ${sp}</span>` : ''} · Tienes <b style="color:#fff">${n}</b></div>
       ${c.stock ? `<div class="crate-stock"><span>Quedan <b>${fmt(crateLeft(c))}</b> / ${fmt(c.stock)}</span><i><b style="width:${crateLeft(c) / c.stock * 100}%"></b></i></div>` : ''}
-      <div class="crate-acts">${c.reward ? '<span class="tag" style="background:#3b2560">SOLO PREMIO</span>' : crateLeft(c) > 0 ? `<button class="btn" data-crate-buy="${esc(c.id)}">Comprar · ${fmt(c.price)}</button>` : '<span class="tag" style="background:#3a3a3a">AGOTADA</span>'}${n ? `<button class="btn-red" data-crate-open="${esc(c.id)}">ABRIR</button>` : ''}</div></div></div>`;
-  }).join('');
+      <div class="crate-acts">${c.reward ? '<span class="tag" style="background:#3b2560">SOLO PREMIO</span>' : crateLeft(c) > 0 ? `<button class="btn crate-buy" data-crate-buy="${esc(c.id)}"><span class="coin"></span>${fmt(c.price)}</button>` : '<span class="tag" style="background:#3a3a3a">AGOTADA</span>'}${n ? `<button class="btn-red" data-crate-open="${esc(c.id)}">ABRIR</button>` : ''}</div></div></div>`;
+  };
+  const groups = CRATE_TIER_ORDER.map(t => [t, cs.filter(c => crateTier(c) === t).sort((a, b) => (a.price || 0) - (b.price || 0))]).filter(([, l]) => l.length);
+  $('shop-grid').innerHTML = groups.map(([t, l]) => `<div class="shop-sec"><div class="shop-sh"><b>${CRATE_TIERS[t].name}</b><span>${CRATE_TIERS[t].desc}</span></div><div class="shop-grid">${l.map(card).join('')}</div></div>`).join('');
+  $('shop-econ').innerHTML = `<div class="econ-row"><span class="econ-t">Cómo ganar créditos</span>
+    <span><b>+${ECON.kill}</b> por baja</span><span><b>+${ECON.hs}</b> por tiro a la cabeza</span><span><b>+${ECON.win}</b> victoria · <b>+${ECON.loss}</b> derrota</span>
+    <span><b>+${ECON.firstWin}</b> primera victoria del día${P.lastWinDay === new Date().toISOString().slice(0, 10) ? ' <i>(hoy ya cobrada)</i>' : ''}</span><span><b>+${ECON.level}</b> al subir de nivel</span>
+    <span>Racha: <b>×${ECON.streak2}</b> con 2 victorias seguidas, <b>×${ECON.streak3}</b> con 3, <b>×${ECON.streak4}</b> con 4 o más${(P.winStreak || 0) > 0 ? ` <i>(llevas ${P.winStreak})</i>` : ''}</span><span>Caja de Suministro gratis cada <b>${ECON.winsToCrate}</b> victorias (llevas ${P.winsToCrate || 0})</span><span>Retos diarios y semanales en <b>RETOS</b></span></div>`;
   const c = crateById(shopSel), n = crateN(c.id);
   const ciHead = `<div class="ci-head"><div class="ci-art" style="background-image:url(${crateArt(c)})"></div><div style="flex:1;min-width:220px"><div class="label">${esc(c.theme || 'Caja especial')}</div><h2 style="margin:2px 0 6px">${esc(c.name)}</h2>
-    <span class="ci-own">Tienes <b>${n}</b> ${n === 1 ? 'caja' : 'cajas'}</span> <span class="meta" style="margin-left:8px">${crateItems(c).length} objetos posibles · ${fmt(P.coins)} créditos</span></div></div>`;
+    <span class="ci-own">Tienes <b>${n}</b> ${n === 1 ? 'caja' : 'cajas'}</span> <span class="meta" style="margin-left:8px">${crateItems(c).length} objetos posibles · ${fmt(P.coins)} créditos</span><div class="meta" style="margin-top:4px">${CRATE_TIERS[crateTier(c)].name} · valor medio de referencia ≈ <b style="color:#fff">${fmt(crateValue(c))}</b> créditos${c.price ? ` · precio ${fmt(c.price)}` : ''}</div></div></div>`;
   const detHTML = `<div class="shop-dh"><div><div class="label">Contenido de</div><h3>${esc(c.name)}</h3><div class="sub" style="margin:4px 0 0">${esc(c.desc || '')}</div></div>
     <div class="shop-dact"><div class="meta">Tienes <b style="color:#fff">${n}</b> · ${fmt(P.coins)} créditos${c.stock ? ` · Quedan <b style="color:#fff">${fmt(crateLeft(c))}</b> de ${fmt(c.stock)} cajas` : ''}</div><div class="row" style="margin:6px 0 0;justify-content:flex-end">${c.reward ? '<span class="tag" style="background:#3b2560">SOLO PREMIO DE LA CLASIFICACIÓN</span>' : `<button class="btn" data-crate-buy="${esc(c.id)}">Comprar · ${fmt(c.price)}</button><button class="btn" data-crate-buy5="${esc(c.id)}">×5 · ${fmt(c.price * 5)}</button>`}${n ? `<button class="btn-red" data-crate-open="${esc(c.id)}" style="padding:10px 20px">ABRIR ${esc(c.name.toUpperCase())}</button>` : ''}</div></div></div>
     ${crateOdds(c).map(([r, pct, list]) => `<div class="odds"><span style="color:${rarOf(r).color}">${rarOf(r).star ? '★ ' : ''}${r}</span><i><b style="width:${Math.max(2, pct)}%;background:${rarOf(r).color}"></b></i><span>${pct < 1 ? pct.toFixed(2) : pct.toFixed(1)} %</span></div>
@@ -5335,12 +5744,92 @@ function seedMarket() {
     DB.market.listings.push({ id: uid(), seller: 'npc:' + npcs[i % npcs.length], skinUid: uid(), skinId: sk.id, price: Math.round(PRICE_BASE[sk.rarity] * rand(0.8, 1.5) / 10) * 10, t: Date.now() });
   }
 }
+/* ---------- MERCADO: gráficos en plano cartesiano (SVG propio, sin librerías) ---------- */
+// Historial de ventas: DB.market.hist[skinId] = [[minuto, precio], ...] (últimas 24 por skin)
+function recordSale(skinId, price, t = Date.now()) {
+  const H = DB.market.hist = DB.market.hist || {}; (H[skinId] = H[skinId] || []).push([Math.round(t / 60000), price]);
+  if (H[skinId].length > 24) H[skinId] = H[skinId].slice(-24);
+}
+// Los bots también compran en el mercado: mueven precios y dejan historial (no reciben la skin)
+function botTrade() {
+  const npcL = DB.market.listings.filter(l => String(l.seller).startsWith('npc:')); if (!npcL.length) return;
+  const l = npcL[Math.floor(Math.random() * npcL.length)], sk = skinById(l.skinId), ref = PRICE_BASE[sk.rarity] || 500;
+  if (l.price > ref * 1.6) { l.price = Math.round(l.price * 0.92 / 10) * 10; return; }          // nadie compra: el vendedor baja el precio
+  recordSale(l.skinId, l.price); DB.market.last[l.skinId] = l.price;
+  DB.market.listings = DB.market.listings.filter(x => x !== l);
+  const nk = rollSkin(); if (nk) DB.market.listings.push({ id: uid(), seller: 'npc:' + ['Kestrel', 'Onyx', 'Havoc', 'Cinder', 'Mako', 'Nox'][Math.floor(Math.random() * 6)], skinUid: uid(), skinId: nk.id, price: Math.round((PRICE_BASE[nk.rarity] || 500) * rand(0.8, 1.5) / 10) * 10, t: Date.now() });
+}
+const niceStep = (span, n = 5) => { const raw = span / n, p = Math.pow(10, Math.floor(Math.log10(raw || 1))), f = raw / p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; };
+const kfmt = v => v >= 10000 ? Math.round(v / 1000) + 'k' : v >= 1000 ? (v / 1000).toFixed(1).replace('.0', '') + 'k' : String(Math.round(v));
+const dShort = t => new Date(t).toLocaleString('es', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+// Marco de un plano cartesiano: ejes X/Y, cuadrícula tenue, marcas y títulos de eje
+function cartFrame(W, H, m, xt, yt, xTitle, yTitle) {
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  return `<g class="cg">${yt.map(([y, lb]) => `<line x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}"/><text x="${m.l - 8}" y="${y + 4}" text-anchor="end">${lb}</text>`).join('')}</g>
+    <g class="cx">${xt.map(([x, lb]) => `<line x1="${x}" x2="${x}" y1="${H - m.b}" y2="${H - m.b + 5}"/><text x="${x}" y="${H - m.b + 18}" text-anchor="middle">${lb}</text>`).join('')}</g>
+    <line class="ax" x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}"/><line class="ax" x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${H - m.b}"/>
+    <text class="at" x="${m.l + pw / 2}" y="${H - 4}" text-anchor="middle">${xTitle}</text><text class="at" transform="translate(13 ${m.t + ph / 2}) rotate(-90)" text-anchor="middle">${yTitle}</text>`;
+}
+const linScale = (d0, d1, r0, r1) => v => r0 + (d1 === d0 ? 0.5 : (v - d0) / (d1 - d0)) * (r1 - r0);
+let mkChartSkin = '';
+function renderMarketCharts() {
+  if (!$('mk-ch1')) return;
+  const H = DB.market.hist || {}; let W = 500, Ht = 270; const m = { l: 58, r: 16, t: 16, b: 44 };
+  // 1) Historial de precio de una skin (línea)
+  const withData = SKINS.filter(s => (H[s.id] || []).length || DB.market.listings.some(l => l.skinId === s.id)).sort((a, b) => ((H[b.id] || []).length - (H[a.id] || []).length));
+  if (!withData.find(s => s.id === mkChartSkin)) mkChartSkin = (withData[0] || {}).id || '';
+  const sel = $('mk-ch-skin'); if (sel && document.activeElement !== sel) { sel.innerHTML = withData.map(s => `<option value="${s.id}">${esc(skinLabel(s))} · ${(H[s.id] || []).length} ventas</option>`).join(''); sel.value = mkChartSkin; }
+  const pts = (H[mkChartSkin] || []).map(([t, p]) => [t * 60000, p]);
+  const ls = DB.market.listings.filter(l => l.skinId === mkChartSkin), os = DB.market.orders.filter(o => o.skinId === mkChartSkin);
+  const minL = ls.length ? Math.min(...ls.map(l => l.price)) : null, bestO = os.length ? Math.max(...os.map(o => o.price)) : null;
+  if (!mkChartSkin) $('mk-ch1').innerHTML = '<div class="meta ch-empty">Todavía no hay skins en venta ni ventas registradas.</div>';
+  else {
+    const now = Date.now(), t0 = pts.length ? Math.min(pts[0][0], now - 3600000) : now - 86400000, t1 = now;
+    const vals = pts.map(p => p[1]).concat(minL != null ? [minL] : [], bestO != null ? [bestO] : []);
+    const vmax = Math.max(...vals, 100) * 1.12, st = niceStep(vmax), ymax = Math.ceil(vmax / st) * st;
+    const X = linScale(t0, t1, m.l, W - m.r), Y = linScale(0, ymax, Ht - m.b, m.t);
+    const yt = []; for (let v = 0; v <= ymax + 1e-6; v += st) yt.push([Y(v), kfmt(v)]);
+    const xt = [0, 0.25, 0.5, 0.75, 1].map(f => { const t = t0 + (t1 - t0) * f; return [X(t), new Date(t).toLocaleString('es', (t1 - t0) > 2 * 864e5 ? { day: '2-digit', month: 'short' } : { hour: '2-digit', minute: '2-digit' })]; });
+    const path = pts.map(([t, p], i) => (i ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(p).toFixed(1)).join(' ');
+    const ref = (v, cls, lb) => v == null ? '' : `<line class="${cls}" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="rl" x="${W - m.r - 4}" y="${Y(v) - 5}" text-anchor="end">${lb} ${fmt(v)}</text>`;
+    $('mk-ch1').innerHTML = `<svg viewBox="0 0 ${W} ${Ht}" class="cart" role="img" aria-label="Historial de precio">${cartFrame(W, Ht, m, xt, yt, 'Tiempo', 'Precio (créditos)')}
+      ${ref(minL, 'r1', 'Mín. en venta')}${ref(bestO, 'r2', 'Mejor oferta')}
+      ${path ? `<path class="ln" d="${path}"/>` : ''}${pts.map(([t, p]) => `<circle class="pt" cx="${X(t).toFixed(1)}" cy="${Y(p).toFixed(1)}" r="4.5"><title>${dShort(t)} · vendida por ${fmt(p)} créditos</title></circle>`).join('')}
+      ${pts.length ? '' : `<text class="at" x="${m.l + (W - m.l - m.r) / 2}" y="${m.t + 30}" text-anchor="middle">Aún no se ha vendido: se muestran los precios actuales</text>`}</svg>
+      <div class="ch-legend"><span><i class="lg-ln"></i>Precio de venta</span><span><i class="lg-r1"></i>Mínimo en venta ahora</span><span><i class="lg-r2"></i>Mejor orden de compra</span>${pts.length >= 2 ? `<span class="meta">Cambio: <b style="color:${pts[pts.length - 1][1] >= pts[0][1] ? '#7dff9a' : '#ff8a8a'}">${pts[pts.length - 1][1] >= pts[0][1] ? '▲' : '▼'} ${Math.abs(Math.round((pts[pts.length - 1][1] / pts[0][1] - 1) * 100))}%</b></span>` : ''}</div>`;
+  }
+  // 2) Ventas del servidor (dispersión: tiempo vs precio, escala logarítmica, color = rareza)
+  const all = []; Object.keys(H).forEach(id => { const s = skinById(id); (H[id] || []).forEach(([t, p]) => all.push({ t: t * 60000, p, s })); });
+  if (!all.length) $('mk-ch2').innerHTML = '<div class="meta ch-empty">Aún no hay ventas. Aparecerán aquí cuando alguien (o un bot) compre en el mercado.</div>';
+  else {
+    const t1 = Date.now(), t0 = Math.min(...all.map(a => a.t), t1 - 3600000), lo = Math.max(10, Math.min(...all.map(a => a.p)) * 0.7), hi = Math.max(...all.map(a => a.p)) * 1.4;
+    const L0 = Math.floor(Math.log10(lo)), L1 = Math.ceil(Math.log10(hi)), X = linScale(t0, t1, m.l, W - m.r), Y = v => linScale(L0, L1, Ht - m.b, m.t)(Math.log10(v));
+    const yt = []; for (let e = L0; e <= L1; e++) [1, 3].forEach(k => { const v = k * Math.pow(10, e); if (Math.log10(v) <= L1 + 1e-9) yt.push([Y(v), kfmt(v)]); });
+    const xt = [0, 0.25, 0.5, 0.75, 1].map(f => { const t = t0 + (t1 - t0) * f; return [X(t), new Date(t).toLocaleString('es', (t1 - t0) > 2 * 864e5 ? { day: '2-digit', month: 'short' } : { hour: '2-digit', minute: '2-digit' })]; });
+    const rars = Object.keys(RARITY).filter(r => all.some(a => a.s.rarity === r));
+    $('mk-ch2').innerHTML = `<svg viewBox="0 0 ${W} ${Ht}" class="cart" role="img" aria-label="Ventas del servidor">${cartFrame(W, Ht, m, xt, yt, 'Tiempo', 'Precio (escala log.)')}
+      ${all.map(a => `<circle class="pt2" cx="${X(a.t).toFixed(1)}" cy="${Y(a.p).toFixed(1)}" r="5" fill="${rarOf(a.s.rarity).color}"><title>${esc(skinLabel(a.s))} · ${a.s.rarity} · ${fmt(a.p)} créditos · ${dShort(a.t)}</title></circle>`).join('')}</svg>
+      <div class="ch-legend">${rars.map(r => `<span><i class="lg-dot" style="background:${rarOf(r).color}"></i>${r}</span>`).join('')}<span class="meta">${all.length} ventas</span></div>`;
+  }
+  // 3) Oferta y demanda por rareza (barras agrupadas)
+  W = 1000; Ht = 230;
+  const R = Object.keys(RARITY), sup = R.map(r => DB.market.listings.filter(l => skinById(l.skinId).rarity === r).length), dem = R.map(r => DB.market.orders.filter(o => skinById(o.skinId).rarity === r).length);
+  const mx = Math.max(1, ...sup, ...dem), st = niceStep(mx, 4) < 1 ? 1 : niceStep(mx, 4), ymax = Math.ceil(mx / st) * st, Y = linScale(0, ymax, Ht - m.b, m.t);
+  const yt = []; for (let v = 0; v <= ymax + 1e-6; v += st) yt.push([Y(v), kfmt(v)]);
+  const pw = W - m.l - m.r, gw = pw / R.length, bw = Math.min(22, gw * 0.3);
+  const xt = R.map((r, i) => [m.l + gw * (i + 0.5), r.replace('LEGENDARIA', 'LEGEND.').replace('ESPECIAL', '★ ESP.')]);
+  const bar = (x, v, cls, tip) => { const y = Y(v), h = Ht - m.b - y; return h <= 0 ? '' : `<path class="${cls}" d="M${x} ${Ht - m.b}V${y + 4}Q${x} ${y} ${x + 4} ${y}H${x + bw - 4}Q${x + bw} ${y} ${x + bw} ${y + 4}V${Ht - m.b}Z"><title>${tip}</title></path>`; };
+  $('mk-ch3').innerHTML = `<svg viewBox="0 0 ${W} ${Ht}" class="cart" role="img" aria-label="Oferta y demanda">${cartFrame(W, Ht, m, xt, yt, 'Rareza', 'Cantidad')}
+    ${R.map((r, i) => { const cx = m.l + gw * (i + 0.5); return bar(cx - bw - 1, sup[i], 'b1', `${r}: ${sup[i]} en venta`) + bar(cx + 1, dem[i], 'b2', `${r}: ${dem[i]} órdenes de compra`); }).join('')}</svg>
+    <div class="ch-legend"><span><i class="lg-dot" style="background:#f2b233"></i>En venta (oferta)</span><span><i class="lg-dot" style="background:#8fb4d9"></i>Órdenes de compra (demanda)</span></div>`;
+}
+document.addEventListener('change', e => { if (e.target.id === 'mk-ch-skin') { mkChartSkin = e.target.value; renderMarketCharts(); } });
 let mkFilter = 'ALL';
 function payTo(key, amount) { grant(key, { coins: amount }); }
 function executeSale(listing, buyerKey, price) {
   grant(buyerKey, { skin: { uid: listing.skinUid, id: listing.skinId } });
   payTo(listing.seller, Math.floor(price * 0.95)); burn('market', price - Math.floor(price * 0.95));
-  DB.market.last[listing.skinId] = price;
+  DB.market.last[listing.skinId] = price; recordSale(listing.skinId, price);
   DB.market.listings = DB.market.listings.filter(l => l !== listing);
   if (buyerKey === meKey()) checkBadges(P);
 }
@@ -5428,6 +5917,70 @@ document.addEventListener('click', e => {
 });
 
 
+/* ===== LIGA DE BOTS =====
+   Jugadores simulados que juegan partidas entre ellos cada cierto tiempo para que la clasificación tenga rivales.
+   Aparecen con la etiqueta BOT, no cobran premios ni reciben objetos, y el dueño los configura en ♛ DUEÑO › Torneos y clanes. */
+const LEAGUE_BOTS = ['Halcon_Gris', 'Zorro77', 'NovaSix', 'Kraken_MX', 'Ceniza', 'Lince_Rojo', 'Tundra', 'Rayo_Q', 'Vortex', 'Obsidia', 'Centella', 'Mantis_9', 'Cobalto', 'Sable', 'Granito', 'Pampa_X',
+  'Niebla', 'Quasar', 'Tormenta_V', 'Brasa', 'Sombra_K', 'Delta_Uno', 'Jaguar', 'Volcan', 'Eco_Siete', 'Ronin_EC', 'Alba', 'Titanio', 'Cuervo', 'Faro', 'Glaciar_B', 'Nomada', 'Aspid', 'Orion_P', 'Mistral', 'Piedra', 'Kilo_44', 'Puma_Andes', 'Celta', 'Zafiro'];
+const isBot = k => typeof k === 'string' && k.startsWith('bot_');
+const notBot = k => !isBot(k);
+function botCfg() { const c = DB.botCfg || {}; return { on: c.on !== false, n: clamp(c.n != null ? c.n : 24, 0, LEAGUE_BOTS.length), every: clamp(c.every != null ? c.every : 15, 1, 1440) }; }
+function ensureBots() { // crea o quita bots hasta tener los configurados (se llama dentro de commit)
+  const C = botCfg(), have = Object.keys(DB.accounts || {}).filter(isBot);
+  const want = C.on ? C.n : 0;
+  if (have.length > want) have.slice(want).forEach(k => { if (!(DB.tournaments || []).some(t => t.status === 'EN CURSO' && (t.participants || []).includes(k))) delete DB.accounts[k]; });
+  for (let i = 0; Object.keys(DB.accounts).filter(isBot).length < want && i < LEAGUE_BOTS.length; i++) {
+    const k = 'bot_' + i; if (DB.accounts[k]) continue;
+    const R = seeded('bot' + i), mmr = Math.round(700 + R() * 1500);
+    DB.accounts[k] = { user: LEAGUE_BOTS[i], bot: true, role: 'BOT', created: Date.now(),
+      profile: { mmr, level: 1 + Math.floor(R() * 40), suit: Object.keys(SUITS)[Math.floor(R() * Object.keys(SUITS).length)], skill: +(0.75 + R() * 0.5).toFixed(2), banner: 'bn_base', frame: 'fr_base', loadout: {}, skinsCount: 0, badges: [],
+        stats: { kills: 0, deaths: 0, hs: 0, wins: 0, losses: 0, matches: 0, shots: 0, hits: 0, bestStreak: 0 } } };
+  }
+  if (DB.botLeague == null) DB.botLeague = { last: Date.now(), log: [] };
+}
+// Un duelo simulado: gana con más probabilidad quien tiene más MMR y más habilidad oculta
+function botDuel(ka, kb, ts) {
+  const A = DB.accounts[ka].profile, B = DB.accounts[kb].profile;
+  const ea = 1 / (1 + Math.pow(10, ((B.mmr * (B.skill || 1)) - (A.mmr * (A.skill || 1))) / 400));
+  const aWins = Math.random() < ea, W = aWins ? A : B, L = aWins ? B : A;
+  const d = Math.max(8, Math.round(40 * (aWins ? 1 - ea : ea)));
+  const wk = 10 + Math.floor(Math.random() * 14), lk = Math.floor(Math.random() * wk * 0.8), shots = k => k * (5 + Math.floor(Math.random() * 6));
+  [[W, wk, lk, true], [L, lk, wk, false]].forEach(([p, k, dth, win]) => { const s = p.stats; s.matches++; s[win ? 'wins' : 'losses']++; s.kills += k; s.deaths += dth; s.hs += Math.round(k * (0.2 + Math.random() * 0.35)); s.shots += shots(k); s.hits += Math.round(k * 3.2);
+    p.mmr = Math.max(0, p.mmr + (win ? d : -d)); if (Math.random() < 0.15) p.level = Math.min(99, (p.level || 1) + 1); });
+  return { t: ts || Date.now(), w: aWins ? ka : kb, l: aWins ? kb : ka, s: wk + '-' + lk, d, map: Object.keys(MAPS)[Math.floor(Math.random() * Object.keys(MAPS).length)] };
+}
+// Jornada: todos los bots se emparejan por MMR parecido y juegan una partida (dentro de commit)
+function botTick(force) {
+  const C = botCfg(); if (!C.on) { ensureBots(); return 0; }
+  ensureBots(); const L = DB.botLeague, step = C.every * 60000, now = Date.now();
+  let n = force ? 1 : Math.min(8, Math.floor((now - (L.last || now)) / step)); if (n <= 0) return 0;
+  for (let r = 0; r < n; r++) {
+    const ts = force ? now : (L.last || now) + step * (r + 1);
+    const ks = Object.keys(DB.accounts).filter(isBot).sort((a, b) => DB.accounts[b].profile.mmr - DB.accounts[a].profile.mmr + (Math.random() - 0.5) * 300);
+    for (let i = 0; i + 1 < ks.length; i += 2) L.log.unshift(botDuel(ks[i], ks[i + 1], ts));
+    if (DB.market) for (let j = 0, nt = 1 + Math.floor(Math.random() * 3); j < nt; j++) botTrade();
+  }
+  L.log = L.log.slice(0, 30); L.last = force ? now : (L.last || now) + step * n; if (now - L.last > step * 8) L.last = now; ladCache.t = 0;
+  return n;
+}
+function botDue() { const C = botCfg(); if (!C.on) return Object.keys(DB.accounts || {}).some(isBot); const L = DB.botLeague; return !L || Object.keys(DB.accounts || {}).filter(isBot).length !== C.n || Date.now() - (L.last || 0) >= C.every * 60000; }
+let botBusy = false;
+async function botMaybe() { if (botBusy || !DB || !DB.current || !botDue()) return; botBusy = true; try { await commit(() => botTick()); } catch (e) {} botBusy = false; }
+setInterval(botMaybe, 30000); setTimeout(botMaybe, 4000);
+function renderBotLog() {
+  const el = $('lad-bots'); if (!el) return; const C = botCfg(), log = ((DB.botLeague || {}).log || []).slice(0, 12);
+  if (!C.on) { el.innerHTML = ''; return; }
+  const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'ahora' : m < 60 ? 'hace ' + m + ' min' : 'hace ' + Math.round(m / 60) + ' h'; };
+  el.innerHTML = `<h4>Liga de bots <span class="meta" style="font-weight:400">· ${Object.keys(DB.accounts).filter(isBot).length} bots · juegan cada ${C.every} min · no cobran premios</span></h4>` +
+    (log.map(m => `<div class="li"><span><span class="bot-tag">BOT</span> <b data-pp="${esc(m.w)}" class="pp">${esc(nameOf(m.w))}</b> venció a <span data-pp="${esc(m.l)}" class="pp">${esc(nameOf(m.l))}</span> <span class="meta">${esc(m.s)} · ${esc((MAPS[m.map] || {}).name || '')}</span></span><span class="meta">±${m.d} MMR · ${ago(m.t)}</span></div>`).join('') || '<div class="meta">La primera jornada empieza en unos segundos.</div>');
+}
+// Torneos 1 vs 1: duelos bot contra bot se resuelven solos
+function t1AutoBots(t) {
+  let moved = true;
+  while (moved && t.status === 'EN CURSO') { moved = false;
+    t.rounds.forEach(R => R.forEach(m => { if (!m.w && m.a && m.b && isBot(m.a) && isBot(m.b)) { const r = botDuel(m.a, m.b); m.w = r.w; moved = true; } }));
+    if (moved) t1Advance(t); }
+}
 /* ---------- Torneos 1 vs 1 (máx. 16, eliminación directa) ---------- */
 const T1_MAX = 16;
 const T1_ROUND = n => ({ 16: 'Octavos', 8: 'Cuartos', 4: 'Semifinal', 2: 'Final' }[n] || 'Ronda');
@@ -5440,7 +5993,7 @@ function t1Seed(t) {
 function t1Advance(t) {
   for (let r = 0; r < t.rounds.length; r++) {
     const R = t.rounds[r];
-    R.forEach(m => { if (!m.w && (m.a && !m.b)) m.w = m.a; if (!m.w && (!m.a && m.b)) m.w = m.b; });
+    R.forEach(m => { if (!m.w && (m.a && !m.b)) m.w = m.a; if (!m.w && (!m.a && m.b)) m.w = m.b; if (!m.w && m.a && m.b && isBot(m.a) && isBot(m.b)) m.w = botDuel(m.a, m.b).w; });
     if (R.length === 1) { if (R[0].w) t1Finish(t); return; }
     if (R.every(m => m.w || (!m.a && !m.b)) && !t.rounds[r + 1]) { const N = []; for (let i = 0; i < R.length; i += 2) N.push({ a: R[i].w || null, b: R[i + 1].w || null, w: null }); t.rounds.push(N); }
   }
@@ -5470,7 +6023,7 @@ function renderT1() {
         <div class="t1-slots"><i style="width:${t.participants.length / T1_MAX * 100}%"></i></div><div class="meta" style="font-size:12px">${t.participants.length}/${T1_MAX} inscritos · ${t.status === 'ABIERTO' ? (left ? `quedan <b style="color:#fff">${left}</b> cupos` : 'lleno') : t.winner ? '🏆 Campeón: ' + nameOf(t.winner) : 'en juego'}</div>
         ${t.status === 'ABIERTO' && t.participants.length ? `<div class="meta" style="font-size:11px;margin-top:4px">${t.participants.map(k => esc(nameOf(k))).join(' · ')}</div>` : ''}</div>
       <div class="row" style="margin:0;gap:6px">${t.status === 'ABIERTO' ? (inIt ? `<button class="btn" data-t1="leave:${t.id}">Salir</button>` : left > 0 && !(DB.accounts[me] || {}).guest ? `<button class="btn-red" data-t1="join:${t.id}">Inscribirme</button>` : '') : ''}
-        ${own && t.status === 'ABIERTO' && t.participants.length >= 2 ? `<button class="btn" data-t1="start:${t.id}">Iniciar</button>` : ''}${own && t.status !== 'EN CURSO' ? `<button class="btn" data-t1="del:${t.id}">Eliminar</button>` : ''}</div></div>${bracket}</div>`;
+        ${own && t.status === 'ABIERTO' && left > 0 ? `<button class="btn" data-t1="bot:${t.id}" title="Inscribe un bot de la liga">+ Bot</button><button class="btn" data-t1="botfill:${t.id}">Llenar con bots</button>` : ''}${own && t.status === 'ABIERTO' && t.participants.length >= 2 ? `<button class="btn" data-t1="start:${t.id}">Iniciar</button>` : ''}${own && t.status !== 'EN CURSO' ? `<button class="btn" data-t1="del:${t.id}">Eliminar</button>` : ''}</div></div>${bracket}</div>`;
   }).join('') || '<div class="meta" style="color:#777">No hay torneos 1 vs 1 publicados.</div>';
 }
 $('t1-go').onclick = () => {
@@ -5490,6 +6043,10 @@ document.addEventListener('click', e => {
     const t = DB.tournaments.find(x => x.id === id); if (!t) return; const me = meKey();
     if (act === 'join' && t.status === 'ABIERTO' && !t.participants.includes(me) && t.participants.length < T1_MAX && !(DB.accounts[me] || {}).guest) { t.participants.push(me); flash('tr-msg', 'Inscrito en ' + t.name, true); if (t.participants.length >= T1_MAX) t1Seed(t); }
     if (act === 'leave' && t.status === 'ABIERTO') t.participants = t.participants.filter(k => k !== me);
+    if ((act === 'bot' || act === 'botfill') && isOwner() && t.status === 'ABIERTO') { ensureBots();
+      const free = Object.keys(DB.accounts).filter(k => isBot(k) && !t.participants.includes(k)).sort(() => Math.random() - 0.5);
+      const n = act === 'bot' ? 1 : T1_MAX - t.participants.length; if (!free.length) return flash('tr-msg', 'No hay bots libres. Actívalos en ♛ DUEÑO › Torneos y clanes.');
+      free.slice(0, n).forEach(k => t.participants.push(k)); flash('tr-msg', 'Bots inscritos en ' + t.name, true); if (t.participants.length >= T1_MAX) t1Seed(t); }
     if (act === 'start' && isOwner() && t.status === 'ABIERTO' && t.participants.length >= 2) t1Seed(t);
     if (act === 'del' && isOwner() && t.status !== 'EN CURSO') DB.tournaments = DB.tournaments.filter(x => x !== t);
   });
@@ -5588,21 +6145,24 @@ function mountOwnerHQ() {
   $('econ-slot').appendChild($('econ-box')); $('bm-slot').appendChild($('bm-block'));
   showOwnTab('dash');
 }
-function ownPlayers() { return Object.keys(DB.accounts || {}).map(k => ({ k, p: pubProfile(k) })).filter(x => x.p); }
+function ownPlayers() { return Object.keys(DB.accounts || {}).filter(notBot).map(k => ({ k, p: pubProfile(k) })).filter(x => x.p); }
 function fillUserSel(id) { const el = $(id); if (!el) return; const v = el.value, opts = ownPlayers().map(({ k, p }) => `<option value="${esc(k)}">${esc(p.user)}${k === meKey() ? ' (tú)' : ''} · ${fmt((profOf(k) || {}).coins || 0)} monedas · ${fmt(p.mmr || 0)} MMR</option>`).join('');
   if (el.dataset.o !== opts) { el.innerHTML = opts; el.dataset.o = opts; if (v) el.value = v; } }
 function renderOwnExtra() {
   if (!isOwner() || !$('own-dash')) return;
   const e = DB.econ || { burned: 0, src: {} }, tours = DB.tournaments || [], clans = DB.clans || [];
-  const kpi = [['Jugadores', Object.keys(DB.accounts || {}).length], ['Monedas en el servidor', fmt(serverCoins())], ['Monedas quemadas', fmt(e.burned || 0)], ['Skins acuñadas', fmt(Object.values(DB.minted || {}).reduce((a, b) => a + b, 0))],
+  const kpi = [['Jugadores', Object.keys(DB.accounts || {}).filter(notBot).length], ['Monedas en el servidor', fmt(serverCoins())], ['Monedas quemadas', fmt(e.burned || 0)], ['Skins acuñadas', fmt(Object.values(DB.minted || {}).reduce((a, b) => a + b, 0))],
     ['Torneos', tours.length], ['Clanes', clans.length], ['Anuncios en el mercado', ((DB.market || {}).listings || []).length], ['Cajas a la venta', allCrates().length]];
   $('own-head-kpi').innerHTML = kpi.slice(0, 3).map(([n, v]) => `<div><small>${n}</small><b>${v}</b></div>`).join('');
   if (ownTab === 'dash') $('own-dash').innerHTML = `${cloud.on ? `<div class="own-card" style="margin-bottom:10px"><div class="label">Espacio del estado compartido en la nube</div><div class="li"><span>${Math.round(worldSize() / 1024)} KB de 1.024 KB (límite de Firestore)</span><button class="btn" id="own-compact">Liberar espacio</button></div>${cloudLastErr ? `<div class="meta" style="color:#ff9a9a">Último error: ${esc(cloudLastErr)}</div>` : ''}</div>` : ''}<div class="own-kpis">${kpi.map(([n, v]) => `<div class="own-kpi"><small>${n}</small><b>${v}</b></div>`).join('')}</div>
     <div class="own-quick">${OWN_SECTIONS.slice(1).map(([k, i, n]) => `<button class="own-q" data-own="${k}"><b>${i}</b>${n}</button>`).join('')}</div>
     <div class="grid2" style="margin-top:12px"><div class="own-card"><div class="label">Jugadores con más monedas</div>${ownPlayers().sort((a, b) => ((profOf(b.k) || {}).coins || 0) - ((profOf(a.k) || {}).coins || 0)).slice(0, 6).map(({ k, p }) => `<div class="li"><span>${rankSVG(p.mmr, 26, k)} <b>${esc(p.user)}</b></span><span class="meta">${fmt((profOf(k) || {}).coins || 0)} monedas</span></div>`).join('') || '<div class="meta">Sin jugadores.</div>'}</div>
     <div class="own-card"><div class="label">Monedas quemadas por origen</div>${Object.keys(BURN_LABEL).map(k => `<div class="li"><span>${BURN_LABEL[k]}</span><b>${fmt((e.src || {})[k] || 0)}</b></div>`).join('')}</div></div>`;
-  if (ownTab === 'econ') { fillUserSel('ec-user');
+  if (ownTab === 'econ') { fillUserSel('ec-user'); applyEconCfg();
+    $('er-form').innerHTML = ECON_FIELDS.map(([k, l, mn, mx]) => `<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#bfc6ce">${l}<input class="inp" type="number" data-er="${k}" min="${mn}" max="${mx}" step="${k.startsWith('streak') ? 0.05 : 1}" value="${ECON[k]}" style="margin:0"></label>`).join('');
     $('ec-top').innerHTML = ownPlayers().map(({ k, p }) => `<div class="li"><span>${rankSVG(p.mmr, 24, k)} <b>${esc(p.user)}</b></span><span class="meta">${fmt((profOf(k) || {}).coins || 0)} monedas <button class="btn" data-ecpick="${esc(k)}" style="padding:4px 10px;font-size:11px">Elegir</button></span></div>`).join(''); }
+  if (ownTab === 'tour') renderBotLog();
+  if (ownTab === 'tour' && document.activeElement && !['bt-n', 'bt-every'].includes(document.activeElement.id)) { const C = botCfg(); $('bt-on').checked = C.on; $('bt-n').value = C.n; $('bt-every').value = C.every; }
   if (ownTab === 'modes') { const M = modeCfg();
     $('md-modes').innerHTML = Object.keys(MODES).map(k => `<button class="btn ${M.offModes.includes(k) ? '' : 'sel'}" data-mdmode="${k}">${M.offModes.includes(k) ? '✖' : '✔'} ${MODES[k].name}</button>`).join('');
     $('md-maps').innerHTML = Object.keys(MAPS).map(k => `<button class="btn ${M.offMaps.includes(k) ? '' : 'sel'}" data-mdmap="${k}">${M.offMaps.includes(k) ? '✖' : '✔'} ${MAPS[k].name}</button>`).join('');
@@ -5623,6 +6183,11 @@ function applyPriceCfg() { const pc = DB.priceCfg || {}; allCrates().forEach(c =
 document.addEventListener('click', e => {
   const t = e.target; if (!isOwner()) return;
   const pick = t.closest('[data-ecpick]'); if (pick) { $('ec-user').value = pick.dataset.ecpick; return; }
+  if (t.id === 'bt-save') return commit(() => { if (!isOwner()) return admErr(NOT_OWNER); DB.botCfg = { on: $('bt-on').checked, n: clamp(Math.round(+$('bt-n').value || 0), 0, 40), every: clamp(Math.round(+$('bt-every').value || 15), 1, 1440) }; ensureBots(); ladCache.t = 0; admOk('Liga de bots guardada.'); });
+  if (t.id === 'bt-now') return commit(() => { if (!isOwner()) return admErr(NOT_OWNER); const n = botTick(true); admOk(n ? 'Jornada jugada: revisa la CLASIFICACIÓN.' : 'Activa los bots primero.'); });
+  if (t.id === 'er-save' || t.id === 'er-reset') { const cfg = {};
+    if (t.id === 'er-save') document.querySelectorAll('#er-form [data-er]').forEach(i => { const f = ECON_FIELDS.find(q => q[0] === i.dataset.er); cfg[f[0]] = clamp(f[0].startsWith('streak') ? Math.round((+i.value || 1) * 100) / 100 : Math.round(+i.value || 0), f[2], f[3]); });
+    return commit(() => { if (!isOwner()) return admErr(NOT_OWNER); DB.econCfg = cfg; applyEconCfg(); showOwnTab('econ'); admOk(t.id === 'er-save' ? 'Recompensas guardadas.' : 'Recompensas restauradas.'); }); }
   if (t.id === 'ec-give' || t.id === 'ec-take') { const k = $('ec-user').value, n = Math.round(+$('ec-amt').value);
     if (!(n >= 1 && n <= 1000000)) return admErr('La cantidad debe estar entre 1 y 1,000,000.');
     if (t.id === 'ec-give') return giveTo(k, { coins: n });
@@ -5978,7 +6543,7 @@ function claimChallenge(id) {
   const r = chalReward(c); P.chal.claimed[k] = Date.now();
   if (r.coins) P.coins += r.coins;
   if (r.crates) P.crates += r.crates;
-  if (r.xp) { P.xp += r.xp; while (P.xp >= xpNeeded(P.level)) { P.xp -= xpNeeded(P.level); P.level++; P.coins += 250; } applyLevelRewards(); }
+  if (r.xp) { P.xp += r.xp; while (P.xp >= xpNeeded(P.level)) { P.xp -= xpNeeded(P.level); P.level++; P.coins += ECON.level; } applyLevelRewards(); }
   if (r.skin && SKINS.find(s => s.id === r.skin)) mintSkin(P, r.skin);
   if (r.skinRar) { const pool = SKINS.filter(s => s.w && s.rarity === r.skinRar); if (pool.length) mintSkin(P, pool[(Math.random() * pool.length) | 0].id); }
   if (r.badge && badgeById(r.badge)) giveBadge(P, r.badge);
@@ -6164,7 +6729,7 @@ function pubProfile(k) {
   const a = DB.accounts[k]; if (!a) return null;
   const pr = k === DB.current ? { ...summary(P) } : (a.profile || {});
   const st = { kills: 0, deaths: 0, hs: 0, wins: 0, losses: 0, matches: 0, shots: 0, hits: 0, bestStreak: 0, ...(pr.stats || {}) };
-  return { key: k, user: a.user, role: a.role || 'JUGADOR', guest: !!a.guest, level: pr.level || 1, mmr: pr.mmr || 1000, suit: pr.suit || 'sombra', badge: pr.badge || null,
+  return { key: k, user: a.user, role: a.bot ? 'BOT' : (a.role || 'JUGADOR'), bot: !!a.bot, guest: !!a.guest, level: pr.level || 1, mmr: pr.mmr || 1000, suit: pr.suit || 'sombra', badge: pr.badge || null,
     badges: pr.badges || [], stats: st, loadout: pr.loadout || (pr.skins ? loadoutOf(pr) : {}), skinsCount: pr.skinsCount != null ? pr.skinsCount : (pr.skins || []).length,
     clan: DB.clans.find(c => c.members.includes(k)), banner: effBanner(k, pr.banner), frame: pr.frame || 'fr_base', trophies: pr.trophies || [], showcase: pr.showcase || [] };
 }
@@ -6177,7 +6742,7 @@ function showProfile(k) {
   const load = slots.map(wk => { const id = p.loadout[wk], sk = id ? skinById(id) : SKINS[0]; return { wk, sk, own: !!id }; })
     .filter(x => x.own || x.wk === 'knife' || x.wk === 'gloves' || x.wk === 'rifle')
     .map(x => skinCard(x.sk, '', x.wk).replace('<div class="n">', `<div class="n" title="${esc(AW(x.wk).name)}">`)).join('');
-  $('pp-body').innerHTML = `<div class="pcx-wrap">${playerCardHTML(p)}</div><div class="pp-head pcard ${(cosmById(p.banner) || {}).mode === 'aurora' ? 'aur' : ''}" style="background:${bannerCSS(cosmById(p.banner))}">${framed(cosmById(p.frame), `<div class="frm-in">${esc(p.user.slice(0, 2).toUpperCase())}</div>`, 68)}<div class="pp-rank">${rankSVG(p.mmr, 78, p.key)}<span>${esc(rankFor(p.mmr, p.key))}</span></div><div style="flex:1;min-width:0">
+  $('pp-body').innerHTML = `<div class="pcx-wrap">${playerCardHTML(p)}</div><div class="pp-head pcard ${cosmCls(cosmById(p.banner))}" style="background:${bannerCSS(cosmById(p.banner))}">${framed(cosmById(p.frame), `<div class="frm-in">${esc(p.user.slice(0, 2).toUpperCase())}</div>`, 68)}<div class="pp-rank">${rankSVG(p.mmr, 78, p.key)}<span>${esc(rankFor(p.mmr, p.key))}</span></div><div style="flex:1;min-width:0">
       <div class="nm">${p.clan ? `<span style="color:var(--red-hi)">[${esc(p.clan.tag)}]</span> ` : ''}${esc(p.user)} ${p.role !== 'JUGADOR' ? `<span class="tag" style="background:var(--red);font-size:10px;vertical-align:middle">${esc(p.role)}</span>` : ''}</div>
       <div class="rk">${esc(rankFor(p.mmr, p.key))} · ${p.mmr} MMR · Nivel ${p.level}${p.guest ? ' · Invitado' : ''}${p.clan ? ' · Clan ' + esc(p.clan.name) : ''}</div>
       ${bd ? `<div style="margin-top:6px;font-size:13px"><span class="medal-mini">${esc(bd.icon)}</span><b>${esc(bd.name)}</b> <span style="color:#888">· insignia destacada</span></div>` : ''}</div></div>
@@ -6449,7 +7014,7 @@ const BURN_LABEL = { transfer: 'Comisiones de transferencia', market: 'Comisión
 function renderEcon() {
   const e = DB.econ || { burned: 0, src: {} };
   $('econ-box').innerHTML = `<div class="ch-sum" style="margin:0 0 10px"><div><span class="label">Monedas en el servidor</span><b>${fmt(serverCoins())}</b></div><div><span class="label">Monedas quemadas</span><b style="color:var(--red-hi)">${fmt(e.burned || 0)}</b></div>
-    <div><span class="label">Jugadores</span><b>${Object.keys(DB.accounts || {}).length}</b></div><div><span class="label">Skins acuñadas</span><b>${fmt(Object.values(DB.minted || {}).reduce((a, b) => a + b, 0))}</b></div></div>
+    <div><span class="label">Jugadores</span><b>${Object.keys(DB.accounts || {}).filter(notBot).length}</b></div><div><span class="label">Skins acuñadas</span><b>${fmt(Object.values(DB.minted || {}).reduce((a, b) => a + b, 0))}</b></div></div>
     <div class="meta" style="font-size:12px;color:#9aa4b0">${Object.keys(BURN_LABEL).map(k => `${BURN_LABEL[k]}: <b style="color:#fff">${fmt((e.src || {})[k] || 0)}</b>`).join(' · ')}</div>
     ${allCrates().filter(c => c.stock).map(c => `<div class="meta" style="font-size:12px;color:#9aa4b0;margin-top:4px">Edición limitada · ${esc(c.name)}: quedan <b style="color:#fff">${fmt(crateLeft(c))}</b> de ${fmt(c.stock)} cajas · ${crateItems(c).map(s => `${esc(s.name)} (${s.rarity[0]}) ${fmt((s.supply || SUPPLY[s.rarity]) - (DB.minted[s.id] || 0))}`).join(' · ')}</div>`).join('')}
     <details class="fee-ed"><summary>Tabla de comisión de quema por transferencia (editar)</summary>${feeTable(true)}
@@ -6476,7 +7041,7 @@ function renderTransfer() {
   const listed = new Set(DB.market.listings.filter(l => l.seller === meKey()).map(l => l.skinUid));
   $('tf-skin').innerHTML = '<option value="">Elige tu skin…</option>' + P.skins.filter(o => o.id !== 'base' && !isEquipped(o.uid) && !listed.has(o.uid)).map(o => { const s = skinById(o.id); return `<option value="${o.uid}">${esc(skinLabel(s))} · ${s.rarity} · comisión ${fmt(feeFor(s.rarity))}</option>`; }).join('');
   $('tf-skin').value = sel;
-  $('tf-to').innerHTML = '<option value="">Elige al jugador…</option>' + Object.keys(DB.accounts).filter(k => k !== meKey()).map(k => `<option value="${esc(k)}">${esc(DB.accounts[k].user)}</option>`).join('');
+  $('tf-to').innerHTML = '<option value="">Elige al jugador…</option>' + Object.keys(DB.accounts).filter(k => k !== meKey() && notBot(k)).map(k => `<option value="${esc(k)}">${esc(DB.accounts[k].user)}</option>`).join('');
   $('tf-to').value = to;
   const o = P.skins.find(x => x.uid === $('tf-skin').value), s = o && skinById(o.id), fee = s ? feeFor(s.rarity) : 0;
   $('tf-prev').innerHTML = s ? `${skinCard(s)}<div class="meta" style="margin-top:6px">Comisión: <b style="color:${P.coins >= fee ? '#fff' : 'var(--red-hi)'}">${fmt(fee)}</b> monedas (se queman) · tienes ${fmt(P.coins)}</div>` : '<div class="meta" style="color:#777">Elige una skin para ver la comisión.</div>';
@@ -6503,7 +7068,7 @@ function renderGift() {
   if (!$('gs-users')) return;
   if (!gs.to || !DB.accounts[gs.to]) gs.to = meKey();
   const q = ($('gs-q').value || '').trim().toLowerCase(), q2 = ($('gs-q2').value || '').trim().toLowerCase();
-  $('gs-users').innerHTML = Object.keys(DB.accounts).filter(k => !q || DB.accounts[k].user.toLowerCase().includes(q)).map(k => { const p = pubProfile(k);
+  $('gs-users').innerHTML = Object.keys(DB.accounts).filter(notBot).filter(k => !q || DB.accounts[k].user.toLowerCase().includes(q)).map(k => { const p = pubProfile(k);
     return `<button class="gs-u ${k === gs.to ? 'on' : ''}" data-gsto="${esc(k)}">${rankSVG(p.mmr, 30, k)}<span><b>${esc(p.user)}${k === meKey() ? ' (tú)' : ''}</b><small>${esc(rankFor(p.mmr, k))} · Nv ${p.level}</small></span></button>`; }).join('');
   $('gs-kinds').innerHTML = GS_KINDS.map(([k, n]) => `<button class="btn ${gs.kind === k ? 'sel' : ''}" data-gskind="${k}">${n}</button>`).join('');
   $('gs-q2').style.display = ['skin', 'badge', 'cosm'].includes(gs.kind) ? '' : 'none';
@@ -6547,7 +7112,7 @@ function sendGift() {
 /* ---------- Banner y marco: equipar (PERFIL), comprar (TIENDA) y crear (panel de dueño) ---------- */
 function myCosm() { P.cosm = P.cosm || []; ['bn_base', 'fr_base'].forEach(id => { if (!P.cosm.includes(id)) P.cosm.push(id); }); return P.cosm; }
 function cardHead(p, banner, frame, sizeAv = 64) {
-  return `<div class="pcard ${banner && banner.mode === 'aurora' ? 'aur' : ''}" style="background:${bannerCSS(banner)}"><div class="pcard-in">${framed(frame, `<div class="frm-in">${esc((p.user || 'OP').slice(0, 2).toUpperCase())}</div>`, sizeAv)}
+  return `<div class="pcard ${cosmCls(banner)}" style="background:${bannerCSS(banner)}"><div class="pcard-in">${framed(frame, `<div class="frm-in">${esc((p.user || 'OP').slice(0, 2).toUpperCase())}</div>`, sizeAv)}
     <div style="min-width:0"><div class="nm">${esc(p.user || 'Operador')}</div><div class="rk">${esc(rankFor(p.mmr || 1000, p.key))} · Nivel ${p.level || 1}</div></div><div style="margin-left:auto">${rankSVG(p.mmr || 1000, 56, p.key)}</div></div></div>`;
 }
 function renderCosmProfile() {
@@ -6608,7 +7173,7 @@ function renderExtra() {
     if (!own && M.offModes.includes(P.lobby.mode)) P.lobby.mode = Object.keys(MODES).find(k => !M.offModes.includes(k)) || 'competitive';
     if (!own && M.offMaps.includes(P.lobby.map)) P.lobby.map = Object.keys(MAPS).find(k => !M.offMaps.includes(k)) || 'refineria'; }
   // Mercado
-  seedMarket();
+  seedMarket(); renderMarketCharts();
   $('mk-supply').innerHTML = SKINS.filter(s => s.id !== 'base').map(s => `<div class="skin ${rarOf(s.rarity).star ? 'star' : ''}" style="cursor:default;--rc:${rarOf(s.rarity).color}"><div class="sw th" style="height:46px;background-image:url(${thumbURL(s)})"></div><div class="n" style="font-size:12px">${esc(s.name)}</div><div class="r" style="color:${rarOf(s.rarity).color}">${fmt(DB.minted[s.id] || 0)} / ${fmt(s.supply || SUPPLY[s.rarity])}</div></div>`).join('');
   const sellSel = $('mk-sell-skin').value;
   $('mk-sell-skin').innerHTML = '<option value="">Selecciona tu skin…</option>' + P.skins.filter(o => o.id !== 'base' && !isEquipped(o.uid)).map(o => { const s = skinById(o.id); return `<option value="${o.uid}">${esc(skinLabel(s))} · ${s.rarity} · #${o.uid}</option>`; }).join('');
@@ -6674,7 +7239,7 @@ document.addEventListener('click', e => {
   commit(() => { if (!isOwner()) return admErr(NOT_OWNER); DB.bombCfg = cfg; admOk(t.id === 'bm-save' ? 'Modo Bomba guardado.' : 'Modo Bomba restaurado.'); });
   $('bm-ed').dataset.v = ''; renderBombEd();
 });
-const SHARED_KEYS = ['market', 'clans', 'tournaments', 'customSkins', 'customWeapons', 'minted', 'accounts', 'owner', 'roles', 'inbox', 'customBadges', 'customChallenges', 'chalCfg', 'customCrates', 'econ', 'customCosm', 'feeCfg', 'trophyCfg', 'bombCfg', 'modeCfg', 'priceCfg', 'crateSold', 'season', 'seasonCfg', 'pinLog'];
+const SHARED_KEYS = ['market', 'clans', 'tournaments', 'customSkins', 'customWeapons', 'minted', 'accounts', 'owner', 'roles', 'inbox', 'customBadges', 'customChallenges', 'chalCfg', 'customCrates', 'econ', 'customCosm', 'feeCfg', 'trophyCfg', 'bombCfg', 'modeCfg', 'priceCfg', 'econCfg', 'botCfg', 'botLeague', 'crateSold', 'season', 'seasonCfg', 'pinLog'];
 
 function cloudConfig() {
   if (FIREBASE_CONFIG) return FIREBASE_CONFIG;
@@ -6703,7 +7268,7 @@ function applyWorld(d) {
   DB.clans = DB.clans || []; DB.tournaments = DB.tournaments || []; DB.customSkins = DB.customSkins || [];
   DB.minted = DB.minted || {}; DB.accounts = DB.accounts || {}; DB.roles = DB.roles || {}; DB.inbox = DB.inbox || {};
   DB.customBadges = DB.customBadges || []; DB.customChallenges = DB.customChallenges || []; DB.customCrates = DB.customCrates || []; DB.customCosm = DB.customCosm || []; DB.econ = DB.econ || { burned: 0, src: {} };
-  Object.keys(DB.accounts).forEach(k => DB.accounts[k].role = k === DB.owner ? 'DUEÑO' : (DB.roles[k] || 'JUGADOR'));
+  Object.keys(DB.accounts).forEach(k => DB.accounts[k].role = DB.accounts[k].bot ? 'BOT' : k === DB.owner ? 'DUEÑO' : (DB.roles[k] || 'JUGADOR'));
   DB.customSkins.forEach(cs => { if (!SKINS.find(x => x.id === cs.id)) SKINS.push(cs); });
   registerCustomWeapons();
 }
@@ -6717,7 +7282,7 @@ function sharedOut() {
 /* Recompensas para otro jugador: en la nube van a su buzón y las recoge al entrar */
 function applyGrant(pr, g) { if (g.coins) pr.coins = Math.max(0, (pr.coins || 0) + g.coins); if (g.mmr != null) pr.mmr = g.mmr; if (g.crates) addCrate(pr, g.crateId, g.crates); if (g.skin) pr.skins.push(g.skin); if (g.badge) giveBadge(pr, g.badge); if (g.trophy) { pr.trophies = pr.trophies || []; if (!pr.trophies.some(t => t.id === g.trophy.id)) pr.trophies.push(g.trophy); if (!(pr.showcase || []).length) pr.showcase = [g.trophy.id]; } if (g.cosm) { pr.cosm = pr.cosm || []; if (!pr.cosm.includes(g.cosm)) pr.cosm.push(g.cosm); } }
 function grant(key, g) {
-  if (!key || key.startsWith('npc:')) return;
+  if (!key || key.startsWith('npc:') || isBot(key)) return;
   if (key === DB.current) return applyGrant(P, g);
   if (!cloud.on) { const pr = profOf(key); if (pr) applyGrant(pr, g); return; }
   DB.inbox = DB.inbox || {}; (DB.inbox[key] = DB.inbox[key] || []).push(g);
@@ -6846,7 +7411,7 @@ async function onCloudUser(u) {
       DB.accounts[u.uid] = { user: name, profile: summary(P), guest: !!u.isAnonymous };
     }
     if (!u.isAnonymous && !DB.owner) DB.owner = u.uid; // la primera cuenta registrada es la del dueño
-    Object.keys(DB.accounts).forEach(k => DB.accounts[k].role = k === DB.owner ? 'DUEÑO' : (DB.roles[k] || 'JUGADOR'));
+    Object.keys(DB.accounts).forEach(k => DB.accounts[k].role = DB.accounts[k].bot ? 'BOT' : k === DB.owner ? 'DUEÑO' : (DB.roles[k] || 'JUGADOR'));
     P.name = DB.accounts[u.uid].user;
     if (DB.owner === u.uid) giveBadge(P, 'founder');
     applyLevelRewards(); checkBadges(P);
@@ -7045,6 +7610,9 @@ function updateTacHUD(wk, am) {
 /* Créditos de texturas (AJUSTES) */
 $('tex-credits').innerHTML = Object.keys(TEXLIB).map(k => `<div class="li"><span><b>${esc(TEXLIB[k].name)}</b> <span class="meta">${esc(TEXLIB[k].author)}</span></span><a class="meta" href="https://polyhaven.com/a/${k}" target="_blank" rel="noopener">polyhaven.com/a/${k} · CC0</a></div>`).join('') + '<div class="li"><span><b>Escama Imperial</b> <span class="meta">Imagen aportada por el dueño del juego (Caja Imperial)</span></span><span class="meta">uso autorizado</span></div>';
 $('in-scan').checked = P.settings.scan === true; $('fx-scan').classList.toggle('off', P.settings.scan !== true);
+$('in-uianim').checked = !document.documentElement.classList.contains('no-anim');
+$('in-uianim').onchange = () => { const on = $('in-uianim').checked; document.documentElement.classList.toggle('no-anim', !on); try { localStorage.setItem('ts_uianim', on ? '1' : '0'); } catch (e) {} };
+document.querySelectorAll('#sel-theme [data-theme]').forEach(b => { b.classList.toggle('sel', b.dataset.theme === THEME()); b.onclick = () => { if (b.dataset.theme === THEME()) return; try { localStorage.setItem('ts_theme', b.dataset.theme); } catch (e) {} save(); toast('Cambiando el tema…'); setTimeout(() => location.reload(), 300); }; });
 $('in-scan').onchange = () => { P.settings.scan = !!$('in-scan').checked; $('fx-scan').classList.toggle('off', !P.settings.scan); save(); };
 /* ---------- Panel de gráficos y mira ---------- */
 function renderGfxSettings() {
