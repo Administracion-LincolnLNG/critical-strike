@@ -1950,7 +1950,7 @@ function framed(f, inner, size = 64) {
   return `<div class="frm ${f.mode === 'anim' ? 'spin' : ''}" style="width:${size}px;height:${size}px;--fbg:${bg};box-shadow:${sh}">${inner}</div>`;
 }
 function cosmCard(c, extra = '') {
-  const r = RARITY[c.rarity] || RARITY['COMÚN'];
+  const r = rarOf(c.rarity) || rarOf('COMÚN');
   const vis = c.kind === 'banner' ? `<div class="cz-bn ${c.mode === 'aurora' ? 'aur' : ''}" style="background:${bannerCSS(c)}"></div>` : `<div class="cz-fr">${framed(c, '<div class="frm-in">OP</div>', 52)}</div>`;
   return `<div class="skin cz ${extra}" style="--rc:${r.color}">${vis}<div class="n">${esc(c.name)}</div><div class="wl">${c.kind === 'banner' ? 'Banner' : 'Marco'}</div><div class="r" style="color:${r.color}">${c.rarity}</div></div>`;
 }
@@ -2122,6 +2122,7 @@ const RARITY = {
   'MÍTICA':     { w: 2,  color: '#ff3b5c' },
   'ESPECIAL':   { w: 1.2, color: '#ffd24a', star: true } // cuchillos y guantes ★
 };
+const rarOf = r => RARITY[r] || RARITY['COMÚN']; // rareza desconocida (datos antiguos o de la nube) no rompe la interfaz
 const skinById = id => SKINS.find(s => s.id === id) || SKINS[0];
 
 /* ===== ARMAS =====
@@ -4896,7 +4897,7 @@ function selGroup(id, value, onPick) {
   el.onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; sfx.init(); sfx.click(); onPick(b.dataset.v); };
 }
 function skinCard(s, extra = '', wk) {
-  const r = RARITY[s.rarity] || RARITY['COMÚN'];
+  const r = rarOf(s.rarity) || rarOf('COMÚN');
   return `<div class="skin ${extra} ${r.star ? 'star' : ''}" style="--rc:${r.color}"><div class="sw th" style="background-image:url(${thumbURL(s, wk)})"></div><div class="n">${r.star ? '★ ' : ''}${esc(s.name)}</div><div class="wl">${esc(itemBase(s) || (wk ? AW(wk).name : 'Todas las armas'))}</div><div class="r" style="color:${r.color}">${s.rarity}</div></div>`;
 }
 /* ---------- ARSENAL: categorías, cuadrícula de armas, skins por arma y vista 3D ---------- */
@@ -4915,7 +4916,7 @@ function renderArsenal() {
   $('ars-cats').innerHTML = cats.map(c => `<button class="btn ${c === arsCat ? 'sel' : ''}" data-acat="${esc(c)}">${esc(c)}</button>`).join('');
   $('ars-grid').innerHTML = keys.filter(inCat).map(k => {
     const w = AW(k), sk = skinFor(k), n = arsOwned(k).length, nm = k === 'knife' || k === 'gloves' ? (itemBase(sk) || (k === 'knife' ? KNIVES.tactico.name : GLOVES.tacticos.name)) : w.name;
-    return `<button class="wtile ${k === arsSel ? 'on' : ''}" data-aw="${esc(k)}"><div class="sw th" style="background-image:url(${thumbURL(sk, k)});--sk:${RARITY[sk.rarity].color}"></div><div class="n">${esc(nm)}</div><div class="c">${esc(sk.name)}</div>${n ? `<span class="k">${n}</span>` : ''}</button>`;
+    return `<button class="wtile ${k === arsSel ? 'on' : ''}" data-aw="${esc(k)}"><div class="sw th" style="background-image:url(${thumbURL(sk, k)});--sk:${rarOf(sk.rarity).color}"></div><div class="n">${esc(nm)}</div><div class="c">${esc(sk.name)}</div>${n ? `<span class="k">${n}</span>` : ''}</button>`;
   }).join('');
   const w = AW(arsSel), cur = skinFor(arsSel), eq = (P.equippedBy || {})[arsSel];
   const order = Object.keys(RARITY), mine = arsOwned(arsSel).sort((a, b) => order.indexOf(skinById(b.id).rarity) - order.indexOf(skinById(a.id).rarity));
@@ -4930,7 +4931,7 @@ function renderArsenal() {
   const special = arsSel === 'knife' || arsSel === 'gloves';
   $('ars-cat').textContent = (w.cat || 'Taller').toUpperCase() + (w.custom ? ' · TALLER' : '');
   $('ars-t').textContent = (special ? (itemBase(cur) || (arsSel === 'knife' ? KNIVES.tactico.name : GLOVES.tacticos.name)) : w.name).toUpperCase();
-  $('ars-s').innerHTML = `<span style="color:${RARITY[cur.rarity].color}">${esc(cur.name)} · ${cur.rarity}</span>`;
+  $('ars-s').innerHTML = `<span style="color:${rarOf(cur.rarity).color}">${esc(cur.name)} · ${cur.rarity}</span>`;
   const stat = (l, v, max, t) => `<div>${l}<div class="sbar"><i style="width:${clamp(v / max, 0, 1) * 100}%"></i></div><b style="color:#fff">${t}</b></div>`;
   if (w.glove) { const gm = GLOVES[cur.gm] || GLOVES.tacticos; $('ars-st').innerHTML = `<div style="grid-column:1/-1;text-align:center">${esc(gm.desc)} · se ven en primera persona con todas las armas</div>`; }
   else if (w.melee) { const km = KNIVES[cur.km] || KNIVES.tactico; $('ars-st').innerHTML = stat('TAJO', w.dmg, 100, w.dmg) + stat('ESTOCADA', w.heavy, 100, w.heavy) + stat('ALCANCE', w.range, 3, w.range + ' m') + stat('MOVILIDAD', w.speed - 4.5, 2, w.speed.toFixed(1)) + `<div style="grid-column:1/-1;text-align:center;margin-top:4px">${esc(km.desc)} · tecla 3 o E en partida</div>`; }
@@ -4963,7 +4964,7 @@ function renderLobby() {
   { const f = cosmById(P.frame) || cosmById('fr_base'), b = cosmById(effBanner(DB.current, P.banner)) || COSMETICS[0]; $('plate').classList.toggle('topbn', b.mode === 'top'); $('pl-av').style.borderColor = f.c1; $('pl-av').style.boxShadow = f.mode === 'solid' ? 'none' : `0 0 14px ${f.c1}`; $('plate').style.backgroundImage = `linear-gradient(90deg,rgba(10,13,18,.35),rgba(10,13,18,.75)),${bannerCSS(b)}`; }
   $('pl-rank').textContent = rankFor(P.mmr); $('pl-rk').innerHTML = pinHTML(DB.current, 50); $('pl-mmr').textContent = P.mmr; $('pl-lvl').textContent = P.level;
   $('pl-xp').style.width = (P.xp / xpNeeded(P.level) * 100) + '%';
-  const sk = equippedSkin(); $('eq-name').textContent = skinLabel(sk); $('eq-rar').textContent = sk.rarity; $('eq-rar').style.color = RARITY[sk.rarity].color;
+  const sk = equippedSkin(); $('eq-name').textContent = skinLabel(sk); $('eq-rar').textContent = sk.rarity; $('eq-rar').style.color = rarOf(sk.rarity).color;
   $('eq-wins').textContent = P.winsToCrate; $('eq-crate').style.width = (P.winsToCrate / 5 * 100) + '%';
   $('mode-desc').textContent = MODES[P.lobby.mode].desc;
   selGroup('sel-mode', P.lobby.mode, v => { P.lobby.mode = v; save(); renderLobby(); });
@@ -5053,19 +5054,19 @@ function crateArt(c) { // caja dibujada con canvas (original, sin imágenes exte
   return (crateArtCache[k] = cv.toDataURL('image/png'));
 }
 function crateOdds(c) {
-  const items = crateItems(c), tot = Object.keys(RARITY).reduce((a, r) => a + (items.some(s => s.rarity === r) ? RARITY[r].w : 0), 0);
-  return Object.keys(RARITY).filter(r => items.some(s => s.rarity === r)).map(r => [r, RARITY[r].w / tot * 100, items.filter(s => s.rarity === r)]);
+  const items = crateItems(c), tot = Object.keys(RARITY).reduce((a, r) => a + (items.some(s => s.rarity === r) ? rarOf(r).w : 0), 0);
+  return Object.keys(RARITY).filter(r => items.some(s => s.rarity === r)).map(r => [r, rarOf(r).w / tot * 100, items.filter(s => s.rarity === r)]);
 }
 let shopSel = 'suministro', lastCrate = 'suministro';
 function renderShop() {
   const cs = allCrates(); if (!crateById(shopSel)) shopSel = 'suministro';
   $('shop-grid').innerHTML = cs.map(c => {
-    const n = crateN(c.id), items = crateItems(c), sp = items.filter(s => RARITY[s.rarity].star).length;
+    const n = crateN(c.id), items = crateItems(c), sp = items.filter(s => rarOf(s.rarity).star).length;
     return `<div class="crate-card ${c.id === shopSel ? 'on' : ''}" style="--c1:${esc(c.c1)}" data-crate-see="${esc(c.id)}">
       <div class="crate-art" style="background-image:url(${crateArt(c)})">${n ? `<span class="crate-n">×${n}</span>` : ''}</div>
       <div class="crate-body"><div class="crate-theme">${esc(c.theme || 'Caja especial')}</div><b class="crate-name">${esc(c.name)}</b>
       <div class="crate-have">Tienes <b>${n}</b> ${n === 1 ? 'caja' : 'cajas'}</div>
-      <div class="crate-meta">${items.length} objetos${sp ? ` · <span style="color:${RARITY['ESPECIAL'].color}">★ ${sp} ${sp === 1 ? 'especial' : 'especiales'}</span>` : ''}</div>
+      <div class="crate-meta">${items.length} objetos${sp ? ` · <span style="color:${rarOf('ESPECIAL').color}">★ ${sp} ${sp === 1 ? 'especial' : 'especiales'}</span>` : ''}</div>
       ${c.stock ? `<div class="crate-stock"><span>Quedan <b>${fmt(crateLeft(c))}</b> / ${fmt(c.stock)}</span><i><b style="width:${crateLeft(c) / c.stock * 100}%"></b></i></div>` : ''}
       <div class="crate-acts">${c.reward ? '<span class="tag" style="background:#3b2560">SOLO PREMIO</span>' : crateLeft(c) > 0 ? `<button class="btn" data-crate-buy="${esc(c.id)}">Comprar · ${fmt(c.price)}</button>` : '<span class="tag" style="background:#3a3a3a">AGOTADA</span>'}${n ? `<button class="btn-red" data-crate-open="${esc(c.id)}">ABRIR</button>` : ''}</div></div></div>`;
   }).join('');
@@ -5074,7 +5075,7 @@ function renderShop() {
     <span class="ci-own">Tienes <b>${n}</b> ${n === 1 ? 'caja' : 'cajas'}</span> <span class="meta" style="margin-left:8px">${crateItems(c).length} objetos posibles · ${fmt(P.coins)} créditos</span></div></div>`;
   const detHTML = `<div class="shop-dh"><div><div class="label">Contenido de</div><h3>${esc(c.name)}</h3><div class="sub" style="margin:4px 0 0">${esc(c.desc || '')}</div></div>
     <div class="shop-dact"><div class="meta">Tienes <b style="color:#fff">${n}</b> · ${fmt(P.coins)} créditos${c.stock ? ` · Quedan <b style="color:#fff">${fmt(crateLeft(c))}</b> de ${fmt(c.stock)} cajas` : ''}</div><div class="row" style="margin:6px 0 0;justify-content:flex-end">${c.reward ? '<span class="tag" style="background:#3b2560">SOLO PREMIO DE LA CLASIFICACIÓN</span>' : `<button class="btn" data-crate-buy="${esc(c.id)}">Comprar · ${fmt(c.price)}</button><button class="btn" data-crate-buy5="${esc(c.id)}">×5 · ${fmt(c.price * 5)}</button>`}${n ? `<button class="btn-red" data-crate-open="${esc(c.id)}" style="padding:10px 20px">ABRIR ${esc(c.name.toUpperCase())}</button>` : ''}</div></div></div>
-    ${crateOdds(c).map(([r, pct, list]) => `<div class="odds"><span style="color:${RARITY[r].color}">${RARITY[r].star ? '★ ' : ''}${r}</span><i><b style="width:${Math.max(2, pct)}%;background:${RARITY[r].color}"></b></i><span>${pct < 1 ? pct.toFixed(2) : pct.toFixed(1)} %</span></div>
+    ${crateOdds(c).map(([r, pct, list]) => `<div class="odds"><span style="color:${rarOf(r).color}">${rarOf(r).star ? '★ ' : ''}${r}</span><i><b style="width:${Math.max(2, pct)}%;background:${rarOf(r).color}"></b></i><span>${pct < 1 ? pct.toFixed(2) : pct.toFixed(1)} %</span></div>
       <div class="cards shop-cards">${list.map(s => skinCard(s)).join('')}</div>`).join('') || '<div class="meta" style="color:#777">Esta caja aún no tiene objetos. El dueño puede añadirlos en PERFIL › Panel de dueño › Cajas.</div>'}`;
   $('shop-detail').innerHTML = detHTML;
   if (!$('crate-info').classList.contains('hidden')) $('ci-body').innerHTML = ciHead + detHTML;
@@ -5099,7 +5100,7 @@ function buyCrate(id, qty = 1) {
 let opening = false;
 function rollSkin(crateId) {
   const pool = crateItems(crateById(crateId) || CRATES[0]).filter(s => (DB.minted[s.id] || 0) < (s.supply || SUPPLY[s.rarity] || 100));
-  const wt = s => RARITY[s.rarity].w / pool.filter(x => x.rarity === s.rarity).length;
+  const wt = s => rarOf(s.rarity).w / pool.filter(x => x.rarity === s.rarity).length;
   let r = Math.random() * pool.reduce((a, s) => a + wt(s), 0);
   for (const s of pool) { r -= wt(s); if (r <= 0) return s; }
   return pool[0] || null;
@@ -5125,12 +5126,12 @@ function openCrate(id) {
   requestAnimationFrame(() => requestAnimationFrame(() => { reel.style.transition = 'transform 4.2s cubic-bezier(.08,.6,.12,1)'; reel.style.transform = `translateX(${-offset}px)`; }));
   setTimeout(() => {
     clearInterval(tick);
-    commit(() => { mintSkin(P, win.id); P.stats.crates = (P.stats.crates || 0) + 1; if (RARITY[win.rarity].star) P.stats.special = (P.stats.special || 0) + 1; checkBadges(P); });
-    $('crate-result').innerHTML = `OBTUVISTE: <span style="color:${RARITY[win.rarity].color}">${esc(skinLabel(win))} · ${win.rarity}</span>`;
+    commit(() => { mintSkin(P, win.id); P.stats.crates = (P.stats.crates || 0) + 1; if (rarOf(win.rarity).star) P.stats.special = (P.stats.special || 0) + 1; checkBadges(P); });
+    $('crate-result').innerHTML = `OBTUVISTE: <span style="color:${rarOf(win.rarity).color}">${esc(skinLabel(win))} · ${win.rarity}</span>`;
     // revelación: el objeto en grande, con la misma miniatura 3D que verás en el inventario
-    const rc = RARITY[win.rarity].color;
-    setTimeout(() => { $('crate-win').style.setProperty('--rc', rc); $('crate-win').classList.toggle('star', !!RARITY[win.rarity].star);
-      $('crate-win').innerHTML = `<div class="cw-rays"></div><img alt="" src="${renderThumb(win, null, true)}"><div class="cw-name">${RARITY[win.rarity].star ? '★ ' : ''}${esc(win.name)}</div><div class="cw-base">${esc(itemBase(win) || '')}</div><div class="cw-r">${win.rarity}</div>`;
+    const rc = rarOf(win.rarity).color;
+    setTimeout(() => { $('crate-win').style.setProperty('--rc', rc); $('crate-win').classList.toggle('star', !!rarOf(win.rarity).star);
+      $('crate-win').innerHTML = `<div class="cw-rays"></div><img alt="" src="${renderThumb(win, null, true)}"><div class="cw-name">${rarOf(win.rarity).star ? '★ ' : ''}${esc(win.name)}</div><div class="cw-base">${esc(itemBase(win) || '')}</div><div class="cw-r">${win.rarity}</div>`;
       $('reel-wrap').classList.add('hidden'); $('crate-win').classList.remove('hidden'); }, 500);
     if (['LEGENDARIA', 'MÍTICA', 'ESPECIAL'].includes(win.rarity)) { sfx.head(); setTimeout(() => sfx.kill(), 150); } else sfx.buy();
     opening = false; arsSel = win.w === 'gloves' ? 'gloves' : win.w && WEAPONS[win.w] ? win.w : arsSel; arsCat = 'Todas';
@@ -5241,7 +5242,7 @@ function checkBadges(prof) {
   if ((wk.k_knife || 0) >= 1) giveBadge(prof, 'knife1');
   if ((wk.k_knife || 0) >= 25) giveBadge(prof, 'knife25');
   if ((s.crates || 0) >= 10) giveBadge(prof, 'crates10');
-  if ((s.special || 0) >= 1 || prof.skins.some(o => RARITY[skinById(o.id).rarity].star)) giveBadge(prof, 'special');
+  if ((s.special || 0) >= 1 || prof.skins.some(o => rarOf(skinById(o.id).rarity).star)) giveBadge(prof, 'special');
 }
 function applyLevelRewards() {
   REWARDS.forEach(([lvl, type, val, label]) => {
@@ -5720,7 +5721,7 @@ function renderSkinPreview() {
   if (sk.img) loadPhoto(sk.img).then(im => { if (n !== csPrevN) return; paintSkin(x, sk, 256, im); show(); }).catch(() => {});
   clearTimeout(csPrev3dT); csPrev3dT = setTimeout(() => { if (n === csPrevN) renderSkinPreview3D(sk, n); }, 250);
   $('cs-prev-name').textContent = skinLabel({ ...sk, name: sk.name || 'Sin nombre' });
-  $('cs-prev-rar').textContent = sk.rarity; $('cs-prev-rar').style.color = (RARITY[sk.rarity] || RARITY['COMÚN']).color;
+  $('cs-prev-rar').textContent = sk.rarity; $('cs-prev-rar').style.color = (rarOf(sk.rarity) || rarOf('COMÚN')).color;
 }
 $('own-skin').addEventListener('input', renderSkinPreview); $('own-skin').addEventListener('change', renderSkinPreview);
 /* ---------- Panel de dueño: crear y administrar cajas ---------- */
@@ -5733,7 +5734,7 @@ function crDraft() {
 function renderCrateOwner() {
   const q = (($('cr-search').value) || '').trim().toLowerCase(), checked = new Set([...document.querySelectorAll('#cr-items input:checked')].map(i => i.value));
   $('cr-items').innerHTML = SKINS.filter(s => s.id !== 'base' && (!q || skinLabel(s).toLowerCase().includes(q))).map(s =>
-    `<label class="li" style="cursor:pointer"><span><input type="checkbox" value="${esc(s.id)}" ${checked.has(s.id) ? 'checked' : ''} style="accent-color:var(--red);margin-right:8px"><i class="mini th" style="background-image:url(${thumbURL(s)})"></i>${esc(skinLabel(s))}</span><span class="meta" style="color:${RARITY[s.rarity].color}">${s.rarity}</span></label>`).join('');
+    `<label class="li" style="cursor:pointer"><span><input type="checkbox" value="${esc(s.id)}" ${checked.has(s.id) ? 'checked' : ''} style="accent-color:var(--red);margin-right:8px"><i class="mini th" style="background-image:url(${thumbURL(s)})"></i>${esc(skinLabel(s))}</span><span class="meta" style="color:${rarOf(s.rarity).color}">${s.rarity}</span></label>`).join('');
   $('cr-icons').innerHTML = ['✦', '◆', '❦', '◐', '☢', '♜', '⚑', '✪', '☠', '❖'].map(i => `<button class="btn ${i === crIcon ? 'sel' : ''}" data-cricon="${i}">${i}</button>`).join('');
   crPreview();
   $('cr-list').innerHTML = (DB.customCrates || []).map(c => `<div class="li"><span><i class="mini th" style="background-image:url(${crateArt(c)})"></i><b>${esc(c.name)}</b> <span class="meta">${fmt(c.price)} créditos · ${crateItems(c).length} objetos</span></span><button class="btn" data-crdel="${esc(c.id)}">Eliminar</button></div>`).join('') || '<div class="meta" style="color:#777">Aún no has creado cajas.</div>';
@@ -5770,7 +5771,7 @@ $('cs-upload').onclick = () => {
     if (d.name.length < 3) return admErr('Ponle un nombre de al menos 3 letras a la skin (paso 1).');
     const taken = SKINS.filter(s => !s.custom).concat(DB.customSkins || []);
     if (taken.some(s => s.id !== id && s.w === d.w && s.name.toLowerCase() === d.name.toLowerCase())) return admErr('Esa arma ya tiene una skin con ese nombre. Elige otro.');
-    if (!RARITY[d.rarity]) return admErr('Elige una rareza válida (paso 4).');
+    if (!rarOf(d.rarity)) return admErr('Elige una rareza válida (paso 4).');
     if (d.img && !TEXLIB[d.img]) return admErr('Elige una foto de la lista (paso 2).');
     if (csType === 'upl' && !d.upl && !d.utex) return admErr('Sube una imagen o elige una textura del juego (paso 3).');
     if (d.upl && !$('cs-rights').checked) return admErr('Confirma que la imagen es tuya o que tienes permiso para usarla (paso 3).');
@@ -6453,7 +6454,7 @@ const FEE_ORDER = ['ESPECIAL', 'MÍTICA', 'LEGENDARIA', 'ÉPICA', 'RARA', 'COMÚ
 function feeFor(r) { const v = (DB.feeCfg || {})[r]; return Number.isFinite(v) && v >= 0 ? v : (TRANSFER_FEE[r] ?? 999); }
 function feeTable(edit) {
   const burned = (DB.econ && DB.econ.src && DB.econ.src.transfer) || 0;
-  return `<table class="fee-tbl"><thead><tr><th>Rareza</th><th>Comisión por transferencia</th><th>Destino</th></tr></thead><tbody>${FEE_ORDER.map(r => `<tr><td><span class="fee-dot" style="background:${RARITY[r].color}"></span><b style="color:${RARITY[r].color}">${RARITY[r].star ? '★ ' : ''}${r}</b></td><td>${edit ? `<input class="inp fee-inp" type="number" min="0" step="1" data-fee="${r}" value="${feeFor(r)}">` : `<b>${fmt(feeFor(r))}</b> monedas`}</td><td class="fee-burn">🔥 Se quema</td></tr>`).join('')}</tbody>
+  return `<table class="fee-tbl"><thead><tr><th>Rareza</th><th>Comisión por transferencia</th><th>Destino</th></tr></thead><tbody>${FEE_ORDER.map(r => `<tr><td><span class="fee-dot" style="background:${rarOf(r).color}"></span><b style="color:${rarOf(r).color}">${rarOf(r).star ? '★ ' : ''}${r}</b></td><td>${edit ? `<input class="inp fee-inp" type="number" min="0" step="1" data-fee="${r}" value="${feeFor(r)}">` : `<b>${fmt(feeFor(r))}</b> monedas`}</td><td class="fee-burn">🔥 Se quema</td></tr>`).join('')}</tbody>
     <tfoot><tr><td colspan="3">Total quemado por transferencias: <b style="color:var(--red-hi)">${fmt(burned)}</b> monedas</td></tr></tfoot></table>`;
 }
 function renderTransfer() {
@@ -6594,7 +6595,7 @@ function renderExtra() {
     if (!own && M.offMaps.includes(P.lobby.map)) P.lobby.map = Object.keys(MAPS).find(k => !M.offMaps.includes(k)) || 'refineria'; }
   // Mercado
   seedMarket();
-  $('mk-supply').innerHTML = SKINS.filter(s => s.id !== 'base').map(s => `<div class="skin ${RARITY[s.rarity].star ? 'star' : ''}" style="cursor:default;--rc:${RARITY[s.rarity].color}"><div class="sw th" style="height:46px;background-image:url(${thumbURL(s)})"></div><div class="n" style="font-size:12px">${esc(s.name)}</div><div class="r" style="color:${RARITY[s.rarity].color}">${fmt(DB.minted[s.id] || 0)} / ${fmt(s.supply || SUPPLY[s.rarity])}</div></div>`).join('');
+  $('mk-supply').innerHTML = SKINS.filter(s => s.id !== 'base').map(s => `<div class="skin ${rarOf(s.rarity).star ? 'star' : ''}" style="cursor:default;--rc:${rarOf(s.rarity).color}"><div class="sw th" style="height:46px;background-image:url(${thumbURL(s)})"></div><div class="n" style="font-size:12px">${esc(s.name)}</div><div class="r" style="color:${rarOf(s.rarity).color}">${fmt(DB.minted[s.id] || 0)} / ${fmt(s.supply || SUPPLY[s.rarity])}</div></div>`).join('');
   const sellSel = $('mk-sell-skin').value;
   $('mk-sell-skin').innerHTML = '<option value="">Selecciona tu skin…</option>' + P.skins.filter(o => o.id !== 'base' && !isEquipped(o.uid)).map(o => { const s = skinById(o.id); return `<option value="${o.uid}">${esc(skinLabel(s))} · ${s.rarity} · #${o.uid}</option>`; }).join('');
   $('mk-sell-skin').value = sellSel;
@@ -6612,7 +6613,7 @@ function renderExtra() {
   $('mk-filter').innerHTML = ['ALL', ...Object.keys(RARITY)].map(r => `<button class="btn ${mkFilter === r ? 'sel' : ''}" data-mk="f:${r}">${r === 'ALL' ? 'TODAS' : r}</button>`).join('');
   const ls = DB.market.listings.filter(l => mkFilter === 'ALL' || skinById(l.skinId).rarity === mkFilter).sort((a, b) => a.price - b.price);
   $('mk-list').innerHTML = ls.map(l => { const s = skinById(l.skinId), m = l.seller === meKey();
-    return `<div class="li"><span><i class="mini th" style="background-image:url(${thumbURL(s)})"></i><b>${esc(skinLabel(s))}</b> <span class="r" style="color:${RARITY[s.rarity].color};font-size:11px">${s.rarity}</span><div class="meta">Vende: ${ppLink(l.seller)} · #${l.skinUid}</div></span><span><b class="display" style="font-size:13px">${fmt(l.price)}</b> <button class="btn ${m ? '' : 'sel'}" data-mk="buy:${l.id}">${m ? 'Retirar' : 'Comprar'}</button></span></div>`;
+    return `<div class="li"><span><i class="mini th" style="background-image:url(${thumbURL(s)})"></i><b>${esc(skinLabel(s))}</b> <span class="r" style="color:${rarOf(s.rarity).color};font-size:11px">${s.rarity}</span><div class="meta">Vende: ${ppLink(l.seller)} · #${l.skinUid}</div></span><span><b class="display" style="font-size:13px">${fmt(l.price)}</b> <button class="btn ${m ? '' : 'sel'}" data-mk="buy:${l.id}">${m ? 'Retirar' : 'Comprar'}</button></span></div>`;
   }).join('') || '<div class="meta" style="color:#777">No hay skins en venta con este filtro.</div>';
   // Clanes
   const mc = myClan();
