@@ -1,34 +1,139 @@
-# Tactical Strike — FPS táctico en el navegador
+# TACTICAL STRIKES NB
 
-JFunciona en dos modos:
+Shooter táctico competitivo en primera persona. Corre en el navegador (un solo archivo `index.html` con Three.js) y está pensado para llegar a **Steam** y a **web multiplataforma**, con controles táctiles para móvil y tablet.
 
-- **Local:** sin configurar nada, los datos se guardan en el navegador.
-- **Nube (Firebase):** cuentas, perfiles, skins, mercado, clanes y torneos se guardan online y se comparten entre todos los jugadores.
+![Lobby](capturas/interfaz/lobby.png)
+
+> Estado: **prototipo jugable (alfa)**. Todo el arte, modelos, logos y texturas son propios, generados por código o con licencia CC0. No usa material de otros juegos ni marcas de terceros.
 
 ---
 
-## 1. Publicarlo en la web con GitHub Pages 
-1. En GitHub crea un repositorio (por ejemplo `tactical-strike`) o usa el que ya tienes.
-2. Sube a la raíz del repositorio `index.html`, `README.md` y `firestore.rules`.
-3. Ve a **Settings › Pages**. En *Build and deployment* elige **Deploy from a branch**, luego la rama `main` y la carpeta `/ (root)`, y pulsa **Save**.
-4. En 1 o 2 minutos el juego queda en `https://TU-USUARIO.github.io/tactical-strike/`.
+## Qué tiene ahora
 
-## 2. Guardar en la nube con Firebase 
+### Juego
+- **Modos:** Rondas (5 contra 5 con compra), Duelo libre, Escalada y **Bomba** (atacas las primeras rondas y luego defiendes; tecla X para plantar o desactivar).
+- **7 mapas:** Refinería 9, Glaciar, Carmesí, Puerto Ceniza, Ruinas Solares, Estación Cero y Almacén 7.
+- **Bots con IA** en tres dificultades.
+- **Anuncios de multi-baja** en el centro de la pantalla: Doble, Triple, Cuádruple baja e Imparable, con XP extra.
+- **Coop contra IA (BETA, en pruebas):** partidas entre amigos con un anfitrión P2P. Todavía no está activado en esta versión.
 
-1. Entra en <https://console.firebase.google.com> y pulsa **Crear un proyecto**. Ponle un nombre; Google Analytics no hace falta.
-2. **Añadir app web:** en la pantalla del proyecto pulsa el icono **`</>`**, ponle un nombre y pulsa *Registrar app*. **Copia el bloque `firebaseConfig`** que aparece. Esos datos no son secretos y se pueden publicar.
-3. **Authentication › Comenzar › Método de acceso:** activa **Correo electrónico/contraseña** y también **Anónimo** (este último sirve para el botón "Entrar como invitado").
-4. **Authentication › Configuración › Dominios autorizados › Agregar dominio:** escribe `TU-USUARIO.github.io`.
-5. **Firestore Database › Crear base de datos:** elige una ubicación cercana (por ejemplo `southamerica-east1` o `us-central1`) y el **modo de producción**.
-6. **Firestore › Reglas:** borra lo que haya, pega el contenido de `firestore.rules` y pulsa **Publicar**.
-7. Abre el juego publicado y ve a **AJUSTES › Nube**. Pega el bloque `firebaseConfig` y pulsa **Conectar a la nube**. Ese paso se hace una vez por navegador.
-   - Para que valga para **todos los jugadores**, pega la configuración en `index.html`, en la línea `const FIREBASE_CONFIG = null;`, así:
-     `const FIREBASE_CONFIG = { apiKey: "...", authDomain: "...", projectId: "...", storageBucket: "...", messagingSenderId: "...", appId: "..." };`
-8. **Crea tu cuenta primero:** la primera cuenta registrada en la nube será la del **dueño** (administrador).
+| HUD en modo Bomba | Doble baja |
+|---|---|
+| ![HUD](capturas/partida/hud-bomba.png) | ![Doble baja](capturas/partida/doble-baja.png) |
 
-## Seguridad
+### Armas
+- **9 armas de fuego:** P-12 Centinela, Juez .44, VX Corsario, KR-9 Vanguardia, Halcón DMR-2, Martillo M8, Bramido LMG-7, Lanza R1 y Tormenta B50.
+- **12 cuchillos:** Táctico K1, Garra, Machete Corto, Daga de Doble Filo, Bayoneta Larga, Mariposa, Navaja Plegable, Gancho de Campo, Cazador, Dagas de Empuje, Estilete y Esqueleto. Tienen cachas con forro de color, tornillos, biseles y acanaladuras.
+- **4 tipos de guantes.**
+- Modelos low-poly con detalle; en ajustes de gráficos hay una versión ligera para equipos modestos.
+- Arsenal con una skin equipada por arma y vista 3D (F para inspeccionar).
 
-- Las contraseñas las gestiona Firebase Authentication. El juego nunca las guarda ni las incluye en el ZIP.
-- Cada perfil privado solo lo puede leer y escribir su dueño.
-- El dueño no se puede cambiar y solo él puede asignar roles.
-- **Límite del prototipo:** los créditos y las estadísticas se calculan en el navegador, así que un jugador con conocimientos podría modificarlos. Antes de un lanzamiento real conviene mover la economía a un servidor (por ejemplo, con Cloud Functions).
+![Cuchillos](capturas/cuchillos-modelos.png)
+
+### Skins y cajas
+- **113 skins** en 6 rarezas (Común, Rara, Épica, Legendaria, Mítica y Especial ★). El resumen completo, por arma y por caja, está en [SKINS.md](SKINS.md).
+- **10 cajas:** Suministro, Naturaleza, Fade, Imperial, Joyas, Guantera, Filos, Obsidiana (999 unidades), **Caja de Torneo** (5000 créditos, solo 500 unidades, skins Pro League exclusivas) y **Caja Mystic** (solo como premio).
+- Mercado entre jugadores, transferencias con comisión y skins creadas desde imagen por el dueño.
+
+| Tienda | Skins de la Caja de Torneo |
+|---|---|
+| ![Tienda](capturas/interfaz/tienda.png) | ![Pro League](capturas/cajas/caja-torneo-skins.png) |
+
+### Competitivo
+- **Rangos MMR propios:** 7 rangos con 7 estrellas cada uno, más Élite.
+- **Clasificación** con nick, rango, MMR, partidas, victorias, K/D, % a la cabeza y precisión.
+- **Premios mensuales automáticos:**
+  - Top 1: 50 Cajas Mystic. Top 2: 25. Top 3: 15.
+  - Puestos 4 a 10: 90.000 créditos (oro).
+  - Puestos 11 a 50: logro «Los mejores 50».
+  - Puestos 51 a 100: logro «Top 100» y 10 cajas.
+- **Placas animadas del Top 10** con el emblema propio **NB PRO LEAGUE**: oro, plata, bronce y colores propios del 4 al 10.
+- **Torneos 1 contra 1** (hasta 16 jugadores, cuadro eliminatorio con pases automáticos) y torneos por equipos.
+- **Trofeo PIN**, que solo otorga el creador del juego.
+- Retos diarios y semanales, 25+ insignias en forma de medalla, trofeos, clanes, chat global y lista de jugadores en línea.
+
+| Clasificación | Cuadro 1 contra 1 |
+|---|---|
+| ![Tabla MMR](capturas/clasificacion/tabla-mmr.png) | ![Cuadro](capturas/torneos/cuadro-1v1.png) |
+
+![Placas Top 10](capturas/clasificacion/placas-top10.png)
+
+### Cuentas y nube
+- Registro e inicio de sesión con correo (Firebase Auth), modo invitado y recuperación de contraseña.
+- Progreso guardado en Firestore. Sin conexión, se guarda en el navegador.
+- **Panel del dueño:** regalar o quitar créditos, precios, cajas, skins, armas, retos, modos y mapas, premios mensuales, torneos, clanes y jugadores.
+
+| Acceso | Panel del dueño |
+|---|---|
+| ![Acceso](capturas/interfaz/acceso.png) | ![Dueño](capturas/interfaz/panel-dueno.png) |
+
+---
+
+## Cómo jugar
+
+### En PC (teclado y ratón)
+| Acción | Tecla |
+|---|---|
+| Moverse | W A S D |
+| Saltar | Espacio |
+| Agacharse | C |
+| Caminar en silencio | Shift |
+| Disparar / apuntar | Clic izquierdo / clic derecho |
+| Recargar | R |
+| Armas y cuchillo | 1, 2, 3 (E = cuchillo, Q = arma anterior) |
+| Comprar | B |
+| Plantar o desactivar la bomba | X (mantener) |
+| Inspeccionar el arma | F |
+| Pausa | Esc |
+
+### En móvil y tablet (controles táctiles)
+Se activan solos en pantallas táctiles (se pueden forzar o quitar en **Ajustes › Controles táctiles**, con sensibilidad y tamaño de botones). Al pulsar ENTRAR el juego pasa a pantalla completa en horizontal.
+
+| Control | Qué hace |
+|---|---|
+| Joystick (mitad izquierda, aparece donde tocas) | Moverse; poco recorrido = caminar despacio |
+| Arrastrar en la mitad derecha | Apuntar / girar la cámara |
+| Botón dorado grande | Disparar (mantener = ráfaga; se puede arrastrar para apuntar a la vez) |
+| Botón de disparo pequeño (izquierda) | Disparar con el pulgar izquierdo |
+| MIRA | Mira telescópica (en el cuchillo: estocada) |
+| ⟳ | Recargar |
+| ↑ / ↓ | Saltar / agacharse |
+| ⇄ y cuchillo | Cambiar de arma / sacar el cuchillo |
+| X | Plantar o desactivar la bomba (mantener) |
+| Bolsa, ojo, pausa | Comprar, inspeccionar el arma, pausa |
+
+En móvil el HUD se reorganiza (radar arriba a la izquierda, munición arriba a la derecha, salud abajo al centro) para no tapar los botones.
+
+![Controles táctiles](capturas/partida/controles-tactiles.png)
+
+### Pendiente para móvil
+- Compatibilidad con mando (Gamepad API) para PC y Steam Deck.
+- Disparo automático opcional al apuntar a un enemigo.
+- Ajustar la interfaz de los menús a pantallas muy pequeñas.
+
+---
+
+## Publicar la versión web
+1. Subir `index.html` a la raíz del repositorio y activar **GitHub Pages** (rama `main`, carpeta raíz).
+2. En Firebase (proyecto `tactical-strike-3d`): activar **Authentication** (correo y anónimo), crear **Firestore** y publicar las reglas de `firestore.rules`. El chat y la lista de jugadores en línea las necesitan.
+3. Añadir el dominio de GitHub Pages en *Authentication › Settings › Authorized domains*.
+
+Las claves públicas de Firebase van en el código; la seguridad la dan las reglas de Firestore. En el repositorio no hay contraseñas.
+
+---
+
+## Lo que falta para Steam
+- **Licencias y marca:** registrar el nombre y el logo **TACTICAL STRIKES NB** y revisar los créditos CC0. No usar logos, nombres ni arte de ligas, marcas o juegos de terceros sin un permiso escrito.
+- **Empaquetado de escritorio:** envolver el juego con Electron o Tauri, integrar Steamworks (logros, amigos, nube) y preparar los instaladores para Windows, Linux y Steam Deck.
+- **Servidor de partidas:** un servidor dedicado con autoridad sobre los disparos (antitrampas), emparejamiento por MMR y regiones. Hoy las partidas son locales contra bots y el coop es P2P.
+- **Economía protegida:** mover las compras, cajas y premios a funciones de servidor (Cloud Functions) para que no se puedan manipular.
+- **Mando** (Gamepad API) y pruebas de los controles táctiles en móviles reales de gama baja.
+- **Contenido y pulido:** sonido y música propios, animaciones de personaje, más mapas, ajustes de accesibilidad y rendimiento en equipos modestos.
+- **Ficha de Steam:** cápsulas y capturas, tráiler, clasificación por edades (incluye cajas de botín: revisar la normativa de cada país) y política de privacidad.
+
+---
+
+## Créditos
+- Motor 3D: [Three.js](https://threejs.org) (MIT).
+- Fuentes: Inter y Oxanium (SIL Open Font License), incluidas en el archivo.
+- Texturas fotográficas: [Poly Haven](https://polyhaven.com) (CC0). El resto de texturas, modelos y logos están generados por código o son del autor.
