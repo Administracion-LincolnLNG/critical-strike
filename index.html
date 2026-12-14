@@ -1046,6 +1046,13 @@ html:not(.no-anim) #lobby main>section:not(.hidden) .drawer{animation-name:drawe
 html.no-anim .t-hero.k-live .th-tag{animation:none}
 @media (max-width:700px){.t-hero .th-in{max-width:100%}.t-hero b{font-size:17px}}
 </style>
+<style id="ornamentos">
+/* 14-12-2026 · marcos ornamentados (oro, gemas, alas, laurel) */
+.frm.fr-orn{border-radius:50%!important;padding:3px;background:linear-gradient(135deg,#fff1b8,#d9a53a 40%,#7a4e0a 65%,#f6d27a)!important;overflow:visible}
+.frm.fr-orn .frm-in{border-radius:50%!important}
+.frm.fr-orn::after{content:'';position:absolute;inset:-24%;background:var(--orn) center/100% 100% no-repeat;pointer-events:none;z-index:3}
+.cz-fr:has(.fr-orn){height:84px}
+</style>
 <style id="ui-simple">
 :focus-visible{outline:2px solid #ff3b3b!important;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){html:not(.force-anim) *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -1977,6 +1984,32 @@ SKINS.push(
   { id: 'jy_k_garra', crate: 'joyas', w: 'knife', km: 'garra',   name: 'Filigrana de Diamante', rarity: 'ESPECIAL', c1: '#e8d9a8', c2: '#ffffff', utex: 'filigrana', rep: 1 },
   { id: 'jy_k_tac',   crate: 'joyas', w: 'knife', km: 'tactico', name: 'Pavé Real',             rarity: 'ESPECIAL', c1: '#d8cfb8', c2: '#ffffff', utex: 'pave', rep: 1 },
   { id: 'jy_k_mach',  crate: 'joyas', w: 'knife', km: 'machete', name: 'Armadura Dorada',       rarity: 'ESPECIAL', c1: '#e2bd63', c2: '#ffffff', utex: 'armadura', rep: 1 },
+  // 14-12-2026 · Caja Corona Dorada: laca, mármol, fibra y cuero con márgenes de oro
+  { id: 'co_pistol',   crate: 'corona', w: 'pistol',   name: 'Marco Real',         rarity: 'RARA',       c1: '#121214', c2: '#e7b64a', pat: 'goldframe', base: 'lacquer', gold: 1 },
+  { id: 'co_revolver', crate: 'corona', w: 'revolver', name: 'Marco Carmesí',      rarity: 'RARA',       c1: '#6e0a10', c2: '#e7b64a', pat: 'goldframe', base: 'lacquer', gold: 1 },
+  { id: 'co_lmg',      crate: 'corona', w: 'lmg',      name: 'Fibra Real',         rarity: 'RARA',       c1: '#2a2b30', c2: '#e7b64a', pat: 'goldframe', base: 'carbon', gold: 1 },
+  { id: 'co_smg',      crate: 'corona', w: 'smg',      name: 'Filigrana Carmesí',  rarity: 'ÉPICA',      c1: '#7a0a12', c2: '#e7b64a', pat: 'goldfil', base: 'lacquer', gem: '#ff2a35', gold: 1 },
+  { id: 'co_shotgun',  crate: 'corona', w: 'shotgun',  name: 'Mármol Imperial',    rarity: 'ÉPICA',      c1: '#ecebe6', c2: '#e7b64a', c3: '#5e5a52', pat: 'goldframe', base: 'marble', gold: 1 },
+  { id: 'co_dmr',      crate: 'corona', w: 'dmr',      name: 'Mármol Imperial',    rarity: 'LEGENDARIA', c1: '#ecebe6', c2: '#e7b64a', c3: '#5e5a52', pat: 'goldfil', base: 'marble', gem: '#1c1c1c', gold: 2 },
+  { id: 'co_b50',      crate: 'corona', w: 'b50',      name: 'Escama Real',        rarity: 'LEGENDARIA', c1: '#2a2210', c2: '#e7b64a', pat: 'goldframe', utex: 'imperial', rep: 2, gold: 2 },
+  { id: 'co_rifle',    crate: 'corona', w: 'rifle',    name: 'Corona Carmesí',     rarity: 'MÍTICA',     c1: '#8a0b14', c2: '#ffd24a', pat: 'goldfil', base: 'lacquer', gem: '#ffffff', gold: 2, glow: true },
+  { id: 'co_sniper',   crate: 'corona', w: 'sniper',   name: 'Corona Negra',       rarity: 'MÍTICA',     c1: '#0b0b0c', c2: '#ffd24a', pat: 'goldfil', base: 'lacquer', gem: '#e10f1a', gold: 2 },
+  { id: 'co_k_mar',    crate: 'corona', w: 'knife', km: 'mariposa', name: 'Corona Carmesí', rarity: 'ESPECIAL', c1: '#8a0b14', c2: '#ffd24a', pat: 'goldfil', base: 'lacquer', gem: '#ffffff', gold: 2, rep: 4 },
+  { id: 'co_k_bay',    crate: 'corona', w: 'knife', km: 'bayoneta', name: 'Mármol Imperial', rarity: 'ESPECIAL', c1: '#ecebe6', c2: '#e7b64a', c3: '#5e5a52', pat: 'goldframe', base: 'marble', gold: 2, rep: 4 },
+  { id: 'co_g_tac',    crate: 'corona', w: 'gloves', gm: 'tacticos', name: 'Corona Negra', rarity: 'ESPECIAL', c1: '#151517', c2: '#e7b64a', pat: 'goldframe', base: 'leather', gold: 1, rep: 1 },
+  // 14-12-2026 · Caja Oro Quebrado: piezas rotas unidas con oro (kintsugi) y escamas de dragón con borde dorado
+  { id: 'kq_pistol',   crate: 'quebrado', w: 'pistol',   name: 'Porcelana Quebrada', rarity: 'RARA',       c1: '#f1efe9', c2: '#e7b64a', c3: '#b9b4a8', pat: 'kintsugi', base: 'marble', gold: 1 },
+  { id: 'kq_shotgun',  crate: 'quebrado', w: 'shotgun',  name: 'Cerámica Negra',     rarity: 'RARA',       c1: '#121214', c2: '#e7b64a', pat: 'kintsugi', base: 'lacquer', gold: 1 },
+  { id: 'kq_smg',      crate: 'quebrado', w: 'smg',      name: 'Obsidiana Quebrada', rarity: 'RARA',       c1: '#2a2622', c2: '#e7b64a', pat: 'kintsugi', utex: 'obsidiana', rep: 2, gold: 1 },
+  { id: 'kq_revolver', crate: 'quebrado', w: 'revolver', name: 'Mármol Rojo',        rarity: 'ÉPICA',      c1: '#8c1018', c2: '#e7b64a', c3: '#2a0406', pat: 'kintsugi', base: 'marble', gold: 1 },
+  { id: 'kq_dmr',      crate: 'quebrado', w: 'dmr',      name: 'Porcelana Quebrada', rarity: 'ÉPICA',      c1: '#f1efe9', c2: '#e7b64a', c3: '#b9b4a8', pat: 'kintsugi', base: 'marble', gold: 1 },
+  { id: 'kq_lmg',      crate: 'quebrado', w: 'lmg',      name: 'Escama de Dragón',   rarity: 'ÉPICA',      c1: '#1a1a1c', c2: '#e7b64a', c3: '#050505', pat: 'goldscale', gold: 1 },
+  { id: 'kq_rifle',    crate: 'quebrado', w: 'rifle',    name: 'Escama de Dragón',   rarity: 'LEGENDARIA', c1: '#7a0a12', c2: '#e7b64a', c3: '#1a0204', pat: 'goldscale', gold: 1 },
+  { id: 'kq_b50',      crate: 'quebrado', w: 'b50',      name: 'Obsidiana Quebrada', rarity: 'LEGENDARIA', c1: '#2a2622', c2: '#e7b64a', pat: 'kintsugi', utex: 'obsidiana', rep: 2, gold: 2 },
+  { id: 'kq_sniper',   crate: 'quebrado', w: 'sniper',   name: 'Dragón Dorado',      rarity: 'MÍTICA',     c1: '#0d0d0e', c2: '#ffd24a', c3: '#000000', pat: 'goldscale', gold: 2, glow: true },
+  { id: 'kq_k_garra',  crate: 'quebrado', w: 'knife', km: 'garra',   name: 'Dragón Dorado',      rarity: 'ESPECIAL', c1: '#0d0d0e', c2: '#ffd24a', c3: '#000000', pat: 'goldscale', gold: 2, rep: 4 },
+  { id: 'kq_k_caz',    crate: 'quebrado', w: 'knife', km: 'cazador', name: 'Porcelana Quebrada', rarity: 'ESPECIAL', c1: '#f1efe9', c2: '#e7b64a', c3: '#b9b4a8', pat: 'kintsugi', base: 'marble', gold: 2, rep: 4 },
+  { id: 'kq_g_moto',   crate: 'quebrado', w: 'gloves', gm: 'moto', name: 'Escama de Dragón', rarity: 'ESPECIAL', c1: '#7a0a12', c2: '#e7b64a', c3: '#1a0204', pat: 'goldscale', gold: 1, rep: 1 },
   // ---- Caja Obsidiana (edición limitada: 999 cajas, suministro descendente) ----
   { id: 'pl_rifle',   crate: 'torneo', w: 'rifle',   name: 'Pro League · Neón',     rarity: 'MÍTICA', c1: '#06100a', c2: '#39ff7a', c3: '#b6ff3a', pat: 'proleague', supply: 500 },
   { id: 'pl_dmr',     crate: 'torneo', w: 'dmr',     name: 'Pro League · Neón',     rarity: 'MÍTICA', c1: '#06100a', c2: '#39ff7a', c3: '#20e0b0', pat: 'proleague', supply: 500 },
@@ -2114,15 +2147,24 @@ const COSMETICS = [
   { id: 'bn_laurel',    kind: 'banner', name: 'Laurel de Guerra',   rarity: 'ÉPICA',      c1: '#ffffff', c2: '#140203', mode: 'laurelbn' },
   { id: 'bn_constel',   kind: 'banner', name: 'Constelación Roja',  rarity: 'LEGENDARIA', c1: '#ff3b44', c2: '#050506', mode: 'constel' },
   { id: 'bn_aguila',    kind: 'banner', name: 'Águila Carmesí',     rarity: 'MÍTICA',     c1: '#e10f1a', c2: '#070707', mode: 'eagle' },
+  // 14-12-2026 · colección ORNAMENTADA: oro, gemas, filigrana y animación (diseño propio)
+  { id: 'bn_corona',   kind: 'banner', name: 'Corona Dorada',      rarity: 'MÍTICA',     c1: '#ffd24a', c2: '#3a0408', mode: 'orn_crown' },
+  { id: 'bn_imperio',  kind: 'banner', name: 'Estandarte Imperial', rarity: 'LEGENDARIA', c1: '#ffd24a', c2: '#070707', mode: 'orn_deco' },
+  { id: 'bn_quebrado', kind: 'banner', name: 'Oro Quebrado',       rarity: 'LEGENDARIA', c1: '#ffd24a', c2: '#0b0b0c', mode: 'orn_kint' },
+  { id: 'bn_joyero',   kind: 'banner', name: 'Joyero Real',        rarity: 'ÉPICA',      c1: '#ffd24a', c2: '#14060a', mode: 'orn_jewel' },
+  { id: 'fr_corona',   kind: 'frame',  name: 'Corona Real',        rarity: 'MÍTICA',     c1: '#ffd24a', c2: '#e10f1a', mode: 'orn_crownf' },
+  { id: 'fr_alas',     kind: 'frame',  name: 'Alas Doradas',       rarity: 'MÍTICA',     c1: '#ffd24a', c2: '#ffffff', mode: 'orn_wingsf' },
+  { id: 'fr_laurel2',  kind: 'frame',  name: 'Laurel Imperial',    rarity: 'LEGENDARIA', c1: '#ffd24a', c2: '#e10f1a', mode: 'orn_laurelf' },
+  { id: 'fr_quebrado', kind: 'frame',  name: 'Anillo Quebrado',    rarity: 'ÉPICA',      c1: '#ffd24a', c2: '#0b0b0c', mode: 'orn_kintf' },
   // Banners de honor: NO se venden; se ganan en torneos y en la clasificación mensual
   { id: 'bn_campeon',   kind: 'banner', name: 'Campeón de Torneo',  rarity: 'ESPECIAL',   c1: '#f2b233', c2: '#0b0806', mode: 'tchamp', noshop: true },
   { id: 'bn_finalista', kind: 'banner', name: 'Finalista de Torneo', rarity: 'ESPECIAL',  c1: '#c3cad3', c2: '#08090b', mode: 'tfinal', noshop: true },
   { id: 'bn_podio',     kind: 'banner', name: 'Podio Mensual',      rarity: 'ESPECIAL',   c1: '#f2b233', c2: '#120304', mode: 'tpodium', noshop: true },
   { id: 'bn_mejores',   kind: 'banner', name: 'Los Mejores',        rarity: 'ESPECIAL',   c1: '#ff4a52', c2: '#0a0a0b', mode: 'tbest', noshop: true }
 ];
-const COSM_ANIM = { aurora: 'aur', radar: 'cz-radar', glitch: 'cz-glitch', emblem: 'cz-shine', chev: 'cz-move', tchamp: 'hbn', tfinal: 'hbn', tpodium: 'hbn', tbest: 'hbn', eagle: 'hbn', constel: 'hbn', laurelbn: 'hbn' };
+const COSM_ANIM = { aurora: 'aur', radar: 'cz-radar', glitch: 'cz-glitch', emblem: 'cz-shine', chev: 'cz-move', tchamp: 'hbn', tfinal: 'hbn', tpodium: 'hbn', tbest: 'hbn', eagle: 'hbn', constel: 'hbn', laurelbn: 'hbn', orn_crown: 'hbn', orn_deco: 'hbn', orn_kint: 'hbn', orn_jewel: 'hbn' };
 const cosmCls = c => (c && COSM_ANIM[c.mode]) || '';
-const cosmAnimated = c => !!(c && (COSM_ANIM[c.mode] || ['anim', 'scope', 'pulse', 'cmd'].includes(c.mode)));
+const cosmAnimated = c => !!(c && (COSM_ANIM[c.mode] || ['anim', 'scope', 'pulse', 'cmd'].includes(c.mode) || String(c.mode).startsWith('orn_')));
 const COSM_PRICE = { 'COMÚN': 0, 'RARA': 800, 'ÉPICA': 2000, 'LEGENDARIA': 5000, 'MÍTICA': 12000, 'ESPECIAL': 15000 };
 const allCosm = () => COSMETICS.concat((typeof DB !== 'undefined' && DB && DB.customCosm) || []);
 const cosmById = id => String(id).startsWith('top_') ? TOP_COSM.find(c => c.id === id) : allCosm().find(c => c.id === id);
@@ -2320,6 +2362,7 @@ function bannerCSS(b) {
   switch (b.mode) {
     case 'top': return topBannerURL(b.pos);
     case 'tchamp': case 'tfinal': case 'tpodium': case 'tbest': case 'eagle': case 'constel': case 'laurelbn': return honorBannerURL(b);
+    case 'orn_crown': case 'orn_deco': case 'orn_kint': case 'orn_jewel': return ornBannerURL(b);
     case 'topo': return `repeating-radial-gradient(circle at 18% 40%, ${b.c1}33 0 2px, transparent 2px 16px), repeating-radial-gradient(circle at 80% 70%, ${b.c1}22 0 2px, transparent 2px 20px), linear-gradient(135deg, ${b.c2}, #0b0f15)`;
     case 'stripes': return `repeating-linear-gradient(115deg, ${b.c1}55 0 14px, transparent 14px 34px), linear-gradient(120deg, ${b.c1}, ${b.c2} 60%, #0b0f15)`;
     case 'carbon': return `radial-gradient(circle at 85% 20%, ${b.c1}88, transparent 45%), repeating-linear-gradient(45deg, ${b.c2} 0 6px, #20262e 6px 12px)`;
@@ -2347,6 +2390,7 @@ function framed(f, inner, size = 64) {
     scope: [`repeating-conic-gradient(from var(--fa, 0deg), ${f.c2} 0 4deg, #2a2a2e 4deg 15deg)`, `0 0 0 2px ${f.c1}`, 'fr-scope'],
     cmd: [`conic-gradient(from var(--fa, 0deg), ${f.c1}, ${f.c2}, #0a0a0b, ${f.c1})`, `0 0 16px ${f.c1}99`, 'fr-cmd']
   };
+  if (String(f.mode).startsWith('orn_')) return `<div class="frm fr-orn" style="width:${size}px;height:${size}px;--orn:${ornFrameURL(f)}">${inner}</div>`;
   if (NEWF[f.mode]) { const [nb, ns, cl] = NEWF[f.mode]; return `<div class="frm ${cl}" style="width:${size}px;height:${size}px;--fbg:${nb};--fc:${f.c1};box-shadow:${ns}">${inner}</div>`; }
   const bg = f.mode === 'anim' ? `conic-gradient(from 0deg, ${f.c1}, ${f.c2}, ${f.c1})` : f.mode === 'grad' ? `linear-gradient(135deg, ${f.c1}, ${f.c2})` : f.mode === 'double' ? `${f.c2}` : f.c1;
   const sh = f.mode === 'glow' ? `0 0 16px ${f.c1}, 0 0 4px ${f.c1}` : f.mode === 'double' ? `0 0 0 3px #0b0f15, 0 0 0 5px ${f.c1}` : f.mode === 'anim' ? `0 0 18px ${f.c1}88` : 'none';
@@ -2356,6 +2400,108 @@ function cosmCard(c, extra = '') {
   const r = rarOf(c.rarity) || rarOf('COMÚN');
   const vis = c.kind === 'banner' ? `<div class="cz-bn ${cosmCls(c)}" style="background:${bannerCSS(c)}"></div>` : `<div class="cz-fr">${framed(c, '<div class="frm-in">OP</div>', 52)}</div>`;
   return `<div class="skin cz ${extra}" style="--rc:${r.color}">${vis}<div class="n">${esc(c.name)}</div><div class="wl">${c.kind === 'banner' ? 'Banner' : 'Marco'}${cosmAnimated(c) ? ' · animado' : ''}</div><div class="r" style="color:${r.color}">${c.rarity}</div></div>`;
+}
+
+/* ===== 14-12-2026 · BANNERS Y MARCOS ORNAMENTADOS (SVG animado, diseño propio) ===== */
+const ornCache = {};
+const ORN_DEFS = `<linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#fff3c4'/><stop offset='.32' stop-color='#f2c14e'/><stop offset='.58' stop-color='#9c6a10'/><stop offset='.8' stop-color='#ffe08a'/><stop offset='1' stop-color='#7a4e0a'/></linearGradient>
+<linearGradient id='gh' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#7a4e0a'/><stop offset='.3' stop-color='#ffe08a'/><stop offset='.55' stop-color='#b07a14'/><stop offset='.8' stop-color='#fff3c4'/><stop offset='1' stop-color='#8a5a0c'/></linearGradient>
+<linearGradient id='sh' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#fff' stop-opacity='0'/><stop offset='.5' stop-color='#fff' stop-opacity='.38'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></linearGradient>
+<radialGradient id='rg' cx='.5' cy='.35' r='.6'><stop offset='0' stop-color='#ffffff'/><stop offset='.3' stop-color='#ff4a52'/><stop offset='1' stop-color='#5a0006'/></radialGradient>
+<radialGradient id='wg' cx='.4' cy='.35' r='.6'><stop offset='0' stop-color='#ffffff'/><stop offset='.5' stop-color='#d8e6ff'/><stop offset='1' stop-color='#6a7890'/></radialGradient>
+<filter id='gl' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='3' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter>`;
+const ornSvg = (W, H, body, par = 'xMaxYMid slice') => `url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W} ${H}' preserveAspectRatio='${par}'><defs>${ORN_DEFS}</defs>${body}</svg>`).replace(/'/g, '%27')}')`;
+function ornRnd(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+const ornTw = (x, y, r, d, b) => `<path d='${star4(+x.toFixed(1), +y.toFixed(1), r)}' fill='#fff8dc' opacity='0'><animate attributeName='opacity' values='0;1;0' dur='${d}s' begin='${b}s' repeatCount='indefinite'/></path>`;
+const ornGem = (x, y, r, fill) => `<path d='M${x} ${y - r}L${x + r} ${y}L${x} ${y + r}L${x - r} ${y}Z' fill='url(#g)' stroke='#3a2404' stroke-width='1'/><circle cx='${x}' cy='${y}' r='${r * 0.5}' fill='${fill}'/>`;
+// voluta (adorno de esquina) en un rectángulo de 70 × 40
+const ornScroll = `<path d='M0 4C22 4 34 6 40 18C44 27 36 34 29 30C23 27 26 19 32 21M6 4C6 20 10 30 22 36M40 18C48 8 60 6 70 6' fill='none' stroke='url(#g)' stroke-width='3.2' stroke-linecap='round'/><circle cx='70' cy='6' r='3' fill='url(#g)'/>`;
+function ornFrameRect(W, H, inset = 7) {
+  const c = (tx, ty, sx, sy) => `<g transform='translate(${tx} ${ty}) scale(${sx} ${sy})'>${ornScroll}</g>`;
+  return `<rect x='${inset}' y='${inset}' width='${W - inset * 2}' height='${H - inset * 2}' rx='10' fill='none' stroke='#2a1a04' stroke-width='9'/><rect x='${inset}' y='${inset}' width='${W - inset * 2}' height='${H - inset * 2}' rx='10' fill='none' stroke='url(#g)' stroke-width='5'/>
+  <rect x='${inset + 11}' y='${inset + 11}' width='${W - inset * 2 - 22}' height='${H - inset * 2 - 22}' rx='6' fill='none' stroke='url(#g)' stroke-width='1.5' stroke-dasharray='2 5' opacity='.85'/>
+  ${c(inset + 4, inset + 4, 1, 1)}${c(W - inset - 4, inset + 4, -1, 1)}${c(inset + 4, H - inset - 4, 1, -1)}${c(W - inset - 4, H - inset - 4, -1, -1)}`;
+}
+const ornShine = (W, H, dur = 5) => `<rect x='-260' y='0' width='220' height='${H}' fill='url(#sh)' transform='skewX(-20)'><animateTransform attributeName='transform' type='translate' values='-200 0;${W + 400} 0' dur='${dur}s' repeatCount='indefinite' additive='sum'/></rect>`;
+function ornCrownPath(cx, cy, k) { // corona propia de 5 puntas con base y gemas
+  const p = (u, v) => `${(cx + u * k).toFixed(1)} ${(cy + v * k).toFixed(1)}`;
+  return `<path d='M${p(-40, 22)}L${p(-46, -18)}L${p(-24, 2)}L${p(-12, -30)}L${p(0, -2)}L${p(12, -30)}L${p(24, 2)}L${p(46, -18)}L${p(40, 22)}Z' fill='url(#g)' stroke='#3a2404' stroke-width='2'/>
+  <rect x='${cx - 42 * k}' y='${cy + 18 * k}' width='${84 * k}' height='${12 * k}' rx='${3 * k}' fill='url(#gh)' stroke='#3a2404' stroke-width='1.5'/>
+  ${[-46, -12, 12, 46].map(u => `<circle cx='${cx + u * k}' cy='${cy + (Math.abs(u) > 20 ? -20 : -32) * k}' r='${4.5 * k}' fill='url(#g)' stroke='#3a2404'/>`).join('')}
+  ${ornGem(cx, cy + 6 * k, 9 * k, 'url(#rg)')}${ornGem(cx - 24 * k, cy + 10 * k, 5.5 * k, 'url(#wg)')}${ornGem(cx + 24 * k, cy + 10 * k, 5.5 * k, 'url(#wg)')}
+  ${[-30, -15, 0, 15, 30].map(u => `<circle cx='${cx + u * k}' cy='${cy + 24 * k}' r='${2.2 * k}' fill='#fff3c4'/>`).join('')}`;
+}
+function ornLaurel(cx, cy, R, from, to, n, side) { // rama de laurel a lo largo de un arco
+  let o = ''; for (let i = 0; i < n; i++) { const t = from + (to - from) * i / (n - 1), a = t * Math.PI / 180, x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R, rot = t + (side > 0 ? 90 : -90);
+    o += `<ellipse cx='${x.toFixed(1)}' cy='${y.toFixed(1)}' rx='${(R * 0.075).toFixed(1)}' ry='${(R * 0.03).toFixed(1)}' transform='rotate(${(rot + side * 35).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})' fill='url(#g)' stroke='#3a2404' stroke-width='.8'/>`; }
+  return o;
+}
+function ornBannerURL(c) {
+  const key = 'b:' + c.id + c.mode; if (ornCache[key]) return ornCache[key];
+  const W = 1200, H = 200, R = ornRnd((c.mode.length * 7919) % 2147483646 + 11); let b = '';
+  if (c.mode === 'orn_crown') {
+    b += `<defs><radialGradient id='bg' cx='.85' cy='.5' r='.9'><stop offset='0' stop-color='#7a0a12'/><stop offset='.5' stop-color='#3a0408'/><stop offset='1' stop-color='#0d0102'/></radialGradient>
+      <pattern id='dm' width='90' height='90' patternUnits='userSpaceOnUse'><path d='M45 8C60 25 60 35 45 45C30 35 30 25 45 8ZM45 82C60 65 60 55 45 45C30 55 30 65 45 82ZM8 45C25 30 35 30 45 45C35 60 25 60 8 45ZM82 45C65 30 55 30 45 45C55 60 65 60 82 45Z' fill='none' stroke='#ffd24a' stroke-opacity='.16' stroke-width='1.6'/><circle cx='45' cy='45' r='3' fill='#ffd24a' fill-opacity='.22'/><circle cx='0' cy='0' r='2' fill='#ffd24a' fill-opacity='.2'/></pattern></defs>
+      <rect width='${W}' height='${H}' fill='url(#bg)'/><rect width='${W}' height='${H}' fill='url(#dm)'/>`;
+    b += `<g opacity='.55'>${[...Array(18)].map((_, i) => `<path d='M${W - 120} 100L${W - 120 + Math.cos(i / 18 * 6.283) * 600} ${100 + Math.sin(i / 18 * 6.283) * 600}' stroke='#ffd24a' stroke-opacity='.12' stroke-width='18'/>`).join('')}<animateTransform attributeName='transform' type='rotate' values='0 ${W - 120} 100;20 ${W - 120} 100;0 ${W - 120} 100' dur='12s' repeatCount='indefinite'/></g>`;
+    b += ornLaurel(W - 120, 104, 74, 100, 230, 11, -1) + ornLaurel(W - 120, 104, 74, 80, -50, 11, 1);
+    b += `<g filter='url(#gl)'>${ornCrownPath(W - 120, 96, 1.25)}</g>`;
+    b += `<path d='M${W - 330} 170H${W - 520}M${W - 330} 30H${W - 520}' stroke='url(#gh)' stroke-width='2'/>`;
+    for (let i = 0; i < 22; i++) b += ornTw(R() * W, 20 + R() * 160, 4 + R() * 6, 1.6 + R() * 2, R() * 3);
+    b += ornShine(W, H) + ornFrameRect(W, H);
+  } else if (c.mode === 'orn_deco') {
+    b += `<rect width='${W}' height='${H}' fill='#070707'/>`;
+    b += `<g>${[...Array(28)].map((_, i) => `<path d='M${W - 150} 100L${W - 150 + Math.cos(i / 28 * 6.283) * 700} ${100 + Math.sin(i / 28 * 6.283) * 700}' stroke='url(#gh)' stroke-opacity='${i % 2 ? .1 : .22}' stroke-width='${i % 2 ? 6 : 14}'/>`).join('')}<animateTransform attributeName='transform' type='rotate' from='0 ${W - 150} 100' to='360 ${W - 150} 100' dur='60s' repeatCount='indefinite'/></g>`;
+    for (let k = 0; k < 6; k++) b += `<circle cx='${W - 150}' cy='100' r='${36 + k * 22}' fill='none' stroke='url(#g)' stroke-width='${k ? 1.4 : 3}' opacity='${1 - k * 0.13}' stroke-dasharray='${k % 2 ? '6 6' : 'none'}'/>`;
+    for (let i = 0; i < 9; i++) b += `<path d='M${60 + i * 46} 200V${150 - i * 7}H${80 + i * 46}V200' fill='none' stroke='url(#g)' stroke-width='2' opacity='.5'/>`;
+    b += `<path d='M0 40H${W - 420}L${W - 400} 20H${W}M0 160H${W - 420}L${W - 400} 180H${W}' fill='none' stroke='url(#gh)' stroke-width='2.4'/>`;
+    b += ornLaurel(W - 150, 100, 60, 100, 250, 12, -1) + ornLaurel(W - 150, 100, 60, 80, -70, 12, 1);
+    b += `<g filter='url(#gl)'><path d='${star5(W - 150, 98, 30)}' fill='url(#g)' stroke='#3a2404' stroke-width='2'/>${ornGem(W - 150, 98, 8, 'url(#rg)')}</g>`;
+    for (let i = 0; i < 14; i++) b += ornTw(R() * W, 20 + R() * 160, 4 + R() * 5, 1.8 + R() * 2, R() * 3);
+    b += ornShine(W, H, 6) + ornFrameRect(W, H);
+  } else if (c.mode === 'orn_kint') {
+    b += `<defs><radialGradient id='bg' cx='.8' cy='.5' r='.9'><stop offset='0' stop-color='#26262a'/><stop offset='1' stop-color='#050506'/></radialGradient></defs><rect width='${W}' height='${H}' fill='url(#bg)'/>`;
+    for (let i = 0; i < 9; i++) { let x = R() * W, y = R() * H, a = R() * 6.28, d = `M${x.toFixed(0)} ${y.toFixed(0)}`; for (let k = 0; k < 14; k++) { a += (R() - 0.5) * 1.2; x += Math.cos(a) * 28; y += Math.sin(a) * 18; d += `L${x.toFixed(0)} ${y.toFixed(0)}`; }
+      b += `<path d='${d}' fill='none' stroke='#1a0f02' stroke-width='7' stroke-linejoin='round'/><path d='${d}' fill='none' stroke='url(#g)' stroke-width='4' stroke-linejoin='round' filter='url(#gl)'/>
+        <path d='${d}' fill='none' stroke='#fffbe6' stroke-width='2' stroke-dasharray='30 600' stroke-linecap='round'><animate attributeName='stroke-dashoffset' values='630;0' dur='${2.5 + R() * 2}s' repeatCount='indefinite'/></path>`; }
+    b += `<g filter='url(#gl)'><circle cx='${W - 110}' cy='100' r='52' fill='#0b0b0c' stroke='url(#g)' stroke-width='6'/><circle cx='${W - 110}' cy='100' r='40' fill='none' stroke='url(#g)' stroke-width='1.5' stroke-dasharray='3 4'/><path d='${star5(W - 110, 100, 28)}' fill='url(#g)' stroke='#3a2404' stroke-width='1.5'/></g>`;
+    b += ornShine(W, H, 7) + ornFrameRect(W, H);
+  } else { // orn_jewel
+    b += `<defs><radialGradient id='bg' cx='.8' cy='.5' r='.9'><stop offset='0' stop-color='#3a0b18'/><stop offset='1' stop-color='#0a0306'/></radialGradient>
+      <pattern id='fl' width='120' height='100' patternUnits='userSpaceOnUse'><path d='M60 10C80 10 90 30 80 45C72 56 58 50 62 40C65 33 74 36 72 42M60 10C40 10 30 30 40 45C48 56 62 50 58 40C55 33 46 36 48 42M60 90C80 90 90 70 80 55M60 90C40 90 30 70 40 55' fill='none' stroke='url(#g)' stroke-opacity='.55' stroke-width='2'/><circle cx='60' cy='50' r='4' fill='url(#g)'/></pattern></defs>
+      <rect width='${W}' height='${H}' fill='url(#bg)'/><rect width='${W}' height='${H}' fill='url(#fl)'/>`;
+    const gems = [['#ff2a35', 'url(#rg)'], ['#fff', 'url(#wg)']];
+    for (let i = 0; i < 16; i++) { const x = 40 + R() * (W - 80), y = 30 + R() * 140, r = 5 + R() * 7; b += ornGem(+x.toFixed(0), +y.toFixed(0), +r.toFixed(1), gems[i % 2][1]) + ornTw(x + r * 0.3, y - r * 0.4, r * 0.9, 1.4 + R() * 2, R() * 2); }
+    b += `<g filter='url(#gl)'>${ornGem(W - 110, 100, 40, 'url(#rg)')}</g>${ornLaurel(W - 110, 100, 64, 110, 250, 10, -1)}${ornLaurel(W - 110, 100, 64, 70, -70, 10, 1)}`;
+    b += ornShine(W, H, 5) + ornFrameRect(W, H);
+  }
+  return (ornCache[key] = ornSvg(W, H, b));
+}
+function ornFrameURL(f) {
+  const key = 'f:' + f.id + f.mode; if (ornCache[key]) return ornCache[key];
+  const C = 100, ring = `<circle cx='100' cy='100' r='73' fill='none' stroke='#2a1a04' stroke-width='12'/><circle cx='100' cy='100' r='73' fill='none' stroke='url(#g)' stroke-width='8'/><circle cx='100' cy='100' r='73' fill='none' stroke='#fff3c4' stroke-width='1.6' stroke-dasharray='1 7' stroke-linecap='round'/>`;
+  let b = '';
+  if (f.mode === 'orn_crownf') {
+    b += ring + `<circle cx='100' cy='100' r='84' fill='none' stroke='url(#g)' stroke-width='2' stroke-dasharray='3 5'/>`;
+    [45, 135, 225, 315].forEach(a => { const r = a * Math.PI / 180; b += ornGem(+(C + Math.cos(r) * 73).toFixed(1), +(C + Math.sin(r) * 73).toFixed(1), 8, 'url(#rg)'); });
+    b += `<g filter='url(#gl)'>${ornCrownPath(100, 26, 0.62)}</g>`;
+    b += `<path d='M62 176L100 162L138 176L128 190L100 182L72 190Z' fill='url(#gh)' stroke='#3a2404' stroke-width='1.5'/>${ornGem(100, 176, 7, 'url(#wg)')}`;
+    b += `<g>${ornTw(150, 40, 9, 2, 0)}${ornTw(40, 150, 7, 2.4, 1)}${ornTw(170, 130, 6, 1.8, .5)}</g>`;
+  } else if (f.mode === 'orn_wingsf') {
+    const wing = sd => { let o = ''; for (let i = 0; i < 7; i++) { const y = 62 + i * 12, len = 44 - i * 4, x0 = sd > 0 ? 168 : 32; o += `<path d='M${x0} ${y}Q${x0 + sd * len * 0.6} ${y - 14} ${x0 + sd * len} ${y - 4 - i * 2}Q${x0 + sd * len * 0.5} ${y + 6} ${x0} ${y + 8}Z' fill='url(#g)' stroke='#3a2404' stroke-width='1.2'/>`; } return `<g>${o}<animateTransform attributeName='transform' type='rotate' values='0 ${sd > 0 ? 168 : 32} 90;${sd * -6} ${sd > 0 ? 168 : 32} 90;0 ${sd > 0 ? 168 : 32} 90' dur='2.6s' repeatCount='indefinite'/></g>`; };
+    b += wing(-1) + wing(1) + ring + `<g filter='url(#gl)'>${ornGem(100, 24, 13, 'url(#wg)')}</g><path d='${star5(100, 180, 13)}' fill='url(#g)' stroke='#3a2404' stroke-width='1.5'/>`;
+    b += ornTw(100, 24, 14, 2.2, 0);
+  } else if (f.mode === 'orn_laurelf') {
+    b += ring + ornLaurel(100, 100, 86, 95, 255, 13, -1) + ornLaurel(100, 100, 86, 85, -75, 13, 1);
+    b += `<g filter='url(#gl)'><path d='${star5(100, 16, 14)}' fill='url(#g)' stroke='#3a2404' stroke-width='1.5'/></g><path d='M70 178L100 168L130 178L124 194L100 186L76 194Z' fill='#9c0812' stroke='url(#g)' stroke-width='2'/>`;
+    b += ornTw(100, 16, 16, 2.4, 0);
+  } else { // orn_kintf
+    b += `<circle cx='100' cy='100' r='75' fill='none' stroke='#0b0b0c' stroke-width='14'/><circle cx='100' cy='100' r='75' fill='none' stroke='url(#g)' stroke-width='2'/><circle cx='100' cy='100' r='86' fill='none' stroke='url(#g)' stroke-width='3'/>`;
+    const R = ornRnd(4711); for (let i = 0; i < 8; i++) { const a = R() * 6.283; let d = `M${(100 + Math.cos(a) * 68).toFixed(1)} ${(100 + Math.sin(a) * 68).toFixed(1)}`; for (let k = 1; k <= 3; k++) { const aa = a + (R() - 0.5) * 0.25, rr = 68 + k * 6; d += `L${(100 + Math.cos(aa) * rr).toFixed(1)} ${(100 + Math.sin(aa) * rr).toFixed(1)}`; } b += `<path d='${d}' fill='none' stroke='url(#g)' stroke-width='2.4' filter='url(#gl)'/>`; }
+    [0, 90, 180, 270].forEach(a => { const r = a * Math.PI / 180; b += `<circle cx='${(100 + Math.cos(r) * 86).toFixed(1)}' cy='${(100 + Math.sin(r) * 86).toFixed(1)}' r='5' fill='url(#g)' stroke='#3a2404'/>`; });
+    b += `<circle cx='100' cy='100' r='86' fill='none' stroke='#fffbe6' stroke-width='2' stroke-dasharray='24 520'><animateTransform attributeName='transform' type='rotate' from='0 100 100' to='360 100 100' dur='4s' repeatCount='indefinite'/></circle>`;
+  }
+  return (ornCache[key] = ornSvg(200, 200, b, 'xMidYMid meet'));
 }
 /* ===== ECONOMÍA =====
    Todo lo que da o cuesta créditos está aquí para que sea fácil de ajustar.
@@ -2390,10 +2536,90 @@ const CRATES = [
   { id: 'guantera', tier: 'especialista', name: 'Caja Guantera', theme: 'Solo guantes · de Rara a ★', price: 1800, c1: '#c9ced6', c2: '#121418', icon: '◈', desc: 'Solo guantes: 12 acabados para los 4 modelos (táctico, deportivo, explorador y moto), desde camuflaje hasta Escama Imperial y Armadura de Campeón ★.' },
   { id: 'filos', tier: 'especialista', name: 'Caja Filos', theme: 'Solo cuchillos · 8 modelos nuevos', price: 2200, c1: '#d8dde3', c2: '#1a1d22', icon: '✦', desc: 'Solo cuchillos: bayoneta, mariposa, navaja plegable, gancho de campo, cazador, dagas de empuje, estilete y esqueleto. De Rara a Escama Imperial ★.' },
   { id: 'misterio', tier: 'especialista', name: 'Cuchillo Misterioso Aleatorio', theme: 'Un cuchillo al azar · 10 ramas', price: 1500, c1: '#7a5cff', c2: '#0b0a14', icon: '?', desc: 'Un cuchillo al azar entre 10 modelos, uno por rama: garra, táctico, machete, daga, bayoneta, mariposa, plegable, gancho, cazador y empuje.' },
+  { id: 'corona', tier: 'premium', name: 'Caja Corona Dorada', theme: 'Laca, mármol y fibra con márgenes de oro', price: 6500, c1: '#ffd24a', c2: '#2a0306', icon: '♔', desc: 'Skins de lujo con marcos y filigrana de oro sobre laca carmesí, laca negra, mármol, fibra de carbono y escama imperial. Las míticas llevan cañón de oro pulido. Especiales: Mariposa, Bayoneta y guantes tácticos.' },
+  { id: 'quebrado', tier: 'premium', name: 'Caja Oro Quebrado', theme: 'Porcelana y obsidiana unidas con oro · escamas de dragón', price: 4800, c1: '#e7b64a', c2: '#0b0b0c', icon: '✶', desc: 'Piezas quebradas y reparadas con vetas de oro, y escamas de dragón con borde dorado. Especiales: Garra, Cazador y guantes de motorista.' },
   { id: 'torneo', tier: 'limitada', name: 'Caja de Torneo', theme: 'Serie Pro League · exclusiva · 500 cajas', price: 9000, stock: 500, c1: '#39ff7a', c2: '#06100a', icon: '★', desc: 'Exclusiva: skins MÍTICAS de la serie Pro League (neón, franjas y estrella con «PRO LEAGUE») para fusil, DMR, subfusil, escopeta, francotirador, ametralladora y cuchillo. Solo existen 500 cajas.' },
   { id: 'mystic', tier: 'premio', name: 'Caja Mystic', theme: 'Premio de la clasificación · solo míticas y ★', price: 0, reward: true, rar: ['MÍTICA', 'ESPECIAL'], c1: '#b06bff', c2: '#0d0816', icon: '✧', desc: 'No se vende: solo la ganan los 3 primeros de la clasificación mensual. Contiene objetos MÍTICOS y especiales ★ de todas las cajas.' },
   { id: 'obsidiana', tier: 'limitada', name: 'Caja Obsidiana', theme: 'Edición limitada · 999 cajas', price: 5999, stock: 999, c1: '#e2bd63', c2: '#0a0908', icon: '◆', desc: 'Escamas negras con filos de oro y diamantes. Solo existen 999 cajas y cada skin tiene suministro limitado (Común 999 → ★ 25).' }
 ];
+
+/* ===== 14-12-2026 · SKINS CON TEXTURA Y MÁRGENES DORADOS =====
+   s.base: fondo procedural si la skin no usa foto/textura ('lacquer' laca, 'marble' mármol, 'carbon' fibra, 'leather' cuero, 'brushed' cepillado).
+   s.pat: 'goldframe' paneles con marco dorado doble y remaches · 'goldfil' filigrana dorada · 'kintsugi' grietas de oro · 'goldscale' escamas con borde dorado.
+   s.gold: 1 = acentos dorados en el arma · 2 = además cañón y piezas metálicas de oro pulido. */
+function goldGrad(x, x0, y0, x1, y1) { const g = x.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#fff3c4'); g.addColorStop(0.3, '#f2c14e'); g.addColorStop(0.55, '#9c6a10'); g.addColorStop(0.78, '#ffe08a'); g.addColorStop(1, '#7a4e0a'); return g; }
+function drawGoldBase(x, s, N, R) {
+  const c1 = s.c1, c3 = s.c3 || skMix(s.c1, '#000000', 0.55);
+  switch (s.base) {
+    case 'marble': {
+      x.fillStyle = c1; x.fillRect(0, 0, N, N);
+      for (let i = 0; i < 26; i++) { const cx = R() * N, cy = R() * N, r = 20 + R() * 60; skWrap(N, (ox, oy) => { const g = x.createRadialGradient(cx + ox, cy + oy, 0, cx + ox, cy + oy, r); g.addColorStop(0, skMix(c1, c3, 0.25) + '66'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(cx + ox - r, cy + oy - r, r * 2, r * 2); }); }
+      x.lineCap = 'round'; for (let i = 0; i < 9; i++) { let px = R() * N, py = R() * N, a = R() * 6.28; const pts = [[px, py]]; for (let k = 0; k < 14; k++) { a += (R() - 0.5) * 0.9; px += Math.cos(a) * 14; py += Math.sin(a) * 14; pts.push([px, py]); }
+        [[3, 0.18], [1.2, 0.5]].forEach(([lw, al]) => skWrap(N, (ox, oy) => { x.globalAlpha = al; x.strokeStyle = c3; x.lineWidth = lw; x.beginPath(); pts.forEach(([u, v], k) => k ? x.lineTo(u + ox, v + oy) : x.moveTo(u + ox, v + oy)); x.stroke(); })); }
+      x.globalAlpha = 1; break; }
+    case 'carbon': x.fillStyle = '#0c0c0e'; x.fillRect(0, 0, N, N);
+      for (let j = 0; j < N; j += 8) for (let i = 0; i < N; i += 8) { const o = ((i + j) / 8) % 2, g = o ? x.createLinearGradient(i, j, i + 8, j) : x.createLinearGradient(i, j, i, j + 8); g.addColorStop(0, '#060607'); g.addColorStop(0.5, skMix(c1, '#2a2b30', 0.6)); g.addColorStop(1, '#060607'); x.fillStyle = g; x.fillRect(i + 0.5, j + 0.5, 7, 7); } break;
+    case 'leather': x.fillStyle = c1; x.fillRect(0, 0, N, N);
+      for (let i = 0; i < 4000; i++) { x.globalAlpha = R() * 0.12; x.fillStyle = R() < 0.5 ? '#000' : '#fff'; const r = 0.6 + R() * 1.6; x.beginPath(); x.arc(R() * N, R() * N, r, 0, 6.3); x.fill(); }
+      x.globalAlpha = 0.25; x.strokeStyle = '#000'; x.lineWidth = 0.8; for (let i = 0; i < 40; i++) { const px = R() * N, py = R() * N; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + (R() - 0.5) * 30, py + (R() - 0.5) * 30, px + (R() - 0.5) * 40, py + (R() - 0.5) * 40); x.stroke(); }
+      x.globalAlpha = 1; break;
+    case 'brushed': x.fillStyle = c1; x.fillRect(0, 0, N, N); for (let i = 0; i < 600; i++) { const y = R() * N; x.globalAlpha = 0.03 + R() * 0.08; x.strokeStyle = R() < 0.5 ? '#fff' : '#000'; x.lineWidth = 0.5 + R(); x.beginPath(); x.moveTo(0, y); x.lineTo(N, y); x.stroke(); } x.globalAlpha = 1; break;
+    default: { // laca brillante con profundidad
+      x.fillStyle = c1; x.fillRect(0, 0, N, N);
+      for (let i = 0; i < 16; i++) { const cx = R() * N, cy = R() * N, r = 30 + R() * 70, dark = R() < 0.6; skWrap(N, (ox, oy) => { const g = x.createRadialGradient(cx + ox, cy + oy, 0, cx + ox, cy + oy, r); g.addColorStop(0, dark ? 'rgba(0,0,0,.28)' : 'rgba(255,255,255,.10)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(cx + ox - r, cy + oy - r, r * 2, r * 2); }); }
+    }
+  }
+}
+// banda dorada con bisel (oscuro, oro, brillo) a lo largo de una línea
+function goldLine(x, pts, w, closed) {
+  const path = () => { x.beginPath(); pts.forEach(([u, v], k) => k ? x.lineTo(u, v) : x.moveTo(u, v)); if (closed) x.closePath(); };
+  x.lineJoin = 'round'; x.lineCap = 'round';
+  x.globalAlpha = 0.85; x.strokeStyle = '#1a0f02'; x.lineWidth = w + 2.4; path(); x.stroke();
+  x.globalAlpha = 1; let mnx = 1e9, mny = 1e9, mxx = -1e9, mxy = -1e9; pts.forEach(([u, v]) => { mnx = Math.min(mnx, u); mny = Math.min(mny, v); mxx = Math.max(mxx, u); mxy = Math.max(mxy, v); });
+  x.strokeStyle = goldGrad(x, mnx, mny - w, mnx + 1, mxy + w + (mxy - mny < 2 ? 0 : 0)); if (mxy - mny < 2) x.strokeStyle = goldGrad(x, 0, mny - w, 0, mny + w); else if (mxx - mnx < 2) x.strokeStyle = goldGrad(x, mnx - w, 0, mnx + w, 0);
+  x.lineWidth = w; path(); x.stroke();
+  x.globalAlpha = 0.55; x.strokeStyle = '#fffbe6'; x.lineWidth = Math.max(0.6, w * 0.18); path(); x.stroke(); x.globalAlpha = 1;
+}
+function goldGem(x, cx, cy, r, col) {
+  x.fillStyle = '#2a1a04'; x.beginPath(); x.moveTo(cx, cy - r - 1.5); x.lineTo(cx + r + 1.5, cy); x.lineTo(cx, cy + r + 1.5); x.lineTo(cx - r - 1.5, cy); x.closePath(); x.fill();
+  x.fillStyle = goldGrad(x, cx - r, cy - r, cx + r, cy + r); x.beginPath(); x.moveTo(cx, cy - r); x.lineTo(cx + r, cy); x.lineTo(cx, cy + r); x.lineTo(cx - r, cy); x.closePath(); x.fill();
+  if (col) { const g = x.createRadialGradient(cx - r * 0.2, cy - r * 0.2, 0, cx, cy, r * 0.6); g.addColorStop(0, '#ffffff'); g.addColorStop(0.35, col); g.addColorStop(1, skMix(col, '#000000', 0.6)); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r * 0.48, 0, 6.3); x.fill(); }
+}
+function drawGoldPattern(x, s, N, R) {
+  if (!skUpl(s) && !s.img) drawGoldBase(x, s, N, R);
+  const gem = s.gem || null;
+  if (s.pat === 'goldframe') {
+    const C = N / 2;
+    for (let k = 0; k <= 2; k++) { goldLine(x, [[0, k * C], [N, k * C]], 6); goldLine(x, [[k * C, 0], [k * C, N]], 6); }
+    for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) { const a = i * C + 13, b = j * C + 13, e = C - 26; goldLine(x, [[a, b], [a + e, b], [a + e, b + e], [a, b + e]], 1.8, true);
+      [[a, b], [a + e, b], [a + e, b + e], [a, b + e]].forEach(([u, v]) => goldGem(x, u, v, 3.2)); }
+    for (let j = 0; j <= 2; j++) for (let i = 0; i <= 2; i++) goldGem(x, i * C, j * C, 7, gem);
+  } else if (s.pat === 'goldfil') {
+    const C = N / 2;
+    const curl = (cx, cy, sx, sy) => { const P = (u, v) => [cx + u * sx, cy + v * sy], pts = [];
+      for (let t = 0; t <= 1.0001; t += 0.04) { const a = t * 5.2, r = 34 * (1 - t * 0.78); pts.push(P(10 + Math.cos(a) * r * 0.9 + t * 26, 8 + Math.sin(a) * r * 0.75)); } return pts; };
+    for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) { const cx = i * C + C / 2, cy = j * C + C / 2;
+      [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([sx, sy]) => goldLine(x, curl(cx, cy, sx, sy), 2.2));
+      goldLine(x, [[cx, cy - 46], [cx + 20, cy], [cx, cy + 46], [cx - 20, cy]], 2.2, true); goldGem(x, cx, cy, 8, gem); }
+    for (let k = 0; k <= 2; k++) { goldLine(x, [[0, k * C], [N, k * C]], 3.2); goldLine(x, [[k * C, 0], [k * C, N]], 3.2); }
+    for (let j = 0; j <= 2; j++) for (let i = 0; i <= 2; i++) goldGem(x, i * C, j * C, 5, gem);
+  } else if (s.pat === 'kintsugi') {
+    for (let i = 0; i < 11; i++) { let px = R() * N, py = R() * N, a = R() * 6.28; const pts = [[px, py]];
+      for (let k = 0; k < 12; k++) { a += (R() - 0.5) * 1.3; const L = 10 + R() * 16; px += Math.cos(a) * L; py += Math.sin(a) * L; pts.push([px, py]);
+        if (R() < 0.25) { const b = [[px, py]]; let qx = px, qy = py, ba = a + (R() < 0.5 ? 1 : -1) * (0.6 + R()); for (let m = 0; m < 3; m++) { qx += Math.cos(ba) * 10; qy += Math.sin(ba) * 10; b.push([qx, qy]); } skWrap(N, (ox, oy) => goldLine(x, b.map(([u, v]) => [u + ox, v + oy]), 1.6)); } }
+      skWrap(N, (ox, oy) => goldLine(x, pts.map(([u, v]) => [u + ox, v + oy]), 2.8)); }
+  } else if (s.pat === 'goldscale') {
+    const r = 32, c3 = s.c3 || skMix(s.c1, '#000000', 0.6);
+    for (let j = -1; j <= N / (r * 0.5) + 1; j++) for (let i = -1; i <= N / r + 1; i++) {
+      const cx = i * r + (j % 2 ? r / 2 : 0), cy = j * r * 0.5;
+      const g = x.createRadialGradient(cx, cy + r * 0.1, 1, cx, cy + r * 0.25, r * 0.62); g.addColorStop(0, skMix(s.c1, '#ffffff', 0.18)); g.addColorStop(0.7, s.c1); g.addColorStop(1, c3);
+      x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r * 0.56, 0, Math.PI); x.closePath(); x.fill();
+      x.lineCap = 'round'; x.strokeStyle = '#1a0f02'; x.lineWidth = 4.2; x.beginPath(); x.arc(cx, cy, r * 0.56, 0.05, Math.PI - 0.05); x.stroke();
+      x.strokeStyle = goldGrad(x, cx - r / 2, cy, cx + r / 2, cy + r / 2); x.lineWidth = 2.4; x.beginPath(); x.arc(cx, cy, r * 0.56, 0.05, Math.PI - 0.05); x.stroke();
+    }
+  }
+  x.globalAlpha = 1; x.lineCap = 'butt'; x.lineJoin = 'miter';
+}
 // Dibuja un estampado procedural (también se usa encima de las fotos)
 function drawPattern(x, s, N, R) {
   x.fillStyle = s.c2; x.strokeStyle = s.c2;
@@ -2504,6 +2730,8 @@ function drawPattern(x, s, N, R) {
       for (let k = 0; k < 14; k++) { x.globalAlpha = (0.35 + (k % 3) * 0.2) * (s.patAlpha || 1); x.fillStyle = k % 2 ? s.c2 : (s.c3 || s.c1); x.beginPath(); x.moveTo(0, N);
         for (let px = 0; px <= N; px += 4) x.lineTo(px, k * 20 + Math.sin(px * 0.045 + k * 1.3) * 9 + Math.sin(px * 0.13 + k) * 3); x.lineTo(N, N); x.closePath(); x.fill(); }
     } break;
+    // 14-12-2026 · estampados con textura de fondo y márgenes dorados (diseño propio)
+    case 'goldframe': case 'goldfil': case 'kintsugi': case 'goldscale': drawGoldPattern(x, s, N, R); break;
     case 'circuit': x.globalAlpha = s.patAlpha || 1; x.lineWidth = 2; for (let i = 0; i < 46; i++) { let px = (R() * 16 | 0) * 16, py = (R() * 16 | 0) * 16; x.beginPath(); x.moveTo(px, py); for (let k = 0; k < 4; k++) { if (R() < .5) px += (R() < .5 ? -1 : 1) * 32; else py += (R() < .5 ? -1 : 1) * 32; x.lineTo(px, py); } x.stroke(); x.beginPath(); x.arc(px, py, 3.5, 0, 7); x.fill(); } break;
   }
   x.globalAlpha = 1;
@@ -2514,6 +2742,7 @@ function skMix(a, b, t) { const h = c => { c = String(c || '#000').replace('#', 
 // Dibuja algo 9 veces desplazado para que la textura se repita sin costuras
 function skWrap(N, fn) { for (let oy = -N; oy <= N; oy += N) for (let ox = -N; ox <= N; ox += N) fn(ox, oy); }
 // 14-12-2026 · capa de acabado común a todas las skins: variación suave de la pintura, grano fino y vetas de pulido
+const GOLD_PATS = ['goldframe', 'goldfil', 'kintsugi', 'goldscale'];
 function skinFinish(x, s, N, R) {
   if (s.id === 'base') return;
   x.globalCompositeOperation = 'source-over';
@@ -2543,7 +2772,7 @@ const skinCanvasCache = {};
 let skinRefreshT = null;
 function skinCanvas(s) {
   if (skinCanvasCache[s.id]) return skinCanvasCache[s.id];
-  const N = s.pat === 'proleague' ? 1024 : 256, SS = s.pat === 'proleague' ? 1 : 1.5, c = document.createElement('canvas'); c.width = c.height = Math.round(N * SS); const x = c.getContext('2d'); x.scale(SS, SS);
+  const N = s.pat === 'proleague' ? 1024 : 256, SS = s.pat === 'proleague' ? 1 : GOLD_PATS.includes(s.pat) ? 3 : 1.5, c = document.createElement('canvas'); c.width = c.height = Math.round(N * SS); const x = c.getContext('2d'); x.scale(SS, SS);
   const U = skUpl(s);
   paintSkin(x, s, N, U ? uplImgs[U] || null : null);
   if (U && !uplImgs[U]) loadUpl(U).then(im => {
@@ -2562,7 +2791,7 @@ function skinCanvas(s) {
 }
 const skinTexCache = {};
 function skinTexture(s) {
-  if (!skinTexCache[s.id]) { const t = new THREE.CanvasTexture(skinCanvas(s)); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; const rp = skUpl(s) ? (s.rep || 1) : ['fade', 'fade3', 'tiedye', 'acid2', 'topo', 'waves'].includes(s.pat) ? 1.6 : s.pat === 'proleague' ? 3 : 4; t.repeat.set(rp, rp); t.anisotropy = s.pat === 'proleague' ? Math.min(16, renderer.capabilities.getMaxAnisotropy()) : 4; skinTexCache[s.id] = t; }
+  if (!skinTexCache[s.id]) { const t = new THREE.CanvasTexture(skinCanvas(s)); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; const rp = s.rep ? s.rep : GOLD_PATS.includes(s.pat) ? 2 : skUpl(s) ? 1 : ['fade', 'fade3', 'tiedye', 'acid2', 'topo', 'waves'].includes(s.pat) ? 1.6 : s.pat === 'proleague' ? 3 : 4; t.repeat.set(rp, rp); t.anisotropy = s.pat === 'proleague' ? Math.min(16, renderer.capabilities.getMaxAnisotropy()) : 4; skinTexCache[s.id] = t; }
   return skinTexCache[s.id];
 }
 const skinURLCache = {};
@@ -3115,6 +3344,11 @@ function gunMaterials(sk, simple) {
   const glow = sk.glow && !simple;
   const M = gunMaterialsRaw(sk, simple, glow);
   M.skinC1 = sk.c1;
+  if (sk.gold) { // acabado de lujo: laca con barniz grueso y piezas de oro pulido
+    M.skin.roughness = 0.26; M.skin.metalness = 0.45; M.skin.clearcoat = simple ? 0 : 1; M.skin.clearcoatRoughness = 0.05; M.skin.envMapIntensity = 1.35;
+    const gold = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(0xe7b64a).convertSRGBToLinear(), roughness: 0.18, metalness: 1, clearcoat: simple ? 0 : 0.6, clearcoatRoughness: 0.08, envMapIntensity: 1.8 });
+    M.accent = gold; if (sk.gold >= 2) M.metal = gold;
+  }
   return M;
 }
 function gunMaterialsRaw(sk, simple, glow) {

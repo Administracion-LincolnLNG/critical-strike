@@ -26,3 +26,12 @@ Respaldo previo: `index.respaldo-2026-12-14-pre-simple.html`. Capturas: `captura
 ## Sección DUEÑO (interfaz simple)
 - Funciona igual; solo se quitaron los duplicados: las 3 cifras de la cabecera (ya están en Resumen) y los botones de acceso rápido (ya están en el menú lateral).
 - La pestaña ♛ DUEÑO ahora sigue el estilo del resto del menú. En la interfaz Detallada se ve como antes.
+
+## Cajas doradas, banners y marcos ornamentados (noche)
+Respaldo previo: `index.respaldo-2026-12-14-pre-oro.html`.
+- **Caja Corona Dorada** (Premium, 6.500): 12 objetos. Marcos y filigrana de oro sobre laca carmesí, laca negra, mármol, fibra de carbono y Escama Imperial. Especiales: Mariposa, Bayoneta y guantes tácticos.
+- **Caja Oro Quebrado** (Premium, 4.800): 12 objetos. Porcelana, cerámica, mármol rojo y obsidiana unidas con vetas de oro, y escamas de dragón con borde dorado. Especiales: Garra, Cazador y guantes de motorista.
+- Las skins doradas tienen 3× resolución, barniz grueso y acentos de oro en el arma; las MÍTICAS y ESPECIALES llevan cañón y piezas metálicas de oro pulido.
+- Estampados nuevos reutilizables (campo `pat`): `goldframe`, `goldfil`, `kintsugi`, `goldscale`; fondos (`base`): `lacquer`, `marble`, `carbon`, `leather`, `brushed`.
+- 4 banners animados: Corona Dorada (Mítica), Estandarte Imperial y Oro Quebrado (Legendarias), Joyero Real (Épica). Marco de oro con volutas, gemas que brillan, destello que recorre el banner.
+- 4 marcos animados: Corona Real y Alas Doradas (Míticas), Laurel Imperial (Legendaria), Anillo Quebrado (Épica).
