@@ -999,6 +999,31 @@ html.th-red #mk .mk-fl{background:radial-gradient(ellipse at center,rgba(255,120
 html:not(.no-anim) #lobby main>section:not(.hidden) .drawer{animation-name:drawerIn}
 @keyframes drawerIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
 .lad-tbl-wrap{overflow-x:auto}.lad-row{min-width:860px}
+
+/* 12-12-2026 · banners de honor, cabeceras de torneo y salón de los mejores */
+.hbn{background-size:auto 100%!important;background-position:right center!important;background-repeat:no-repeat!important;background-color:#0a0a0b!important}
+#plate.hbn{background-size:100% 100%,auto 100%!important;background-position:0 0,right center!important}
+.pcx.hbn::before{background-size:auto 100%!important;background-position:right center!important;background-repeat:no-repeat!important;background-color:#0a0a0b}
+.cz-shop.honor .cz{box-shadow:0 0 0 1px rgba(242,178,51,.45),0 0 18px rgba(242,178,51,.12)}
+.honor-how{color:#f2c45a!important;font-size:11px}
+.t-hero{position:relative;height:96px;border-radius:12px;margin:0 0 12px;overflow:hidden;background-size:cover;background-position:right center;background-repeat:no-repeat;border:1px solid rgba(255,255,255,.1)}
+.t-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,6,.85),rgba(5,5,6,.35) 55%,transparent);pointer-events:none}
+.t-hero .th-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 18px;max-width:62%}
+.t-hero .th-tag{align-self:flex-start;font-family:Oxanium;font-weight:800;font-size:10px;letter-spacing:.18em;padding:2px 8px;border-radius:3px;background:var(--red,#e10f1a);color:#fff}
+.t-hero.k-done .th-tag{background:linear-gradient(90deg,#f2b233,#a8700e);color:#140c02}
+.t-hero.k-live .th-tag{animation:thLive 1.2s ease-in-out infinite}
+@keyframes thLive{50%{box-shadow:0 0 14px rgba(225,15,26,.9)}}
+.t-hero b{font-family:Oxanium;font-weight:800;font-size:22px;color:#fff;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 0 #000}
+.t-hero small{font-size:11px;color:#d7d7d7;letter-spacing:.08em}
+.t-hero .th-champ{font-family:Oxanium;font-weight:700;color:#f7d26a;font-size:13px}.t-hero .th-champ i{color:#c9ced6;font-style:normal;font-weight:500}
+.lad-hero{height:118px;margin:10px 0 4px}
+.lad-hero .th-in{max-width:72%}
+.lh-pod{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+.lh-p{display:flex;align-items:center;gap:7px;padding:4px 10px 4px 6px;border-radius:9px;background:rgba(0,0,0,.45);border:1px solid var(--mc)}
+.lh-p span{display:flex;flex-direction:column;line-height:1.1}.lh-p em{font-style:normal;font-size:9px;letter-spacing:.16em;color:var(--mc);font-weight:800}
+.lh-p b{font-size:13px!important;text-transform:none!important;text-shadow:none!important;cursor:pointer}.lh-p small{font-size:10px!important}
+html.no-anim .t-hero.k-live .th-tag{animation:none}
+@media (max-width:700px){.t-hero .th-in{max-width:100%}.t-hero b{font-size:17px}}
 </style>
 </head>
 <body>
@@ -1126,6 +1151,7 @@ html:not(.no-anim) #lobby main>section:not(.hidden) .drawer{animation-name:drawe
       <div class="drawer panel lad">
         <h2 style="display:flex;align-items:center;gap:12px"><span id="lad-emb"></span>CLASIFICACIÓN <em>/</em> NB PRO LEAGUE</h2>
         <div class="sub" id="lad-sub">Tabla del servidor por MMR. Al terminar cada mes se reparten los premios al top 100.</div>
+        <div id="lad-hero"></div>
         <div class="lad-prizes" id="lad-prizes"></div>
         <div class="lad-me" id="lad-me"></div>
         <div class="lad-tbl-wrap"><div class="lad-row lad-h"><span>#</span><span>Jugador</span><span>Rango</span><span>MMR</span><span>Partidas</span><span>Victorias</span><span>K/D</span><span>% Cabeza</span><span>Precisión</span><span>Premio</span></div><div id="lad-body"></div></div>
@@ -2003,9 +2029,18 @@ const COSMETICS = [
   { id: 'fr_latido',   kind: 'frame',  name: 'Latido Rojo',      rarity: 'ÉPICA',      c1: '#e10f1a', c2: '#e10f1a', mode: 'pulse' },
   { id: 'fr_filo',     kind: 'frame',  name: 'Doble Filo',       rarity: 'LEGENDARIA', c1: '#e10f1a', c2: '#ffffff', mode: 'blade' },
   { id: 'fr_visor',    kind: 'frame',  name: 'Visor',            rarity: 'LEGENDARIA', c1: '#e10f1a', c2: '#ffffff', mode: 'scope' },
-  { id: 'fr_comando',  kind: 'frame',  name: 'Comandante',       rarity: 'MÍTICA',     c1: '#e10f1a', c2: '#ffffff', mode: 'cmd' }
+  { id: 'fr_comando',  kind: 'frame',  name: 'Comandante',       rarity: 'MÍTICA',     c1: '#e10f1a', c2: '#ffffff', mode: 'cmd' },
+  // 12-12-2026 · banners PRO con estrellas y águilas laureadas (animados, diseño propio)
+  { id: 'bn_laurel',    kind: 'banner', name: 'Laurel de Guerra',   rarity: 'ÉPICA',      c1: '#ffffff', c2: '#140203', mode: 'laurelbn' },
+  { id: 'bn_constel',   kind: 'banner', name: 'Constelación Roja',  rarity: 'LEGENDARIA', c1: '#ff3b44', c2: '#050506', mode: 'constel' },
+  { id: 'bn_aguila',    kind: 'banner', name: 'Águila Carmesí',     rarity: 'MÍTICA',     c1: '#e10f1a', c2: '#070707', mode: 'eagle' },
+  // Banners de honor: NO se venden; se ganan en torneos y en la clasificación mensual
+  { id: 'bn_campeon',   kind: 'banner', name: 'Campeón de Torneo',  rarity: 'ESPECIAL',   c1: '#f2b233', c2: '#0b0806', mode: 'tchamp', noshop: true },
+  { id: 'bn_finalista', kind: 'banner', name: 'Finalista de Torneo', rarity: 'ESPECIAL',  c1: '#c3cad3', c2: '#08090b', mode: 'tfinal', noshop: true },
+  { id: 'bn_podio',     kind: 'banner', name: 'Podio Mensual',      rarity: 'ESPECIAL',   c1: '#f2b233', c2: '#120304', mode: 'tpodium', noshop: true },
+  { id: 'bn_mejores',   kind: 'banner', name: 'Los Mejores',        rarity: 'ESPECIAL',   c1: '#ff4a52', c2: '#0a0a0b', mode: 'tbest', noshop: true }
 ];
-const COSM_ANIM = { aurora: 'aur', radar: 'cz-radar', glitch: 'cz-glitch', emblem: 'cz-shine', chev: 'cz-move' };
+const COSM_ANIM = { aurora: 'aur', radar: 'cz-radar', glitch: 'cz-glitch', emblem: 'cz-shine', chev: 'cz-move', tchamp: 'hbn', tfinal: 'hbn', tpodium: 'hbn', tbest: 'hbn', eagle: 'hbn', constel: 'hbn', laurelbn: 'hbn' };
 const cosmCls = c => (c && COSM_ANIM[c.mode]) || '';
 const cosmAnimated = c => !!(c && (COSM_ANIM[c.mode] || ['anim', 'scope', 'pulse', 'cmd'].includes(c.mode)));
 const COSM_PRICE = { 'COMÚN': 0, 'RARA': 800, 'ÉPICA': 2000, 'LEGENDARIA': 5000, 'MÍTICA': 12000, 'ESPECIAL': 15000 };
@@ -2059,6 +2094,8 @@ function closeSeason(id) {
     if (t.crates > 0 && crateById(t.crateId)) grant(p.key, { crates: t.crates, crateId: t.crateId });
     if (t.coins > 0) grant(p.key, { coins: t.coins });
     if (t.badge && badgeById(t.badge)) grant(p.key, { badge: t.badge });
+    if (pos === 1) grant(p.key, { badge: 'aguila_suprema' });
+    if (pos <= 50) grant(p.key, { cosm: pos <= 3 ? 'bn_podio' : 'bn_mejores' });
     if (t.rnd > 0 && buyable.length) { const bag = {}; for (let n = 0; n < t.rnd; n++) { const c = buyable[Math.random() * buyable.length | 0]; bag[c.id] = (bag[c.id] || 0) + 1; } Object.entries(bag).forEach(([cid, q]) => grant(p.key, { crates: q, crateId: cid })); }
     rows.push([pos, p.user, p.mmr, prizeText(t)]);
   });
@@ -2156,6 +2193,7 @@ function renderLadder() {
   const C = seasonCfg(), now = new Date(), end = new Date(now.getFullYear(), now.getMonth() + 1, 1), days = Math.ceil((end - now) / 864e5);
   if (!$('lad-emb').innerHTML) $('lad-emb').innerHTML = leagueEmblemSVG(54);
   $('lad-sub').textContent = `Temporada de ${monthName(monthId())} · los premios se reparten en ${days} ${days === 1 ? 'día' : 'días'} según el MMR. Los 10 primeros lucen un banner animado exclusivo mientras mantengan el puesto.`;
+  if ($('lad-hero')) $('lad-hero').innerHTML = ladderHero(list);
   $('lad-prizes').innerHTML = C.map(t => `<div class="lp ${t.to <= 3 ? 'pod' : ''}"><b>${t.from === t.to ? 'Top ' + t.from : t.from + '–' + t.to}</b><span>${esc(prizeText(t))}</span></div>`).join('');
   const kd = s => (s.deaths ? s.kills / s.deaths : s.kills).toFixed(2), pc = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
   const hum = {}; list.filter(p => !p.bot).forEach((p, i) => hum[p.key] = i + 1); // los premios se reparten por puesto entre personas
@@ -2201,6 +2239,7 @@ function bannerCSS(b) {
   b = b || COSMETICS[0];
   switch (b.mode) {
     case 'top': return topBannerURL(b.pos);
+    case 'tchamp': case 'tfinal': case 'tpodium': case 'tbest': case 'eagle': case 'constel': case 'laurelbn': return honorBannerURL(b);
     case 'topo': return `repeating-radial-gradient(circle at 18% 40%, ${b.c1}33 0 2px, transparent 2px 16px), repeating-radial-gradient(circle at 80% 70%, ${b.c1}22 0 2px, transparent 2px 20px), linear-gradient(135deg, ${b.c2}, #0b0f15)`;
     case 'stripes': return `repeating-linear-gradient(115deg, ${b.c1}55 0 14px, transparent 14px 34px), linear-gradient(120deg, ${b.c1}, ${b.c2} 60%, #0b0f15)`;
     case 'carbon': return `radial-gradient(circle at 85% 20%, ${b.c1}88, transparent 45%), repeating-linear-gradient(45deg, ${b.c2} 0 6px, #20262e 6px 12px)`;
@@ -3885,7 +3924,7 @@ function texGrid(c1, c2, size = 512, cells = 8, line = 'rgba(0,0,0,.25)') {
   x.fillStyle = c1; x.fillRect(0, 0, size, size);
   const s = size / cells;
   for (let i = 0; i < cells; i++) for (let j = 0; j < cells; j++) {
-    x.fillStyle = (i + j) % 2 ? c1 : c2; x.fillRect(i * s, j * s, s, s);
+    x.fillStyle = R() < 0.3 ? c2 : c1; x.fillRect(i * s, j * s, s, s);                       // losas con variación suave (no tablero de ajedrez)
     x.fillStyle = `rgba(0,0,0,${R() * 0.07})`; x.fillRect(i * s, j * s, s, s);
   }
   for (let i = 0; i < 4500; i++) { const v = R(); x.fillStyle = v < 0.5 ? `rgba(255,255,255,${v * 0.07})` : `rgba(0,0,0,${(v - 0.5) * 0.18})`; x.fillRect(R() * size, R() * size, 1 + R() * 2, 1 + R() * 2); }
@@ -4070,6 +4109,340 @@ const MAP_DECO = {
     for (let i = 0; i < 10; i++) c.decal('stain', rand(-36, 36), rand(-30, 30), rand(2, 4), rand(2, 4), rand(0, 6));
   }
 };
+/* ---------------- DETALLE DE MAPAS (v14) ----------------
+   Capa visual sobre la geometría jugable: las cajas de colisión, los puntos A/B y las zonas de aparición no cambian.
+   Muros con zócalo, pilastras, remate y bordes rotos; cajas y contenedores con marcos y nervios; suelo con relieve y manchas;
+   accesorios propios (barriles, palés, sacos, vallas, camioneta, carretilla, focos); siluetas de fondo más allá de los muros.
+   Todo es geometría y texturas generadas por código (diseño propio, sin recursos de otros juegos). */
+const MAP_STYLE = {
+  refineria: { crate: 'metal', sky: 'industrial', rubble: 0x4a4440, broken: true, wire: true },
+  glaciar: { crate: 'case', sky: 'peaks', rubble: 0xe8eef4, broken: false, wire: false },
+  carmesi: { crate: 'metal', sky: 'city', rubble: 0x2a2626, broken: true, wire: true },
+  puerto: { crate: 'wood', sky: 'harbor', rubble: 0x5a5650, broken: false, wire: true },
+  ruinas: { crate: 'stone', sky: 'dunes', rubble: 0xb89a70, broken: true, wire: false },
+  metro: { crate: 'metal', sky: null, rubble: 0x3a3a3a, broken: false, wire: false, indoor: true },
+  almacen: { crate: 'wood', sky: 'industrial', rubble: 0x5a5650, broken: false, wire: true }
+};
+const keepTex = t => { t.userData = { keep: true }; return t; };
+const DRESS_TEX = {};
+function dressTex(kind) {
+  if (DRESS_TEX[kind]) return DRESS_TEX[kind];
+  const N = 256, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'), R = seeded('dress' + kind);
+  if (kind === 'wood') {
+    for (let y = 0; y < N; y += 32) { const v = 120 + R() * 40; x.fillStyle = `rgb(${v + 40},${v},${v * 0.6})`; x.fillRect(0, y, N, 32);
+      x.strokeStyle = 'rgba(60,35,15,.35)'; x.lineWidth = 1; for (let k = 0; k < 6; k++) { x.beginPath(); x.moveTo(0, y + 4 + R() * 24); x.bezierCurveTo(N * 0.3, y + R() * 32, N * 0.7, y + R() * 32, N, y + 4 + R() * 24); x.stroke(); }
+      x.fillStyle = 'rgba(30,18,8,.7)'; x.fillRect(0, y, N, 2); [20, N - 24].forEach(px => { x.beginPath(); x.arc(px, y + 16, 2.2, 0, 7); x.fill(); }); }
+  } else if (kind === 'grime') {
+    x.fillStyle = '#8a8a8a'; x.fillRect(0, 0, N, N);
+    for (let i = 0; i < 3000; i++) { const v = R(); x.fillStyle = v < 0.5 ? `rgba(255,255,255,${v * 0.1})` : `rgba(0,0,0,${(v - 0.5) * 0.25})`; x.fillRect(R() * N, R() * N, 1 + R() * 3, 1 + R() * 3); }
+    x.filter = 'blur(10px)'; for (let i = 0; i < 14; i++) { x.fillStyle = `rgba(0,0,0,${0.08 + R() * 0.12})`; x.beginPath(); x.ellipse(R() * N, N * (0.6 + R() * 0.4), 20 + R() * 40, 30 + R() * 60, 0, 0, 7); x.fill(); } x.filter = 'none';
+    const g = x.createLinearGradient(0, 0, 0, N); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.75, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.35)'); x.fillStyle = g; x.fillRect(0, 0, N, N);
+  } else if (kind === 'fence') {
+    x.clearRect(0, 0, N, N); x.strokeStyle = 'rgba(200,200,205,.95)'; x.lineWidth = 2.2;
+    for (let i = -N; i < N * 2; i += 22) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + N, N); x.stroke(); x.beginPath(); x.moveTo(i, N); x.lineTo(i + N, 0); x.stroke(); }
+  } else if (kind === 'sandbag') {
+    x.fillStyle = '#8f8064'; x.fillRect(0, 0, N, N);
+    for (let i = 0; i < 2500; i++) { x.fillStyle = `rgba(${R() < 0.5 ? '255,255,255' : '0,0,0'},${R() * 0.12})`; x.fillRect(R() * N, R() * N, 2, 1); }
+    x.strokeStyle = 'rgba(40,32,20,.45)'; x.lineWidth = 2; for (let y = 6; y < N; y += 12) { x.beginPath(); x.moveTo(0, y); x.lineTo(N, y); x.stroke(); }
+  } else if (kind === 'windows') {
+    x.fillStyle = '#000'; x.fillRect(0, 0, N, N);
+    for (let r = 0; r < 16; r++) for (let q = 0; q < 8; q++) { if (R() < 0.62) continue; const lit = R(); x.fillStyle = lit < 0.25 ? '#ff2a2a' : lit < 0.8 ? '#ffe6c8' : '#a8c8ff'; x.globalAlpha = 0.45 + R() * 0.55; x.fillRect(q * 32 + 6, r * 16 + 4, 20, 8); }
+    x.globalAlpha = 1;
+  } else if (kind === 'glow') {
+    const g = x.createRadialGradient(N / 2, N / 2, 0, N / 2, N / 2, N / 2); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.25, 'rgba(255,255,255,.45)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, N, N);
+  } else if (kind === 'beam') {
+    const g = x.createLinearGradient(0, 0, 0, N); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, N, N);
+    const h = x.createLinearGradient(0, 0, N, 0); h.addColorStop(0, 'rgba(0,0,0,1)'); h.addColorStop(0.5, 'rgba(0,0,0,0)'); h.addColorStop(1, 'rgba(0,0,0,1)');
+    x.globalCompositeOperation = 'destination-out'; x.fillStyle = h; x.fillRect(0, 0, N, N); x.globalCompositeOperation = 'source-over';
+  } else if (kind === 'stencil') {
+    x.clearRect(0, 0, N, N); x.fillStyle = '#ffffff'; x.font = 'bold 120px Oxanium, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('NB', N / 2, N / 2 + 6);
+    x.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 600; i++) { x.globalAlpha = R() * 0.7; x.beginPath(); x.arc(R() * N, R() * N, 1 + R() * 4, 0, 7); x.fill(); } x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+  }
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
+  return (DRESS_TEX[kind] = keepTex(t));
+}
+// Losa con esquinas redondeadas (sin aristas de cubo perfecto). Base en y=0. UV en metros/3 como el resto del mapa.
+function slabGeo(w, h, d, r = 0.08, seg = 2) {
+  r = Math.max(0.005, Math.min(r, w / 2 - 0.005, d / 2 - 0.005));
+  const s = new THREE.Shape(), x0 = -w / 2, y0 = -d / 2;
+  s.moveTo(x0 + r, y0); s.lineTo(x0 + w - r, y0); s.quadraticCurveTo(x0 + w, y0, x0 + w, y0 + r); s.lineTo(x0 + w, y0 + d - r); s.quadraticCurveTo(x0 + w, y0 + d, x0 + w - r, y0 + d);
+  s.lineTo(x0 + r, y0 + d); s.quadraticCurveTo(x0, y0 + d, x0, y0 + d - r); s.lineTo(x0, y0 + r); s.quadraticCurveTo(x0, y0, x0 + r, y0);
+  const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false, curveSegments: seg });
+  g.rotateX(-Math.PI / 2);
+  const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 3, uv.getY(i) / 3);
+  return g;
+}
+function dressMap(key, th, c, boxes, outer) {
+  const st = MAP_STYLE[key] || MAP_STYLE.refineria, R = seeded('map-' + key), rr = (a, b) => a + R() * (b - a);
+  const low = P.settings.quality === 'baja', ACC = THEME_ACC();
+  const M = {
+    trim: new THREE.MeshStandardMaterial({ color: 0x1c1c1f, roughness: 0.55, metalness: 0.6, map: metalTex }),
+    conc: new THREE.MeshStandardMaterial({ color: 0x9a9690, roughness: 0.95, map: dressTex('grime') }),
+    concDark: new THREE.MeshStandardMaterial({ color: 0x55524e, roughness: 0.95, map: dressTex('grime') }),
+    wood: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, map: dressTex('wood') }),
+    woodDark: new THREE.MeshStandardMaterial({ color: 0x8a6a4a, roughness: 0.9, map: dressTex('wood') }),
+    red: new THREE.MeshStandardMaterial({ color: ACC, roughness: 0.45, metalness: 0.25 }),
+    white: new THREE.MeshStandardMaterial({ color: 0xe9e9e9, roughness: 0.55, metalness: 0.1 }),
+    black: new THREE.MeshStandardMaterial({ color: 0x0d0d0f, roughness: 0.6, metalness: 0.3 }),
+    rubber: new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.95 }),
+    glass: new THREE.MeshStandardMaterial({ color: 0x0a0d12, roughness: 0.08, metalness: 0.9 }),
+    sand: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, map: dressTex('sandbag') }),
+    rubble: new THREE.MeshStandardMaterial({ color: st.rubble, roughness: 1, flatShading: true }),
+    lampW: new THREE.MeshBasicMaterial({ color: 0xfff6ea, toneMapped: false }),
+    lampR: new THREE.MeshBasicMaterial({ color: 0xff1414, toneMapped: false }),
+    fence: new THREE.MeshStandardMaterial({ map: dressTex('fence'), transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, roughness: 0.4, metalness: 0.8, color: 0xbfc2c6 }),
+    stencil: new THREE.MeshBasicMaterial({ map: dressTex('stencil'), transparent: true, depthWrite: false, color: 0xffffff, opacity: 0.75, polygonOffset: true, polygonOffsetFactor: -2 }),
+    beam: new THREE.MeshBasicMaterial({ map: dressTex('beam'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.16, side: THREE.DoubleSide, color: 0xfff1dc, fog: false }),
+    glowR: new THREE.MeshBasicMaterial({ map: dressTex('glow'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xff2020, opacity: 0.9, fog: false }),
+    glowW: new THREE.MeshBasicMaterial({ map: dressTex('glow'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xfff0dc, opacity: 0.55, fog: false })
+  };
+  if (key === 'glaciar') { M.conc.color.set(0xd8dde2); M.concDark.color.set(0x8a929a); M.rubble.color.set(0xf4f7fa); }
+  if (key === 'ruinas') { M.conc.color.set(0xd8c0a0); M.concDark.color.set(0x9a7a58); }
+  M.cap = key === 'glaciar' ? new THREE.MeshStandardMaterial({ color: 0xf6f9fc, roughness: 0.9 }) : key === 'carmesi' || key === 'metro' ? M.trim : M.conc;
+  const P_ = c.prop, add = (g, m, x, y, z, rot, noSh) => P_(g, m, x, y, z, rot, null, noSh);
+  const box = (w, h, d, m, x, y, z, ry = 0, noSh) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z, ry ? [0, ry, 0] : null, noSh);
+  const slab = (w, h, d, m, x, y, z, r, ry = 0) => add(slabGeo(w, h, d, r), m, x, y, z, ry ? [0, ry, 0] : null);
+  const cyl = (r1, r2, h, m, x, y, z, seg = 14, rot) => add(new THREE.CylinderGeometry(r1, r2, h, seg), m, x, y, z, rot);
+  // obstáculo invisible extra (accesorios sólidos)
+  const solid = (x, z, w, d, h) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M.trim); m.position.set(x, h / 2, z); m.visible = false; m.updateMatrixWorld(); c.group.add(m);
+    c.obstacles.push(new THREE.Box3().setFromObject(m)); c.obstacleMeshes.push(m); };
+  const hide = m => { if (m) m.visible = false; };
+
+  /* ---- 1. Volúmenes jugables con detalle ---- */
+  const isCont = k => key === 'puerto' && /^c[123]$/.test(k);
+  boxes.forEach(b => {
+    const { x, z, w, d, h, k, y0, mesh } = b, big = Math.max(w, d), small = Math.min(w, d), along = w >= d;
+    const mat = c.mkMat(k);
+    if (isCont(k)) {                                        // contenedor marítimo: nervios, esquineros, barras de puerta
+      const L = big, ribs = Math.floor(L / 0.32), y = y0 + h / 2;
+      for (let i = 1; i < ribs; i++) { const t = -L / 2 + i * L / ribs; [-1, 1].forEach(s => box(along ? 0.1 : 0.05, h - 0.22, along ? 0.05 : 0.1, mat, x + (along ? t : s * (small / 2 + 0.015)), y, z + (along ? s * (small / 2 + 0.015) : t), 0, true)); }
+      [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(([sx, sz]) => box(0.16, h + 0.02, 0.16, M.trim, x + sx * (w / 2 - 0.06), y, z + sz * (d / 2 - 0.06)));
+      [y0 + 0.06, y0 + h - 0.06].forEach(yy => { box(w + 0.03, 0.12, 0.12, M.trim, x, yy, z - d / 2 + 0.05); box(w + 0.03, 0.12, 0.12, M.trim, x, yy, z + d / 2 - 0.05); box(0.12, 0.12, d + 0.03, M.trim, x - w / 2 + 0.05, yy, z); box(0.12, 0.12, d + 0.03, M.trim, x + w / 2 - 0.05, yy, z); });
+      const ex = along ? x + w / 2 + 0.04 : x, ez = along ? z : z + d / 2 + 0.04;
+      for (let i = 0; i < 4; i++) { const o = -small / 2 + 0.35 + i * (small - 0.7) / 3; cyl(0.03, 0.03, h - 0.3, M.trim, along ? ex : x + o, y, along ? z + o : ez, 6); }
+      return;
+    }
+    if (big > 10 && small >= 4 && h >= 4.5) {                             // nave grande: pretil, ventanas, puerta, rejillas y bajantes
+      [-1, 1].forEach(s => { box(w + 0.3, 0.6, 0.25, M.conc, x, y0 + h + 0.2, z + s * (d / 2 + 0.02)); box(0.25, 0.6, d + 0.3, M.conc, x + s * (w / 2 + 0.02), y0 + h + 0.2, z); });   // pretil
+      box(w - 0.3, 0.04, d - 0.3, M.concDark, x, y0 + h + 0.02, z);
+      slab(w + 0.25, 0.5, d + 0.25, M.concDark, x, y0, z, 0.1);
+      const winM = new THREE.MeshBasicMaterial({ map: dressTex('windows'), toneMapped: false });
+      [-1, 1].forEach(s => { const g = new THREE.PlaneGeometry(big - 2, 1.1); const m = add(g, winM, x + (along ? 0 : s * (w / 2 + 0.02)), y0 + h - 1.3, z + (along ? s * (d / 2 + 0.02) : 0), [0, along ? (s > 0 ? 0 : Math.PI) : s * Math.PI / 2, 0], true);
+        const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * big / 8, uv.getY(i) * 0.25); });
+      for (let t = -big / 2 + 3; t < big / 2 - 2; t += 7) [-1, 1].forEach(s => cyl(0.09, 0.09, h, M.white, x + (along ? t : s * (w / 2 + 0.12)), y0 + h / 2, z + (along ? s * (d / 2 + 0.12) : t), 8));
+      for (let i = 0; i < Math.max(2, big / 8); i++) { const t = rr(-big / 2 + 2, big / 2 - 2), o = rr(-small / 2 + 1.5, small / 2 - 1.5); cyl(0.5, 0.6, 0.9, M.trim, x + (along ? t : o), y0 + h + 0.45, z + (along ? o : t), 10); }
+      return;
+    }
+    if (k === 'wall' || (h >= 2.4 && small <= 2.2 && big >= 3 && st.crate !== 'wood') || (key === 'ruinas' && k !== 'c1' && h >= 1.4)) {
+      // muro: núcleo con esquinas redondeadas, zócalo, pilastras, remate y borde superior irregular
+      hide(mesh);
+      const brk = st.broken && h >= 3.6 && big >= 3, coreH = brk ? h - 0.55 : h;
+      slab(w - 0.04, coreH, d - 0.04, mat, x, y0, z, key === 'ruinas' ? 0.18 : 0.1);
+      if (y0 === 0) slab(w + 0.1, 0.32, d + 0.1, key === 'ruinas' ? mat : M.concDark, x, 0, z, 0.08);
+      if (brk) {                                            // trozos rotos: alturas distintas, algunos más bajos que la colisión, todos sobre la cabeza
+        const n = Math.max(2, Math.round(big / 0.9)), seg = big / n;
+        for (let i = 0; i < n; i++) { const t = -big / 2 + seg * (i + 0.5), hh = 0.55 + rr(-0.35, 0.35), dw = seg * rr(0.82, 1.02);
+          const g = slabGeo(along ? dw : small - 0.04 - rr(0, 0.12), hh, along ? small - 0.04 - rr(0, 0.12) : dw, 0.06);
+          add(g, mat, x + (along ? t : rr(-0.04, 0.04)), y0 + coreH, z + (along ? rr(-0.04, 0.04) : t), [rr(-0.04, 0.04), rr(-0.05, 0.05), rr(-0.04, 0.04)]);
+          if (st.wire && R() < 0.35) for (let q = 0; q < 3; q++) cyl(0.012, 0.012, rr(0.3, 0.8), M.trim, x + (along ? t + rr(-0.3, 0.3) : rr(-0.2, 0.2)), y0 + coreH + hh + 0.15, z + (along ? rr(-0.2, 0.2) : t + rr(-0.3, 0.3)), 4, [rr(-0.4, 0.4), 0, rr(-0.4, 0.4)]);
+        }
+      } else slab(w + 0.16, key === 'glaciar' ? 0.22 : 0.16, d + 0.16, key === 'ruinas' ? mat : M.cap, x, y0 + h - 0.08, z, key === 'glaciar' ? 0.12 : 0.06);
+      if (big >= 4 && y0 === 0) for (let t = -big / 2 + 0.6; t <= big / 2 - 0.5; t += 3.2) {   // pilastras
+        const pw = along ? 0.42 : small + 0.14, pd = along ? small + 0.14 : 0.42;
+        slab(pw, coreH - 0.2, pd, key === 'ruinas' ? mat : M.concDark, x + (along ? t : 0), y0, z + (along ? 0 : t), 0.05);
+      }
+      return;
+    }
+    if (h <= 2.6 && small >= 0.7 && big <= 4.5) {          // cajas apiladas
+      hide(mesh);
+      const levels = h > 1.7 ? 2 : 1, lh = h / levels;
+      for (let l = 0; l < levels; l++) {
+        const yy = y0 + l * lh, jit = l ? rr(-0.05, 0.05) : 0, cw = w - 0.02 - (l ? 0.08 : 0), cd = d - 0.02 - (l ? 0.08 : 0), cx = x + (l ? rr(-0.03, 0.03) : 0), cz = z + (l ? rr(-0.03, 0.03) : 0);
+        if (st.crate === 'stone') { add(slabGeo(cw, lh, cd, 0.14), mat, cx, yy, cz, [0, jit, 0]); continue; }
+        const body = st.crate === 'wood' ? M.wood : mat, frame = st.crate === 'wood' ? M.woodDark : M.trim, f = 0.09;
+        add(slabGeo(cw - 0.06, lh - 0.04, cd - 0.06, 0.03), body, cx, yy + 0.02, cz, [0, jit, 0]);
+        const grp = [];
+        [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(([sx, sz]) => grp.push([f, lh, f, sx * (cw / 2 - f / 2), lh / 2, sz * (cd / 2 - f / 2)]));
+        [f / 2, lh - f / 2].forEach(yv => { grp.push([cw, f, f, 0, yv, -cd / 2 + f / 2]); grp.push([cw, f, f, 0, yv, cd / 2 - f / 2]); grp.push([f, f, cd, -cw / 2 + f / 2, yv, 0]); grp.push([f, f, cd, cw / 2 - f / 2, yv, 0]); });
+        if (st.crate !== 'case') { grp.push([cw - 0.1, f * 0.7, 0.05, 0, lh / 2, -cd / 2 + 0.01]); grp.push([cw - 0.1, f * 0.7, 0.05, 0, lh / 2, cd / 2 - 0.01]); grp.push([0.05, f * 0.7, cd - 0.1, -cw / 2 + 0.01, lh / 2, 0]); grp.push([0.05, f * 0.7, cd - 0.1, cw / 2 - 0.01, lh / 2, 0]); }
+        const cs = Math.cos(jit), sn = Math.sin(jit);
+        grp.forEach(([gw, gh, gd, ox, oy, oz]) => box(gw, gh, gd, frame, cx + ox * cs + oz * sn, yy + oy, cz - ox * sn + oz * cs, jit, true));
+        if (l === levels - 1 && R() < 0.5) { const m = add(new THREE.PlaneGeometry(Math.min(cw, 0.9), Math.min(cw, 0.9)), M.stencil, cx, yy + lh / 2, cz + cd / 2 + 0.03, [0, 0, 0], true); m.renderOrder = 1; }
+      }
+      return;
+    }
+    if (h <= 3.2 && small <= 1.6 && big > 4.5) {           // barrera larga: módulos separados con remate
+      hide(mesh);
+      const n = Math.max(2, Math.round(big / 2)), seg = big / n;
+      for (let i = 0; i < n; i++) { const t = -big / 2 + seg * (i + 0.5);
+        add(slabGeo(along ? seg - 0.05 : small, h - 0.12, along ? small : seg - 0.05, 0.1), mat, x + (along ? t : 0), y0, z + (along ? 0 : t), null);
+        add(slabGeo(along ? seg - 0.02 : small + 0.08, 0.12, along ? small + 0.08 : seg - 0.02, 0.05), M.concDark, x + (along ? t : 0), y0 + h - 0.12, z + (along ? 0 : t), null);
+        if (i % 2 === 0) box(along ? 0.5 : small + 0.02, 0.14, along ? small + 0.02 : 0.5, M.red, x + (along ? t : 0), y0 + h * 0.55, z + (along ? 0 : t), 0, true);
+      }
+      return;
+    }
+    // resto (losas, estrados, columnas cuadradas): bordes redondeados y zócalo
+    hide(mesh); slab(w, h, d, mat, x, y0, z, Math.min(0.15, small * 0.12));
+    if (y0 === 0 && h > 1) slab(w + 0.1, 0.22, d + 0.1, M.concDark, x, 0, z, 0.06);
+  });
+
+  /* ---- 2. Muros exteriores: tramos de altura variable, contrafuertes, zócalo y remate ---- */
+  outer.forEach(hide);
+  const baseH = 7, wm = c.mkMat('wall');
+  [[0, -1], [0, 1], [-1, 0], [1, 0]].forEach(([sx, sz]) => {
+    const n = 20, seg = 82 / n;
+    for (let i = 0; i < n; i++) {
+      const t = -41 + seg * (i + 0.5), hh = st.indoor ? baseH : baseH + (R() < 0.3 ? rr(0.6, 2.2) : rr(-0.4, 0.5));
+      const px = sx ? sx * HALF : t, pz = sz ? sz * HALF : t, w = sx ? 2 : seg - 0.04, d = sx ? seg - 0.04 : 2;
+      add(slabGeo(w, hh, d, 0.05), (i % 3 === 1 && key !== 'ruinas' && key !== 'glaciar') ? M.conc : wm, px, 0, pz, null);
+      if (!st.indoor) slab(w + 0.2, key === 'glaciar' ? 0.3 : 0.18, d + 0.2, key === 'ruinas' ? wm : M.cap, px, hh, pz, key === 'glaciar' ? 0.15 : 0.05);
+      if (i % 2 === 0 && !low) { const bx = sx ? sx * (HALF - 1.12) : t + seg / 2, bz = sz ? sz * (HALF - 1.12) : t + seg / 2;   // contrafuerte
+        add(slabGeo(sx ? 0.32 : 0.7, Math.min(hh, baseH) - 0.6, sx ? 0.7 : 0.32, 0.04), M.concDark, bx, 0, bz, null);
+        if (!st.indoor) cyl(0.11, 0.11, 0.06, M.lampR, bx - sx * 0.2, 4.2, bz - sz * 0.2, 10, [sx ? 0 : Math.PI / 2, 0, sx ? Math.PI / 2 : 0]); }
+      if (st.wire && !st.indoor && !low && i % 1 === 0) {  // concertina sobre el muro
+        const tor = new THREE.TorusGeometry(0.32, 0.012, 4, 14);
+        for (let q = 0; q < 6; q++) add(tor, M.trim, sx ? px : t - seg / 2 + (q + 0.5) * seg / 6, hh + 0.5, sz ? pz : t - seg / 2 + (q + 0.5) * seg / 6, [0, sx ? 0 : Math.PI / 2, 0], true);
+      }
+    }
+    // zócalo continuo + franja de marca
+    const L = 78, bx = sx ? sx * (HALF - 1.05) : 0, bz = sz ? sz * (HALF - 1.05) : 0;
+    box(sx ? 0.12 : L, 0.45, sx ? L : 0.12, M.concDark, bx, 0.22, bz);
+    box(sx ? 0.05 : L, 0.14, sx ? L : 0.05, M.red, sx ? sx * (HALF - 1.1) : 0, 1.6, sz ? sz * (HALF - 1.1) : 0, 0, true);
+  });
+
+  /* ---- 3. Suelo con relieve suave y manchas (vértices) ---- */
+  if (c.floor) {
+    const g = new THREE.PlaneGeometry(HALF * 2, HALF * 2, low ? 40 : 96, low ? 40 : 96), p = g.attributes.position, col = new Float32Array(p.count * 3);
+    const n2 = (x, y) => Math.sin(x * 0.21 + Math.sin(y * 0.13) * 2) * Math.cos(y * 0.17 + Math.sin(x * 0.11) * 1.7) + 0.5 * Math.sin(x * 0.63 + y * 0.41) * Math.cos(y * 0.57 - x * 0.29);
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), edge = Math.max(Math.abs(x), Math.abs(y));
+      const bump = (key === 'glaciar' || key === 'ruinas') ? 0.05 : 0.02;
+      p.setZ(i, n2(x, y) * bump + (edge > 37.5 ? (edge - 37.5) * (key === 'glaciar' || key === 'ruinas' ? 0.35 : 0.08) : 0));
+      const v = 0.82 + 0.2 * n2(x * 1.7 + 11, y * 1.7 - 5) - (edge > 36 ? (edge - 36) * 0.04 : 0);
+      col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = Math.max(0.55, Math.min(1.08, v)); }
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals();
+    c.floor.geometry.dispose(); c.floor.geometry = g; c.floor.material.vertexColors = true; c.floor.material.needsUpdate = true;
+  }
+
+  /* ---- 4. Accesorios en el borde (con colisión) ---- */
+  const spawns = [...(th.pSpawn || PLAYER_SPAWNS), ...(th.eSpawn || ENEMY_SPAWNS)], sites = th.sites || [[-26, -20], [26, -20]];
+  const inner = c.obstacles.slice();
+  const free = (x, z, w, d) => {
+    if (Math.abs(x) + w / 2 > 39 || Math.abs(z) + d / 2 > 39) return false;
+    if (spawns.some(([sx, sz]) => Math.abs(sx - x) < w / 2 + 3 && Math.abs(sz - z) < d / 2 + 3)) return false;
+    if (sites.some(([sx, sz]) => Math.hypot(sx - x, sz - z) < 7.5)) return false;
+    return !inner.some(b => b.max.y > 0.5 && b.min.y < 2 && b.max.x - b.min.x < 70 && b.max.z - b.min.z < 70 && x + w / 2 > b.min.x - 1.6 && x - w / 2 < b.max.x + 1.6 && z + d / 2 > b.min.z - 1.6 && z - d / 2 < b.max.z + 1.6);
+  };
+  const spots = []; // [x, z, rotY, sideSign, axis]
+  for (let t = -34; t <= 34; t += 2) [[0, -1], [0, 1], [-1, 0], [1, 0]].forEach(([sx, sz]) => spots.push([sx ? sx * 37.6 : t, sz ? sz * 37.6 : t, sx ? (sx > 0 ? -Math.PI / 2 : Math.PI / 2) : (sz > 0 ? Math.PI : 0), sx, sz]));
+  for (let i = spots.length - 1; i > 0; i--) { const j = (R() * (i + 1)) | 0; [spots[i], spots[j]] = [spots[j], spots[i]]; }
+  const used = [];
+  const take = (L, D) => { for (const s of spots) { const [x0, z0, ry, sx, sz] = s; const x = sx ? sx * (38.7 - D / 2) : x0, z = sz ? sz * (38.7 - D / 2) : z0, w = sx ? D : L, d = sx ? L : D;
+      if (!free(x, z, w, d) || used.some(u => Math.abs(u[0] - x) < (u[2] + w) / 2 + 0.6 && Math.abs(u[1] - z) < (u[3] + d) / 2 + 0.6)) continue; used.push([x, z, w, d]); return { x, z, w, d, ry }; } return null; };
+  const barrel = (x, z, col) => { cyl(0.3, 0.3, 0.88, col, x, 0.44, z, 16); [0.2, 0.68].forEach(y => cyl(0.31, 0.31, 0.04, M.trim, x, y, z, 16)); cyl(0.26, 0.26, 0.02, M.black, x, 0.885, z, 14); };
+  const wheelGeo = (r, w, seg) => { const g = new THREE.CylinderGeometry(r, r, w, seg); g.rotateX(Math.PI / 2); return g; };
+  const rot = (o, ox, oz) => [o.x + ox * Math.cos(o.ry) + oz * Math.sin(o.ry), o.z - ox * Math.sin(o.ry) + oz * Math.cos(o.ry)];
+  const PROPS = {
+    barrels(o) { [[-0.4, 0], [0.32, 0.1], [-0.05, -0.5]].forEach(([a, b], i) => { const [x, z] = rot(o, a, b); barrel(x, z, i === 1 ? M.white : M.red); }); solid(o.x, o.z, o.w, o.d, 0.9); },
+    pallets(o) { for (let l = 0; l < 4; l++) { const [x, z] = rot(o, rr(-0.05, 0.05), rr(-0.05, 0.05));
+        [0.02, 0.1].forEach((yy, q) => box(q ? 1.2 : 1.1, 0.04, q ? 1.0 : 0.12, M.wood, x, l * 0.15 + yy, z, o.ry + (q ? 0 : Math.PI / 2))); }
+      solid(o.x, o.z, o.w, o.d, 0.6); },
+    sandbags(o) { const L = Math.max(o.w, o.d); for (let r = 0; r < 3; r++) for (let i = 0; i < 5 - r % 2; i++) { const [x, z] = rot(o, -1 + i * 0.5 + (r % 2) * 0.25, 0);
+        add(slabGeo(0.48, 0.2, 0.32, 0.1), M.sand, x, r * 0.21, z, [0, o.ry + rr(-0.08, 0.08), 0]); }
+      solid(o.x, o.z, o.w, o.d, 0.7); },
+    cabinet(o) { const [x, z] = rot(o, 0, 0.1); add(slabGeo(1.4, 1.9, 0.6, 0.03), M.white, x, 0, z, [0, o.ry, 0]); const [x2, z2] = rot(o, 0, 0.42); box(1.2, 0.08, 0.05, M.red, x2, 1.6, z2, o.ry, true); box(0.05, 0.4, 0.05, M.black, x2, 1.0, z2, o.ry, true); solid(o.x, o.z, o.w, o.d, 1.9); },
+    gas(o) { for (let i = 0; i < 4; i++) { const [x, z] = rot(o, -0.6 + i * 0.4, 0); cyl(0.14, 0.14, 1.3, i % 2 ? M.white : M.red, x, 0.65, z, 12); cyl(0.05, 0.05, 0.14, M.trim, x, 1.37, z, 8); } const [x, z] = rot(o, 0, 0.18); box(1.7, 0.06, 0.05, M.trim, x, 0.9, z, o.ry, true); solid(o.x, o.z, o.w, o.d, 1.4); },
+    generator(o) { add(slabGeo(1.9, 1.2, 1.0, 0.08), M.red, o.x, 0, o.z, [0, o.ry, 0]); const [x, z] = rot(o, 0, -0.51); box(1.2, 0.6, 0.03, M.black, x, 0.6, z, o.ry, true); cyl(0.06, 0.06, 0.6, M.trim, o.x, 1.45, o.z, 8); [-0.8, 0.8].forEach(a => { const [x, z] = rot(o, a, 0); box(0.1, 0.1, 1.05, M.trim, x, 0.05, z, o.ry, true); }); solid(o.x, o.z, o.w, o.d, 1.25); },
+    truck(o) {                                              // camioneta de servicio (diseño propio)
+      const body = M.white, Y = 0.42;
+      const at = (a, b) => rot(o, a, b);
+      { const [x, z] = at(-0.6, 0); add(slabGeo(1.85, 0.55, 3.2, 0.12), body, x, Y, z, [0, o.ry + Math.PI / 2, 0]); }
+      { const [x, z] = at(1.55, 0); add(slabGeo(1.85, 0.65, 1.6, 0.18), body, x, Y, z, [0, o.ry + Math.PI / 2, 0]); }
+      { const [x, z] = at(1.35, 0); add(slabGeo(1.7, 0.62, 1.3, 0.2), M.glass, x, Y + 0.65, z, [0, o.ry + Math.PI / 2, 0]); add(slabGeo(1.74, 0.07, 1.34, 0.2), body, x, Y + 1.27, z, [0, o.ry + Math.PI / 2, 0]); }
+      { const [x, z] = at(-0.6, 0); add(slabGeo(1.86, 0.35, 3.22, 0.1), M.red, x, Y + 0.55, z, [0, o.ry + Math.PI / 2, 0]); }
+      [[-1.5, -0.86], [-1.5, 0.86], [1.5, -0.86], [1.5, 0.86]].forEach(([a, b]) => { const [x, z] = at(a, b); add(wheelGeo(0.37, 0.26, 16), M.rubber, x, 0.37, z, [0, o.ry, 0]); add(wheelGeo(0.2, 0.27, 10), M.trim, x, 0.37, z, [0, o.ry, 0], true); });
+      { const [x, z] = at(2.36, 0); box(0.06, 0.18, 1.7, M.black, x, Y + 0.32, z, o.ry + Math.PI / 2, true); [-0.65, 0.65].forEach(b => { const [x2, z2] = at(2.37, b); box(0.04, 0.1, 0.28, M.lampW, x2, Y + 0.5, z2, o.ry + Math.PI / 2, true); }); }
+      { const [x, z] = at(1.35, 0); box(0.9, 0.08, 0.2, M.lampR, x, Y + 1.36, z, o.ry + Math.PI / 2, true); }
+      solid(o.x, o.z, o.w, o.d, 1.8);
+    },
+    forklift(o) {                                           // carretilla elevadora (diseño propio)
+      const at = (a, b) => rot(o, a, b);
+      add(slabGeo(1.1, 0.7, 2.0, 0.12), M.red, o.x, 0.25, o.z, [0, o.ry + Math.PI / 2, 0]);
+      { const [x, z] = at(-0.6, 0); add(slabGeo(1.0, 0.5, 0.6, 0.08), M.black, x, 0.95, z, [0, o.ry + Math.PI / 2, 0]); }
+      [[-0.45, -0.45], [-0.45, 0.45], [0.45, -0.45], [0.45, 0.45]].forEach(([a, b]) => { const [x, z] = at(a * 1.4, b * 1.1); box(0.05, 1.1, 0.05, M.trim, x, 1.5, z, 0, true); });
+      { const [x, z] = at(0, 0); box(1.25, 0.05, 1.1, M.trim, x, 2.05, z, o.ry + Math.PI / 2, true); }
+      { const [x, z] = at(1.05, 0); box(0.08, 2.1, 0.8, M.trim, x, 1.05, z, o.ry + Math.PI / 2, true); }
+      [-0.3, 0.3].forEach(b => { const [x, z] = at(1.5, b); box(0.9, 0.05, 0.1, M.trim, x, 0.12, z, o.ry, true); });
+      [[-0.65, -0.5], [-0.65, 0.5], [0.6, -0.5], [0.6, 0.5]].forEach(([a, b]) => { const [x, z] = at(a, b); add(wheelGeo(0.24, 0.2, 14), M.rubber, x, 0.24, z, [0, o.ry, 0]); });
+      solid(o.x, o.z, o.w, o.d, 2.1);
+    },
+    lamp(o) {                                               // foco en poste con haz de luz
+      cyl(0.08, 0.11, 6, M.trim, o.x, 3, o.z, 8);
+      const [hx, hz] = rot(o, 0, 0.7); box(0.7, 0.25, 0.4, M.black, hx, 6.05, hz, o.ry, true); box(0.6, 0.04, 0.3, M.lampW, hx, 5.92, hz, o.ry, true);
+      if (!low) { const cone = add(new THREE.ConeGeometry(2.2, 5.6, 18, 1, true), M.beam, hx, 3.1, hz, [0, 0, 0], true); cone.castShadow = false; cone.receiveShadow = false; cone.renderOrder = 3; cone.userData.noMerge = true; }
+      const gl = add(new THREE.PlaneGeometry(1.6, 1.6), M.glowW, hx, 5.88, hz, [Math.PI / 2, 0, 0], true); gl.castShadow = false;
+      solid(o.x, o.z, 0.4, 0.4, 6);
+    },
+    fence(o) { const L = Math.max(o.w, o.d); const g = new THREE.PlaneGeometry(L, 2.2); const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * L / 1.2, uv.getY(i) * 2.2 / 1.2);
+      const [x, z] = rot(o, 0, -0.1); const m = add(g, M.fence, x, 1.1, z, [0, o.ry, 0], true); m.castShadow = true;
+      for (let a = -L / 2; a <= L / 2 + 0.01; a += L / 3) { const [px, pz] = rot(o, a, -0.1); cyl(0.04, 0.04, 2.3, M.trim, px, 1.15, pz, 6); }
+      const [tx, tz] = rot(o, 0, -0.1); cyl(0.025, 0.025, L, M.trim, tx, 2.2, tz, 6, [0, o.ry, Math.PI / 2]);
+      solid(o.x, o.z, o.w, o.d, 2.2); }
+  };
+  const plan = [['truck', 5.0, 2.3], ['forklift', 2.6, 1.6], ['lamp', 0.8, 1.2], ['lamp', 0.8, 1.2], ['lamp', 0.8, 1.2], ['lamp', 0.8, 1.2], ['barrels', 1.4, 1.4], ['barrels', 1.4, 1.4], ['barrels', 1.4, 1.4],
+    ['pallets', 1.4, 1.4], ['pallets', 1.4, 1.4], ['sandbags', 2.4, 0.8], ['sandbags', 2.4, 0.8], ['cabinet', 1.5, 0.9], ['cabinet', 1.5, 0.9], ['gas', 1.8, 0.7], ['generator', 2.0, 1.3], ['fence', 6, 0.3], ['fence', 6, 0.3], ['barrels', 1.4, 1.4]];
+  const skip = { metro: ['truck', 'forklift', 'lamp', 'fence'], glaciar: ['forklift'], ruinas: ['forklift', 'cabinet', 'gas', 'generator', 'fence'] }[key] || [];
+  plan.forEach(([kind, L, D]) => { if (skip.includes(kind) || (low && (kind === 'fence' || kind === 'pallets'))) return; const o = take(L, D); if (o) PROPS[kind](o); });
+
+  /* ---- 5. Escombro y detalles a ras de suelo (sin colisión) ---- */
+  if (!low) {
+    const rg = new THREE.DodecahedronGeometry(1, 0);
+    inner.forEach(b => { if (b.max.x - b.min.x > 70 || b.min.y > 0.1) return;
+      const n = Math.min(8, 2 + Math.round((b.max.x - b.min.x + b.max.z - b.min.z) / 3));
+      for (let i = 0; i < n; i++) { const s = rr(0.04, 0.16), side = (R() * 4) | 0, px = side < 2 ? rr(b.min.x, b.max.x) : side === 2 ? b.min.x - rr(0.05, 0.5) : b.max.x + rr(0.05, 0.5), pz = side >= 2 ? rr(b.min.z, b.max.z) : side === 0 ? b.min.z - rr(0.05, 0.5) : b.max.z + rr(0.05, 0.5);
+        const m = add(rg, M.rubble, px, s * 0.4, pz, [rr(0, 6), rr(0, 6), rr(0, 6)], true); m.scale.set(s * rr(0.8, 1.6), s * rr(0.5, 1), s * rr(0.8, 1.6)); }
+    });
+    // bocas de alcantarilla / registros y juntas de dilatación
+    for (let i = 0; i < 6; i++) { const x = rr(-30, 30), z = rr(-28, 28); if (inner.some(b => x > b.min.x - 1 && x < b.max.x + 1 && z > b.min.z - 1 && z < b.max.z + 1)) continue;
+      cyl(0.45, 0.45, 0.03, M.trim, x, 0.015, z, 16); }
+  }
+
+  /* ---- Ambiente: luz roja sobre cada zona de bomba y luz blanca fría de relleno ---- */
+  if (!low) {
+    (th.sites || [[-26, -20], [26, -20]]).forEach(([x, z]) => c.light(ACC, st.indoor ? 1.3 : 0.9, 13, x, 3.2, z, false));
+    const sp = new THREE.SpotLight(0xf4f1ec, key === 'carmesi' || key === 'metro' ? 0.9 : 0.45, 70, 0.75, 0.6, 1.2); sp.position.set(-30, 18, 30); sp.target.position.set(0, 0, -6); c.group.add(sp, sp.target);
+  }
+  /* ---- 6. Siluetas más allá de los muros + balizas ---- */
+  if (st.sky && !low) {
+    const fogC = new THREE.Color(th.sky[1]), silC = fogC.clone().multiplyScalar(0.45), sil = new THREE.MeshBasicMaterial({ color: silC }), sil2 = new THREE.MeshBasicMaterial({ color: fogC.clone().multiplyScalar(0.7) });
+    const win = new THREE.MeshBasicMaterial({ map: dressTex('windows'), toneMapped: false, fog: true });
+    const ring = (n, r0, r1, fn) => { for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 + rr(-0.05, 0.05), r = rr(r0, r1); fn(Math.cos(a) * r, Math.sin(a) * r, a); } };
+    const glowS = new THREE.SpriteMaterial({ map: dressTex('glow'), color: 0xff2020, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+    const beacon = (x, y, z) => { add(new THREE.SphereGeometry(0.4, 8, 6), M.lampR, x, y, z, null, true); const s = new THREE.Sprite(glowS); s.position.set(x, y, z); s.scale.set(5, 5, 1); c.group.add(s); };
+    if (st.sky === 'peaks') {
+      const snow = new THREE.MeshBasicMaterial({ color: 0xf2f5f8 }), rock = new THREE.MeshBasicMaterial({ color: 0x5a6670 });
+      ring(16, 90, 130, (x, z) => { const h = rr(30, 60), r = rr(22, 38); add(new THREE.ConeGeometry(r, h, 6), rock, x, h / 2 - 2, z, [0, rr(0, 6), 0], true); add(new THREE.ConeGeometry(r * 0.38, h * 0.38, 6), snow, x, h - h * 0.19 - 2 + 0.05, z, [0, rr(0, 6), 0], true); });
+      ring(10, 55, 70, (x, z) => { const h = rr(6, 14); add(new THREE.ConeGeometry(rr(8, 14), h, 5), snow, x, h / 2 - 1, z, [0, rr(0, 6), 0], true); });
+    } else if (st.sky === 'dunes') {
+      const mesa = new THREE.MeshBasicMaterial({ color: 0xb07a50 }), dune = new THREE.MeshBasicMaterial({ color: 0xd8b888 });
+      ring(9, 100, 140, (x, z) => { const h = rr(14, 30); add(new THREE.CylinderGeometry(rr(14, 24), rr(20, 30), h, 7), mesa, x, h / 2 - 1, z, [0, rr(0, 6), 0], true); });
+      ring(14, 52, 75, (x, z) => { add(new THREE.SphereGeometry(rr(10, 18), 12, 6, 0, Math.PI * 2, 0, Math.PI / 2), dune, x, -1, z, null, true).scale.y = rr(0.35, 0.6); });
+      ring(5, 60, 80, (x, z) => { const h = rr(9, 15); add(new THREE.CylinderGeometry(0.9, 1.1, h, 10), mesa, x, h / 2, z, null, true); });
+    } else {
+      // industrial / ciudad / puerto / almacén: bloques con ventanas, chimeneas con baliza, grúas o tanques
+      const tall = st.sky === 'city';
+      ring(tall ? 26 : 20, 58, 95, (x, z, a) => { const w = rr(8, 18), d = rr(8, 16), h = tall ? rr(18, 55) : rr(8, 22);
+        const m = add(new THREE.BoxGeometry(w, h, d), sil, x, h / 2 - 0.5, z, [0, -a, 0], true);
+        if (R() < 0.8) { const g = new THREE.PlaneGeometry(d * 0.86, h * 0.8), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * d / 10, uv.getY(i) * h / 14);
+          add(g, win, x - Math.cos(a) * (w / 2 + 0.05), h / 2, z - Math.sin(a) * (w / 2 + 0.05), [0, -a - Math.PI / 2, 0], true); }
+        if (h > 20 || R() < 0.25) beacon(x, h + 0.6, z);
+      });
+      if (st.sky === 'industrial') ring(6, 70, 100, (x, z) => { const h = rr(28, 45); add(new THREE.CylinderGeometry(1.4, 2.2, h, 12), sil2, x, h / 2, z, null, true); for (let k = 1; k < 3; k++) add(new THREE.CylinderGeometry(1.6 - k * 0.1, 1.6 - k * 0.1, 1.2, 12), M.red, x, h * (0.55 + k * 0.18), z, null, true); beacon(x, h + 0.8, z); });
+      if (st.sky === 'harbor') ring(4, 70, 90, (x, z, a) => { const h = 34; [-4, 4].forEach(o => [-4, 4].forEach(q => add(new THREE.BoxGeometry(1.2, h, 1.2), M.red, x + o, h / 2, z + q, null, true)));
+        add(new THREE.BoxGeometry(46, 2.4, 3), M.red, x - Math.cos(a) * 12, h + 1, z - Math.sin(a) * 12, [0, -a, 0], true); beacon(x, h + 3, z); });
+      if (st.sky === 'city') ring(3, 80, 100, (x, z) => { const h = rr(70, 90); add(new THREE.BoxGeometry(10, h, 10), sil, x, h / 2, z, null, true); add(new THREE.CylinderGeometry(0.2, 0.2, 14, 6), M.trim, x, h + 7, z, null, true); beacon(x, h + 14, z); });
+    }
+  }
+}
 function buildMap(key) {
   const th = MAPS[key] || MAPS.refineria;
   disposeGroup(mapGroup); obstacles = []; obstacleMeshes = [];
@@ -4113,9 +4486,10 @@ function buildMap(key) {
   const floorMat = new THREE.MeshStandardMaterial({ map: ft, bumpMap: ft, bumpScale: 0.03, roughness: 0.9 });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(HALF * 2, HALF * 2), floorMat);
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; mapGroup.add(floor);
+  const dressBoxes = [], outerWalls = [];
   usePhoto(floorMat, fl.ph, fl.tint, fl.rep);
 
-  const accentMat = new THREE.MeshBasicMaterial({ color: th.accent });
+  const accentMat = new THREE.MeshBasicMaterial({ color: THEME_ACC(), toneMapped: false });
   // UV en metros: la textura se repite cada 3 m sin estirarse
   const scaleUV = (geo, w, h, d) => {
     const uv = geo.attributes.uv, dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
@@ -4145,7 +4519,7 @@ function buildMap(key) {
     obstacles.push(new THREE.Box3().setFromObject(m)); obstacleMeshes.push(m);
     if (!opt.outer && y0 === 0) softShadow(x, z, w, d);
     if (h >= 2.4 && !opt.noStripe && (key === 'wall' || key === 'box')) { // franja de acento de marca
-      const s = new THREE.Mesh(new THREE.BoxGeometry(w + 0.02, 0.12, d + 0.02), accentMat);
+      const s = new THREE.Mesh(new THREE.BoxGeometry(w + 0.2, 0.12, d + 0.2), accentMat);
       s.position.set(x, y0 + (key === 'wall' ? h - 0.6 : h * 0.62), z); mapGroup.add(s);
     }
     return m;
@@ -4167,17 +4541,18 @@ function buildMap(key) {
     red: new THREE.MeshStandardMaterial({ color: 0xc80800, roughness: 0.45, metalness: 0.3 }),
     neon: new THREE.MeshBasicMaterial({ color: 0xff5252 }) };
 
-  addBox(0, -HALF, HALF * 2 + 2, 2, 7, 'wall', 0, { outer: true }); addBox(0, HALF, HALF * 2 + 2, 2, 7, 'wall', 0, { outer: true });
-  addBox(-HALF, 0, 2, HALF * 2 + 2, 7, 'wall', 0, { outer: true }); addBox(HALF, 0, 2, HALF * 2 + 2, 7, 'wall', 0, { outer: true });
-  (th.layout || LAYOUT).forEach(([x, z, w, d, h, mk, y0]) => addBox(x, z, w, d, h, mk || (h >= 4 ? 'wall' : 'box'), y0 || 0));
+  outerWalls.push(addBox(0, -HALF, HALF * 2 + 2, 2, 7, 'wall', 0, { outer: true }), addBox(0, HALF, HALF * 2 + 2, 2, 7, 'wall', 0, { outer: true }),
+    addBox(-HALF, 0, 2, HALF * 2 + 2, 7, 'wall', 0, { outer: true }), addBox(HALF, 0, 2, HALF * 2 + 2, 7, 'wall', 0, { outer: true }));
+  (th.layout || LAYOUT).forEach(([x, z, w, d, h, mk, y0]) => { const k = mk || (h >= 4 ? 'wall' : 'box'); dressBoxes.push({ x, z, w, d, h, k, y0: y0 || 0, mesh: addBox(x, z, w, d, h, k, y0 || 0) }); });
 
   // Zonas A y B pintadas en el suelo
   (th.sites || [[-26, -20], [26, -20]]).forEach(([x, z], i) => {
-    const r = new THREE.Mesh(new THREE.RingGeometry(5.5, 5.8, 64), new THREE.MeshBasicMaterial({ color: th.accent, transparent: true, opacity: 0.6 }));
+    const r = new THREE.Mesh(new THREE.RingGeometry(5.5, 5.8, 64), new THREE.MeshBasicMaterial({ color: THEME_ACC(), transparent: true, opacity: 0.6 }));
     r.rotation.x = -Math.PI / 2; r.position.set(x, 0.02, z); mapGroup.add(r);
     decal(i ? 'siteB' : 'siteA', x + (x < 0 ? 3.2 : -3.2), z + 3.2, 2.6, 2.6, 0, { layer: 2, opacity: 0.85 });
   });
   if (MAP_DECO[th.deco]) MAP_DECO[th.deco](ctx);
+  try { dressMap(key in MAPS ? key : 'refineria', th, Object.assign(ctx, { group: mapGroup, obstacles, obstacleMeshes, floor }), dressBoxes, outerWalls); } catch (e) { console.warn('detalle de mapa', e); }
   mapFx = { p: null, lights: flicker, t: 0 }; // sin nieve/brasas/polvo flotando
   { const obs = new Set(obstacleMeshes); mapGroup.userData.saved = mergeMeshes(mapGroup, m => obs.has(m)); }
 
@@ -4865,6 +5240,8 @@ function endMatch(win, reason) {
   const s = P.stats;
   s.kills += game.kills; s.deaths += game.deaths; s.hs += game.hs; s.matches++; s.shots += game.shots; s.hits += game.hits;
   if (win) { s.wins++; P.winsToCrate++; } else s.losses++;
+  s.bestWinStreak = Math.max(s.bestWinStreak || 0, P.winStreak || 0);
+  if (win && game.mode === 'bomb') s.bombWins = (s.bombWins || 0) + 1;
   // estadísticas para insignias y retos
   const accM = game.shots ? Math.round(game.hits / game.shots * 100) : 0, flaw = win && game.deaths === 0;
   s.wk = s.wk || {}; Object.keys(game.wk).forEach(k => s.wk[k] = (s.wk[k] || 0) + game.wk[k]);
@@ -5348,7 +5725,7 @@ function renderLobby() {
   applyPriceCfg(); applyEconCfg();
   $('w-coins').textContent = P.coins.toLocaleString('es'); $('w-crates').textContent = totalCrates();
   $('pl-name').textContent = P.name; $('pl-av').textContent = P.name.slice(0, 2).toUpperCase();
-  { const f = cosmById(P.frame) || cosmById('fr_base'), b = cosmById(effBanner(DB.current, P.banner)) || COSMETICS[0]; $('plate').classList.toggle('topbn', b.mode === 'top'); $('pl-av').style.borderColor = f.c1; $('pl-av').style.boxShadow = f.mode === 'solid' ? 'none' : `0 0 14px ${f.c1}`; $('plate').style.backgroundImage = `linear-gradient(90deg,rgba(10,13,18,.35),rgba(10,13,18,.75)),${bannerCSS(b)}`; }
+  { const f = cosmById(P.frame) || cosmById('fr_base'), b = cosmById(effBanner(DB.current, P.banner)) || COSMETICS[0]; $('plate').classList.toggle('topbn', b.mode === 'top'); $('plate').classList.toggle('hbn', cosmCls(b) === 'hbn'); $('pl-av').style.borderColor = f.c1; $('pl-av').style.boxShadow = f.mode === 'solid' ? 'none' : `0 0 14px ${f.c1}`; $('plate').style.backgroundImage = `linear-gradient(90deg,rgba(10,13,18,.35),rgba(10,13,18,.75)),${bannerCSS(b)}`; }
   $('pl-rank').textContent = rankFor(P.mmr); $('pl-rk').innerHTML = pinHTML(DB.current, 50); $('pl-mmr').textContent = P.mmr; $('pl-lvl').textContent = P.level;
   $('pl-xp').style.width = (P.xp / xpNeeded(P.level) * 100) + '%';
   const sk = equippedSkin(); $('eq-name').textContent = skinLabel(sk); $('eq-rar').textContent = sk.rarity; $('eq-rar').style.color = rarOf(sk.rarity).color;
@@ -5621,7 +5998,21 @@ const BADGES = [
   { id: 'crates10',    icon: '▤', name: 'Abrecajas',      desc: 'Abre 10 cajas' },
   { id: 'rank_teniente', icon: '⛉', name: 'Oficial',      desc: 'Llega al rango Teniente (2520 MMR)' },
   { id: 'rank_comandante', icon: '♚', name: 'Alto mando', desc: 'Llega al rango Comandante (4200 MMR)' },
-  { id: 'special',     icon: '★', name: 'Estrella',       desc: 'Consigue un objeto ★ especial (cuchillo o guantes)' }
+  { id: 'special',     icon: '★', name: 'Estrella',       desc: 'Consigue un objeto ★ especial (cuchillo o guantes)' },
+  // 12-12-2026 · Águilas laureadas y estrellas (medallas nuevas, diseño propio)
+  { id: 'aguila_acero',     icon: '★', stars: 1, name: 'Águila de Acero',    desc: 'Gana 50 partidas' },
+  { id: 'aguila_ojo',       icon: '★', stars: 2, name: 'Ojo de Águila',      desc: '250 tiros a la cabeza' },
+  { id: 'aguila_nido',      icon: '★', stars: 2, name: 'Nido de Campeones',  desc: 'Consigue 5 trofeos de torneo' },
+  { id: 'aguila_imperial',  icon: '★', stars: 3, name: 'Águila Imperial',    desc: 'Llega a 1,000 bajas' },
+  { id: 'aguila_laureada',  icon: '★', stars: 4, name: 'Águila Laureada',    desc: 'Gana 3 torneos' },
+  { id: 'aguila_suprema',   icon: '★', stars: 5, name: 'Águila Suprema',     desc: 'Termina un mes en el puesto 1 de la clasificación' },
+  { id: 'estrella_laurel',  icon: '★', stars: 3, name: 'Estrella Laureada',  desc: 'Gana 3 partidas seguidas' },
+  { id: 'estrella_oro',     icon: '★', stars: 5, name: 'Estrella de Oro',    desc: 'Gana 5 partidas seguidas' },
+  { id: 'estrella_servicio', icon: '★', stars: 2, name: 'Estrella de Servicio', desc: 'Juega 200 partidas' },
+  { id: 'estrella_mando',   icon: '★', stars: 4, name: 'Estrella de Mando',  desc: 'Alcanza el nivel 50' },
+  { id: 'tres_estrellas',   icon: '★', stars: 3, name: 'Tres Estrellas',     desc: 'Gana 3 partidas sin morir' },
+  { id: 'artificiero',      icon: '★', stars: 2, name: 'Artificiero',        desc: 'Gana 10 partidas en modo Bomba' },
+  { id: 'cinco_estrellas',  icon: '★', stars: 5, name: 'Cinco Estrellas',    desc: 'Racha de 15 bajas sin morir' }
 ];
 const badgeById = id => BADGES.find(b => b.id === id) || (DB.customBadges || []).find(b => b.id === id);
 const allBadges = () => BADGES.concat(DB.customBadges || []);
@@ -5671,6 +6062,17 @@ function checkBadges(prof) {
   if ((wk.k_knife || 0) >= 1) giveBadge(prof, 'knife1');
   if ((wk.k_knife || 0) >= 25) giveBadge(prof, 'knife25');
   if ((s.crates || 0) >= 10) giveBadge(prof, 'crates10');
+  if (s.wins >= 50) giveBadge(prof, 'aguila_acero');
+  if (s.hs >= 250) giveBadge(prof, 'aguila_ojo');
+  if (s.kills >= 1000) giveBadge(prof, 'aguila_imperial');
+  if ((s.bestWinStreak || 0) >= 3) giveBadge(prof, 'estrella_laurel');
+  if ((s.bestWinStreak || 0) >= 5) giveBadge(prof, 'estrella_oro');
+  if (s.matches >= 200) giveBadge(prof, 'estrella_servicio');
+  if (prof.level >= 50) giveBadge(prof, 'estrella_mando');
+  if ((s.flawless || 0) >= 3) giveBadge(prof, 'tres_estrellas');
+  if ((s.bombWins || 0) >= 10) giveBadge(prof, 'artificiero');
+  if ((s.bestStreak || 0) >= 15) giveBadge(prof, 'cinco_estrellas');
+  trophyBadges(prof);
   if ((s.special || 0) >= 1 || prof.skins.some(o => rarOf(skinById(o.id).rarity).star)) giveBadge(prof, 'special');
 }
 function applyLevelRewards() {
@@ -6010,8 +6412,8 @@ function t1Finish(t) {
   t.status = 'FINALIZADO'; t.winner = win; t.finalist = fin; t.ended = Date.now();
   if (t.prize > 0) payTo(win, t.prize);
   const tc = trophyCfg(), mk = tier => ({ id: t.id + ':' + tier, tid: t.id, tname: t.name + ' · 1 vs 1', tier, date: t.ended, official: !!t.official });
-  grant(win, { badge: 'champion', trophy: mk('campeon') });
-  if (fin) grant(fin, { badge: 'finalist', trophy: mk('finalista'), coins: tc.finalista.coins || 0 });
+  grant(win, { badge: 'champion', trophy: mk('campeon'), cosm: 'bn_campeon' });
+  if (fin) grant(fin, { badge: 'finalist', trophy: mk('finalista'), coins: tc.finalista.coins || 0, cosm: 'bn_finalista' });
   t.participants.filter(k => k !== win && k !== fin).forEach(k => grant(k, { badge: 'competitor', trophy: mk('participante'), coins: tc.participante.coins || 0 }));
 }
 function renderT1() {
@@ -6023,7 +6425,7 @@ function renderT1() {
     const inIt = t.participants.includes(me), left = T1_MAX - t.participants.length, own = isOwner();
     const nm = k => k ? `<span data-pp="${esc(k)}" class="pp">${esc(nameOf(k))}</span>` : '<i class="meta">pase directo</i>';
     const bracket = t.rounds ? `<div class="t1-br">${t.rounds.map((R, ri) => `<div class="t1-col"><div class="t1-rt">${T1_ROUND(R.length * 2)}</div>${R.map((m, mi) => `<div class="t1-m">${['a', 'b'].map(sd => `<div class="t1-p ${m.w && m[sd] === m.w ? 'w' : m.w ? 'l' : ''}">${nm(m[sd])}${own && t.status === 'EN CURSO' && !m.w && m.a && m.b ? `<button class="btn t1-win" data-t1w="${t.id}:${ri}:${mi}:${sd}">Gana</button>` : ''}</div>`).join('')}</div>`).join('')}</div>`).join('')}</div>` : '';
-    return `<div class="card t1-card" style="margin:0"><div class="row" style="justify-content:space-between;margin:0;align-items:flex-start"><div>
+    return `<div class="card t1-card" style="margin:0">${tourHero(t)}<div class="row" style="justify-content:space-between;margin:0;align-items:flex-start"><div>
         <b style="font-size:17px">${esc(t.name)}</b> <span class="tag" style="background:var(--red)">1 VS 1</span> <span class="tag" style="border:1px solid var(--line)">${t.status}</span>
         <div class="meta" style="font-size:12px;margin-top:4px">${esc((MAPS[t.map] || {}).name || t.map)} · al mejor de ${t.bo} · premio <b style="color:#fff">${fmt(t.prize)}</b> créditos · ${dt(t.start)} → ${dt(t.end)}</div>
         <div class="t1-slots"><i style="width:${t.participants.length / T1_MAX * 100}%"></i></div><div class="meta" style="font-size:12px">${t.participants.length}/${T1_MAX} inscritos · ${t.status === 'ABIERTO' ? (left ? `quedan <b style="color:#fff">${left}</b> cupos` : 'lleno') : t.winner ? '🏆 Campeón: ' + nameOf(t.winner) : 'en juego'}</div>
@@ -6083,8 +6485,8 @@ document.addEventListener('click', e => {
     t.status = 'FINALIZADO'; t.winner = win.k; t.finalist = fin.k; t.ended = Date.now(); payTo(win.k, t.prize);
     // Trofeos: campeón, finalista y estrella de participante para el resto de inscritos
     const tc = trophyCfg(), mk = tier => ({ id: t.id + ':' + tier, tid: t.id, tname: t.name, tier, date: t.ended, official: !!t.official });
-    grant(win.k, { badge: 'champion', trophy: mk('campeon') });
-    grant(fin.k, { badge: 'finalist', trophy: mk('finalista'), coins: tc.finalista.coins || 0 });
+    grant(win.k, { badge: 'champion', trophy: mk('campeon'), cosm: 'bn_campeon' });
+    grant(fin.k, { badge: 'finalist', trophy: mk('finalista'), coins: tc.finalista.coins || 0, cosm: 'bn_finalista' });
     t.participants.filter(k => k !== win.k && k !== fin.k).forEach(k => grant(k, { badge: 'competitor', trophy: mk('participante'), coins: tc.participante.coins || 0 }));
     flash('tr-msg', `🏆 Campeón: ${nameOf(win.k)} (+${fmt(t.prize)} créditos) · Finalista: ${nameOf(fin.k)} · ${Math.max(0, t.participants.length - (t.participants.includes(win.k) ? 1 : 0) - (t.participants.includes(fin.k) ? 1 : 0))} estrellas de participante entregadas`, true);
   }
@@ -6557,7 +6959,8 @@ function claimChallenge(id) {
   sfx.click(); toast('Reto completado: ' + c.name + ' · ' + rewardText(r));
 }
 // Nivel de cada insignia: 1 = blanca (básica) · 2 = roja · 3 = élite (negra y roja con brillo)
-const BADGE_TIER = { season_top: 3, best50: 2, top100: 1, founder: 3, champion: 3, finalist: 2, competitor: 1, elite: 3, legend: 3, streak10: 3, mvp: 3, special: 3,
+const BADGE_TIER = { aguila_acero: 2, aguila_ojo: 2, aguila_nido: 2, aguila_imperial: 3, aguila_laureada: 3, aguila_suprema: 3, estrella_laurel: 2, estrella_oro: 3, estrella_servicio: 2, estrella_mando: 3, tres_estrellas: 2, artificiero: 2, cinco_estrellas: 3,
+  season_top: 3, best50: 2, top100: 1, founder: 3, champion: 3, finalist: 2, competitor: 1, elite: 3, legend: 3, streak10: 3, mvp: 3, special: 3,
   rank_teniente: 2, rank_comandante: 3, centurion: 2, headhunter: 2, winner: 2, flawless: 2, sniper50: 2, spray100: 2, veteran: 2, traveler: 2, level20: 2, tycoon: 2, challenger: 2, knife25: 2, crates10: 2 };
 const TIER_NAME = { 1: 'BÁSICA', 2: 'AVANZADA', 3: 'ÉLITE' };
 const badgeTier = b => BADGE_TIER[b.id] || (b.custom || (DB.customBadges || []).includes(b) ? 2 : 1);
@@ -6567,7 +6970,9 @@ function badgeProgress(pr, id) {
     elite: [pr.mmr, 5880], rank_teniente: [pr.mmr, 2520], rank_comandante: [pr.mmr, 4200], streak5: [s.bestStreak, 5], streak10: [s.bestStreak, 10], flawless: [s.flawless, 1], perfect: [s.perfect, 1], sharp: [s.bestAcc, 60],
     sniper50: [wk.k_sniper, 50], shotgun30: [wk.k_shotgun, 30], pistol30: [wk.k_pistol, 30], spray100: [wk.k_auto, 100], veteran: [s.matches, 50], legend: [s.kills, 500],
     traveler: [Object.keys(MAPS).filter(m => (s.maps || {})[m]).length, Object.keys(MAPS).length], level20: [pr.level, 20], tycoon: [pr.coins, 25000], challenger: [s.chal, 10],
-    knife1: [wk.k_knife, 1], knife25: [wk.k_knife, 25], crates10: [s.crates, 10], special: [s.special, 1] }[id];
+    knife1: [wk.k_knife, 1], knife25: [wk.k_knife, 25], crates10: [s.crates, 10], special: [s.special, 1],
+    aguila_acero: [s.wins, 50], aguila_ojo: [s.hs, 250], aguila_nido: [(pr.trophies || []).length, 5], aguila_imperial: [s.kills, 1000], aguila_laureada: [(pr.trophies || []).filter(t => t.tier === 'campeon').length, 3],
+    estrella_laurel: [s.bestWinStreak, 3], estrella_oro: [s.bestWinStreak, 5], estrella_servicio: [s.matches, 200], estrella_mando: [pr.level, 50], tres_estrellas: [s.flawless, 3], artificiero: [s.bombWins, 10], cinco_estrellas: [s.bestStreak, 15] }[id];
   return P2 ? [Math.min(P2[0] || 0, P2[1]), P2[1]] : null;
 }
 // Medallón hexagonal de insignia: Básica = plata, Avanzada = bronce, Élite = oro con laureles y resplandor
@@ -6577,8 +6982,196 @@ const MEDAL_SHAPE = { champion: 'wings', finalist: 'wings', competitor: 'wings',
   sniper50: 'tri', shotgun30: 'tri', pistol30: 'tri', spray100: 'tri', knife1: 'tri', knife25: 'tri', headhunter: 'tri', sharp: 'tri',
   centurion: 'gear', veteran: 'gear', legend: 'gear', collector: 'gear', crates10: 'gear', tycoon: 'gear', traveler: 'gear',
   streak5: 'xplate', streak10: 'xplate', flawless: 'xplate', perfect: 'xplate', first_blood: 'xplate', winner: 'xplate',
-  elite: 'star', level20: 'star', challenger: 'star', rank_teniente: 'star', rank_comandante: 'star', special: 'star' };
+  elite: 'star', level20: 'star', challenger: 'star', rank_teniente: 'star', rank_comandante: 'star', special: 'star',
+  aguila_acero: 'eagle', aguila_ojo: 'eagle', aguila_nido: 'eagle', aguila_imperial: 'eagle', aguila_laureada: 'eagle', aguila_suprema: 'eagle',
+  estrella_laurel: 'laurel', estrella_oro: 'laurel', estrella_servicio: 'laurel', estrella_mando: 'laurel', tres_estrellas: 'stars', artificiero: 'stars', cinco_estrellas: 'stars' };
+const HONOR_SHAPES = ['eagle', 'laurel', 'stars'];
 function medalShape(b) { if (MEDAL_SHAPE[b.id]) return MEDAL_SHAPE[b.id]; let h = 0; for (const c of String(b.id)) h = (h * 31 + c.charCodeAt(0)) | 0; return ['star', 'wings', 'tri', 'gear', 'xplate'][Math.abs(h) % 5]; }
+/* =====================================================================
+   12-12-2026 · LOGROS DE ESTRELLAS Y ÁGUILAS LAUREADAS + BANNERS DE HONOR
+   Todo es diseño propio (geometría trazada a mano en este archivo):
+   no usa emblemas, águilas ni marcas de otros juegos, ligas o ESL.
+   ===================================================================== */
+const HONOR_RED = '#e10f1a';
+const noAnimUI = () => document.documentElement.classList.contains('no-anim');
+const xmlEsc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
+// estrella de 5 puntas como trazo SVG
+function star5(cx, cy, R, r = R * 0.42, rot = -90) {
+  let d = ''; for (let i = 0; i < 10; i++) { const a = (rot + i * 36) * Math.PI / 180, rr = i % 2 ? r : R; d += (i ? 'L' : 'M') + (cx + Math.cos(a) * rr).toFixed(1) + ' ' + (cy + Math.sin(a) * rr).toFixed(1); }
+  return d + 'Z';
+}
+const star4 = (x, y, r) => `M${x} ${y - r}L${x + r * .26} ${y - r * .26}L${x + r} ${y}L${x + r * .26} ${y + r * .26}L${x} ${y + r}L${x - r * .26} ${y + r * .26}L${x - r} ${y}L${x - r * .26} ${y - r * .26}Z`;
+// Corona de laurel en una caja de 100×100: dos ramas que suben desde una cinta
+function laurelGeo(fill, edge, ribbon, o = {}) {
+  const cx = 50, cy = o.cy || 52, R = o.r || 40, n = o.n || 8, a0 = 104, a1 = 236;
+  const p = (a, r) => [cx + Math.cos(a * Math.PI / 180) * r, cy + Math.sin(a * Math.PI / 180) * r];
+  let br = '';
+  const [sx, sy] = p(a0, R), [ex, ey] = p(a1, R);
+  br += `<path d='M${sx.toFixed(1)} ${sy.toFixed(1)}A${R} ${R} 0 0 1 ${ex.toFixed(1)} ${ey.toFixed(1)}' fill='none' stroke='${fill}' stroke-width='1.8' stroke-linecap='round'/>`;
+  for (let i = 0; i < n; i++) {
+    const a = a0 + (a1 - a0) * (i + 0.45) / n, L = 11.5 - i * 0.55, W = 3.4 - i * 0.12, tan = a + 90;
+    [[R + 1.2, -32], [R - 1.2, 32]].forEach(([rr, tilt]) => {
+      const [x, y] = p(a, rr);
+      br += `<path d='M0 0Q${(L / 2).toFixed(1)} ${-W} ${L} 0Q${(L / 2).toFixed(1)} ${W} 0 0Z' transform='translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(tan + tilt).toFixed(1)})' fill='${fill}' stroke='${edge}' stroke-width='.6'/>`;
+    });
+  }
+  const [tx, ty] = p(a1 + 3, R);
+  br += `<path d='M0 0Q4 -2.6 8 0Q4 2.6 0 0Z' transform='translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(${a1 + 70})' fill='${fill}' stroke='${edge}' stroke-width='.6'/>`;
+  let out = `<g>${br}</g><g transform='translate(100 0) scale(-1 1)'>${br}</g>`;
+  if (ribbon) { const y = cy + R - 1; out += `<path d='M50 ${y}L38 ${y + 9}L41 ${y + 3}L34 ${y + 2}L46 ${y - 3}Z' fill='${ribbon}' stroke='${edge}' stroke-width='.7'/><path d='M50 ${y}L62 ${y + 9}L59 ${y + 3}L66 ${y + 2}L54 ${y - 3}Z' fill='${ribbon}' stroke='${edge}' stroke-width='.7'/><circle cx='50' cy='${y}' r='3.2' fill='${ribbon}' stroke='${edge}' stroke-width='.7'/>`; }
+  return out;
+}
+// Águila propia (geométrica, de frente con la cabeza de perfil) en una caja de 100×100
+function eagleGeo(G, K, S, D) {
+  let o = '';
+  [-1, 1].forEach(sd => {
+    for (let i = 0; i < 5; i++) {
+      const rx = 50 + sd * 6, ry = 33 + i * 4.4, tx = 50 + sd * (44 - i * 4.6), ty = 11 + i * 8.6;
+      o += `<path d='M${rx} ${ry}L${tx.toFixed(1)} ${ty.toFixed(1)}L${(tx - sd * 3.4).toFixed(1)} ${(ty + 6.4).toFixed(1)}L${rx} ${ry + 7.5}Z' fill='${i % 2 ? K : G}' ${S}/>`;
+    }
+  });
+  o += `<path d='M44 56L38.5 70L45 66.5L50 75L55 66.5L61.5 70L56 56Z' fill='${G}' ${S}/>`;
+  o += `<path d='M42.5 31Q50 27 57.5 31L59.5 50Q56.5 59 50 61Q43.5 59 40.5 50Z' fill='${K}' ${S}/>`;
+  o += `<path d='M45 35.5H55V45Q55 50.5 50 53.5Q45 50.5 45 45Z' fill='${D}' stroke='${G}' stroke-width='1.3'/><path d='${star5(50, 43.2, 4.6)}' fill='${G}'/>`;
+  o += `<path d='M44.5 31Q43 21.5 50.5 18.8Q57.5 18.4 57.6 25.2L56.4 31.5Z' fill='${G}' ${S}/><path d='M45.6 21.6L37.6 23.6L40.4 27.4L45.4 27.6Z' fill='${G}' ${S}/><circle cx='48.3' cy='23' r='1.25' fill='#050505'/>`;
+  o += `<path d='M44.5 58.5l-3.4 4.4M47 59.5l-1.4 5M55.5 58.5l3.4 4.4M53 59.5l1.4 5' stroke='${G}' stroke-width='1.6' stroke-linecap='round'/>`;
+  return o;
+}
+// Brillo animado de las medallas de élite (se apaga con «Animaciones de la interfaz» desactivado)
+function medalShine(id, clip) {
+  if (noAnimUI()) return '';
+  return `<clipPath id="${id}cl"><path d="${clip}"/></clipPath><g clip-path="url(#${id}cl)"><rect x="-60" y="0" width="26" height="100" fill="#fff" opacity=".22" transform="skewX(-20)"><animate attributeName="x" values="-60;-60;140" keyTimes="0;.55;1" dur="4.2s" repeatCount="indefinite"/></rect></g>
+    <path d="${star4(80, 18, 5)}" fill="#fff"><animate attributeName="opacity" values="0;1;0" dur="2.6s" repeatCount="indefinite"/></path><path d="${star4(22, 76, 3.5)}" fill="#fff"><animate attributeName="opacity" values="0;1;0" dur="2.6s" begin="1.3s" repeatCount="indefinite"/></path>`;
+}
+const CIRC = 'M50 4A46 46 0 1 1 49.9 4Z';
+// dibujo de las formas nuevas dentro de badgeMedal: águila laureada, estrella laureada y galones con estrellas
+function honorMedalArt(sh, b, t, id, K, G, S) {
+  let a = '';
+  const D = `url(#${id}c)`, nst = Math.max(1, Math.min(5, b.stars || t));
+  if (sh === 'eagle') {
+    a += `<circle cx="50" cy="50" r="46" fill="${K}" ${S}/><circle cx="50" cy="50" r="41" fill="${D}" stroke="${G}" stroke-width="1.3"/><circle cx="50" cy="50" r="41" fill="url(#${id}h)"/>`;
+    a += `<g transform="translate(50 52) scale(.95) translate(-50 -52)">${laurelGeo(G, '#050505', t >= 2 ? HONOR_RED : '')}</g>`;
+    a += `<g transform="translate(50 49) scale(.8) translate(-50 -44)">${eagleGeo(G, K, S, D)}</g>`;
+    for (let i = 0; i < nst; i++) { const x = 50 + (i - (nst - 1) / 2) * 8.5; a += `<path d="${star5(x, 10.5 + Math.abs(i - (nst - 1) / 2) * 1.6, 3.6)}" fill="${G}" stroke="#050505" stroke-width=".6"/>`; }
+    if (t >= 3) a += medalShine(id, CIRC);
+  } else if (sh === 'laurel') {
+    a += `<circle cx="50" cy="50" r="46" fill="${K}" ${S}/><circle cx="50" cy="50" r="40" fill="${D}"/><circle cx="50" cy="50" r="40" fill="url(#${id}h)"/>`;
+    a += laurelGeo(G, '#050505', t >= 2 ? HONOR_RED : '', { r: 38, cy: 51 });
+    a += `<path d="${star5(50, 50, 21)}" fill="${G}" ${S}/><path d="${star5(50, 50, 13, 5.5)}" fill="${D}" stroke="${G}" stroke-width="1"/><path d="${star5(50, 50, 6)}" fill="${G}"/>`;
+    for (let i = 0; i < nst; i++) { const x = 50 + (i - (nst - 1) / 2) * 8; a += `<path d="${star5(x, 18, 2.8)}" fill="#fff" opacity=".92"/>`; }
+    if (t >= 3) a += medalShine(id, CIRC);
+  } else { // 'stars': galón con estrellas y chevrones
+    const sp = 'M14 8H86V58L50 94L14 58Z';
+    a += `<path d="${sp}" fill="${K}" ${S}/><path d="M20 14H80V55.5L50 85L20 55.5Z" fill="${D}" stroke="${G}" stroke-width="1.3"/><path d="M20 14H80V55.5L50 85L20 55.5Z" fill="url(#${id}h)"/>`;
+    a += `<path d="M14 8H86L82 14H18Z" fill="${G}" ${S}/>`;
+    for (let i = 0; i < nst; i++) { const off = i - (nst - 1) / 2, x = 50 + off * (nst > 3 ? 11.5 : 14), y = 33 + Math.abs(off) * 3; a += `<path d="${star5(x, y, nst > 3 ? 6 : 7.5)}" fill="${G}" stroke="#050505" stroke-width=".8"/>`; }
+    a += `<path d="M28 52L50 64L72 52V58.5L50 70.5L28 58.5Z" fill="${G}" stroke="#050505" stroke-width=".8"/><path d="M33 62.5L50 72L67 62.5V68L50 77.5L33 68Z" fill="${t >= 2 ? HONOR_RED : G}" stroke="#050505" stroke-width=".8"/>`;
+    if (t >= 3) a += medalShine(id, sp);
+  }
+  return a;
+}
+
+/* ---------- Banners de honor (SVG animado) ---------- */
+const HONOR_PAL = {
+  tchamp:  { hi: '#fff4c4', mid: '#f2b233', lo: '#7a4c0c', bg: '#0b0806', acc: HONOR_RED, label: 'CAMPEÓN', sub: 'TORNEO OFICIAL', emb: 'eagle', stars: 3 },
+  tfinal:  { hi: '#ffffff', mid: '#c3cad3', lo: '#4a525c', bg: '#08090b', acc: HONOR_RED, label: 'FINALISTA', sub: 'TORNEO OFICIAL', emb: 'eagle', stars: 2 },
+  tpodium: { hi: '#fff4c4', mid: '#f2b233', lo: '#7a4c0c', bg: '#120304', acc: HONOR_RED, label: 'PODIO', sub: 'CLASIFICACIÓN MENSUAL', emb: 'laurel', stars: 3, rays: 1 },
+  tbest:   { hi: '#ffffff', mid: '#ff4a52', lo: '#5a0408', bg: '#0a0a0b', acc: HONOR_RED, label: 'LOS MEJORES', sub: 'TOP 50 DEL MES', emb: 'laurel', stars: 2 },
+  eagle:   { hi: '#ffffff', mid: '#e10f1a', lo: '#4a0306', bg: '#070707', acc: '#ff2a33', label: '', sub: '', emb: 'eagle', stars: 0, big: 1 },
+  constel: { hi: '#ffffff', mid: '#ff3b44', lo: '#5a0408', bg: '#050506', acc: HONOR_RED, label: '', sub: '', emb: '', stars: 0, constel: 1 },
+  laurelbn:{ hi: '#ffffff', mid: '#f2f2f2', lo: '#8a8f96', bg: '#140203', acc: HONOR_RED, label: '', sub: '', emb: 'laurel', stars: 0, rays: 1 }
+};
+const honorCache = {};
+function honorDefs(P) {
+  return `<linearGradient id='m' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${P.hi}'/><stop offset='.45' stop-color='${P.mid}'/><stop offset='.62' stop-color='${P.lo}'/><stop offset='1' stop-color='${P.hi}'/></linearGradient>
+  <linearGradient id='k' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#3a3e45'/><stop offset='.5' stop-color='#15171b'/><stop offset='1' stop-color='#050506'/></linearGradient>
+  <radialGradient id='dk' cx='.5' cy='.4' r='.6'><stop offset='0' stop-color='#2a2d33'/><stop offset='1' stop-color='#060708'/></radialGradient>
+  <radialGradient id='halo' cx='.5' cy='.5' r='.5'><stop offset='0' stop-color='${P.acc}' stop-opacity='.75'/><stop offset='.55' stop-color='${P.acc}' stop-opacity='.18'/><stop offset='1' stop-color='${P.acc}' stop-opacity='0'/></radialGradient>
+  <linearGradient id='bgG' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='${P.bg}'/><stop offset='.55' stop-color='${P.bg}'/><stop offset='1' stop-color='${P.lo}' stop-opacity='.9'/></linearGradient>
+  <linearGradient id='sh' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#fff' stop-opacity='0'/><stop offset='.5' stop-color='#fff' stop-opacity='.28'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></linearGradient>
+  <pattern id='hx' width='14' height='14' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><rect width='14' height='14' fill='none'/><path d='M0 0V14' stroke='${P.acc}' stroke-opacity='.10' stroke-width='3'/></pattern>`;
+}
+// Efectos compartidos: chispas que suben, estrellas que titilan y barrido de luz
+function honorFX(W, H, P, seed, n = 12) {
+  let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; let o = '';
+  for (let i = 0; i < n; i++) { const x = (W * 0.5 + rnd() * W * 0.5).toFixed(0), d = (2.8 + rnd() * 3).toFixed(2), b = (rnd() * 4).toFixed(2), r = (1 + rnd() * 1.8).toFixed(1);
+    o += `<circle cx='${x}' cy='${H + 6}' r='${r}' fill='${i % 3 ? P.mid : P.hi}'><animate attributeName='cy' values='${H + 6};-8' dur='${d}s' begin='${b}s' repeatCount='indefinite'/><animate attributeName='opacity' values='0;1;0' dur='${d}s' begin='${b}s' repeatCount='indefinite'/></circle>`; }
+  for (let i = 0; i < n; i++) { const x = rnd() * W, y = 8 + rnd() * (H - 16), r = 2 + rnd() * 4.5, d = (1.4 + rnd() * 2.4).toFixed(2), b = (rnd() * 2).toFixed(2);
+    o += `<path d='${star4(+x.toFixed(1), +y.toFixed(1), +r.toFixed(1))}' fill='${i % 2 ? '#fff' : P.hi}'><animate attributeName='opacity' values='.1;1;.1' dur='${d}s' begin='${b}s' repeatCount='indefinite'/></path>`; }
+  o += `<rect x='-200' y='0' width='140' height='${H}' fill='url(#sh)' transform='skewX(-20)'><animate attributeName='x' values='-220;${W + 160}' dur='3.6s' repeatCount='indefinite'/></rect>`;
+  return o;
+}
+function honorEmblem(P, cx, cy, sc) {
+  const S = `stroke='#050505' stroke-width='1.2' stroke-linejoin='round'`;
+  let e = `<circle cx='${cx}' cy='${cy}' r='${62 * sc / 1.5}' fill='url(#halo)'><animate attributeName='opacity' values='.45;1;.45' dur='2.6s' repeatCount='indefinite'/></circle>`;
+  if (P.rays) { let r = ''; for (let i = 0; i < 16; i++) r += `<path d='M0 0L${(-5 * sc).toFixed(1)} ${(-120 * sc / 1.5).toFixed(1)}H${(5 * sc).toFixed(1)}Z' fill='${P.hi}' opacity='.10' transform='rotate(${i * 22.5})'/>`;
+    e += `<g transform='translate(${cx} ${cy})'><g>${r}<animateTransform attributeName='transform' type='rotate' from='0' to='360' dur='28s' repeatCount='indefinite'/></g></g>`; }
+  const g = `transform='translate(${cx - 50 * sc} ${cy - 50 * sc}) scale(${sc})'`;
+  if (P.emb === 'eagle') {
+    e += `<g ${g}>${laurelGeo('url(#m)', '#050505', P.big ? '' : P.acc)}<g transform='translate(50 50) scale(.82) translate(-50 -44)'>${eagleGeo('url(#m)', 'url(#k)', S, 'url(#dk)')}</g></g>`;
+  } else if (P.emb === 'laurel') {
+    e += `<g ${g}>${laurelGeo('url(#m)', '#050505', P.acc)}<path d='${star5(50, 50, 22)}' fill='url(#m)' ${S}/><path d='${star5(50, 50, 13, 5.5)}' fill='url(#dk)' stroke='url(#m)'/><path d='${star5(50, 50, 6)}' fill='url(#m)'/></g>`;
+  }
+  for (let i = 0; i < (P.stars || 0); i++) { const off = i - (P.stars - 1) / 2; e += `<path d='${star5(cx + off * 22 * sc / 1.5, cy - 66 * sc / 1.5 + Math.abs(off) * 5, 8 * sc / 1.5)}' fill='url(#m)' stroke='#050505' stroke-width='1'><animate attributeName='opacity' values='.7;1;.7' dur='1.8s' begin='${i * 0.3}s' repeatCount='indefinite'/></path>`; }
+  return e;
+}
+function honorBannerURL(c) {
+  const key = c.id + ':' + c.mode; if (honorCache[key]) return honorCache[key];
+  const P = HONOR_PAL[c.mode] || HONOR_PAL.tchamp, W = 1200, H = 200;
+  let body = `<rect width='${W}' height='${H}' fill='url(#bgG)'/><rect width='${W}' height='${H}' fill='url(#hx)'/>`;
+  if (P.constel) {
+    let s = 4242; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, pts = [];
+    for (let i = 0; i < 44; i++) pts.push([rnd() * W * 1.1, 10 + rnd() * (H - 20)]);
+    let net = ''; pts.forEach((p, i) => { const q = pts[(i * 7 + 3) % pts.length]; if (Math.hypot(p[0] - q[0], p[1] - q[1]) < 170) net += `<path d='M${p[0].toFixed(0)} ${p[1].toFixed(0)}L${q[0].toFixed(0)} ${q[1].toFixed(0)}' stroke='${P.mid}' stroke-opacity='.45' stroke-width='1'/>`; });
+    pts.forEach((p, i) => net += `<path d='${i % 4 ? star4(+p[0].toFixed(0), +p[1].toFixed(0), 3 + (i % 3) * 1.5) : star5(p[0], p[1], 7)}' fill='${i % 4 ? '#fff' : P.mid}'><animate attributeName='opacity' values='.3;1;.3' dur='${(1.6 + (i % 5) * 0.5).toFixed(1)}s' begin='${(i % 7) * 0.3}s' repeatCount='indefinite'/></path>`);
+    body += `<g>${net}<animateTransform attributeName='transform' type='translate' values='0 0;-100 0;0 0' dur='30s' repeatCount='indefinite'/></g>`;
+    body += `<path d='${star5(W - 100, 100, 46)}' fill='none' stroke='${P.mid}' stroke-width='3'><animate attributeName='stroke-opacity' values='.3;1;.3' dur='2.4s' repeatCount='indefinite'/></path><path d='${star5(W - 100, 100, 30)}' fill='${P.mid}' opacity='.85'/>`;
+    body += honorFX(W, H, P, 77, 6);
+  } else {
+    const big = P.big ? 2.3 : 1.65, cx = W - (P.big ? 130 : 100), cy = P.big ? 108 : 104;
+    if (P.big) body += `<path d='M${W - 600} 150L${W} 40V64L${W - 600} 174Z' fill='${P.mid}' opacity='.22'/><path d='M${W - 600} 168L${W} 58V62L${W - 600} 172Z' fill='#fff' opacity='.35'/>`;
+    body += honorFX(W, H, P, (c.mode.length * 7919) % 2147483646 + 1);
+    body += honorEmblem(P, cx, cy, big);
+    if (P.label) body += `<rect x='${W - 350}' y='150' width='176' height='26' rx='3' fill='${P.acc}'/><text x='${W - 262}' y='169' text-anchor='middle' font-family='Oxanium,Arial Black,Arial' font-weight='800' font-size='17' letter-spacing='3' fill='#fff'>${xmlEsc(P.label)}</text><text x='${W - 262}' y='192' text-anchor='middle' font-family='Oxanium,Arial' font-weight='700' font-size='9' letter-spacing='2.5' fill='${P.hi}' opacity='.8'>${xmlEsc(P.sub)}</text>`;
+  }
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W} ${H}' preserveAspectRatio='xMaxYMid slice'><defs>${honorDefs(P)}</defs>${body}</svg>`;
+  return (honorCache[key] = `url('data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27')}')`);
+}
+// Fondo animado para la cabecera de cada torneo y de la clasificación (el texto va encima en HTML)
+function heroBannerURL(kind) {
+  const key = 'hero:' + kind; if (honorCache[key]) return honorCache[key];
+  const P = kind === 'done' ? { ...HONOR_PAL.tchamp, stars: 3 } : kind === 'ladder' ? { ...HONOR_PAL.tpodium, stars: 3 } : { ...HONOR_PAL.tbest, hi: '#ffffff', mid: '#ff5a62', stars: kind === 'live' ? 2 : 1, rays: kind === 'live' ? 1 : 0 };
+  P.emb = kind === 'ladder' ? 'laurel' : 'eagle'; P.big = 0;
+  const W = 1200, H = 150;
+  let body = `<rect width='${W}' height='${H}' fill='url(#bgG)'/><rect width='${W}' height='${H}' fill='url(#hx)'/>`;
+  body += `<path d='M0 ${H}L${W * 0.62} ${H}L${W * 0.70} 0L${W} 0V${H}Z' fill='${P.lo}' opacity='.35'/><path d='M${W * 0.62} ${H}L${W * 0.70} 0' stroke='${P.mid}' stroke-width='3' opacity='.8'/><path d='M${W * 0.64} ${H}L${W * 0.72} 0' stroke='#fff' stroke-width='1' opacity='.35'/>`;
+  body += honorFX(W, H, P, kind.length * 104729 % 2147483646 + 3, 16);
+  body += honorEmblem(P, 1095, 80, 1.15);
+  if (kind === 'live') body += `<circle cx='1180' cy='18' r='6' fill='${HONOR_RED}'><animate attributeName='opacity' values='1;.2;1' dur='1s' repeatCount='indefinite'/></circle>`;
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W} ${H}' preserveAspectRatio='xMaxYMid slice'><defs>${honorDefs(P)}</defs>${body}</svg>`;
+  return (honorCache[key] = `url('data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27')}')`);
+}
+function tourHero(t) {
+  const kind = t.status === 'FINALIZADO' ? 'done' : t.status === 'EN CURSO' ? 'live' : 'open';
+  const lab = { open: 'INSCRIPCIONES ABIERTAS', live: 'EN VIVO', done: 'FINALIZADO' }[kind];
+  const sub = (t.type === '1v1' ? '1 VS 1 · ' : t.official ? 'OFICIAL · ' : '') + 'PREMIO ' + fmt(t.prize || 0) + ' CRÉDITOS';
+  return `<div class="t-hero k-${kind}" style="background-image:${heroBannerURL(kind).replace(/"/g, "'")}"><div class="th-in"><span class="th-tag">${lab}</span><b>${esc(t.name)}</b><small>${esc(sub)}</small>${t.winner ? `<span class="th-champ">🏆 ${esc(nameOf(t.winner))}${t.finalist ? ` <i>· finalista ${esc(nameOf(t.finalist))}</i>` : ''}</span>` : ''}</div></div>`;
+}
+// Salón de los mejores (cabecera de la clasificación): podio con los 3 primeros
+function ladderHero(list) {
+  const top = list.slice(0, 3), med = ['ORO', 'PLATA', 'BRONCE'], col = ['#f2b233', '#d9dee5', '#c47a3c'];
+  return `<div class="t-hero lad-hero" style="background-image:${heroBannerURL('ladder').replace(/"/g, "'")}"><div class="th-in"><span class="th-tag">SALÓN DE LOS MEJORES</span><b>Temporada de ${esc(monthName(monthId()))}</b>
+    <div class="lh-pod">${top.map((p, i) => `<span class="lh-p" style="--mc:${col[i]}"><svg viewBox="0 0 100 100" width="26" height="26"><path d="${star5(50, 52, 44)}" fill="${col[i]}" stroke="#050505" stroke-width="5"/></svg><span><em>${med[i]}</em><b data-pp="${esc(p.key)}" class="pp">${esc(p.user)}</b><small>${p.mmr} MMR</small></span></span>`).join('') || '<small>Aún no hay jugadores en la clasificación.</small>'}</div></div></div>`;
+}
+// Logros que dependen de trofeos (se revisan al entregar un trofeo)
+function trophyBadges(pr) {
+  const tr = pr.trophies || [];
+  if (tr.filter(t => t.tier === 'campeon').length >= 3) giveBadge(pr, 'aguila_laureada');
+  if (tr.length >= 5) giveBadge(pr, 'aguila_nido');
+}
+// Banners de honor: no se venden, se ganan. Texto que se muestra en la TIENDA.
+const HONOR_HOW = { bn_campeon: 'Gana un torneo', bn_finalista: 'Llega a la final de un torneo', bn_podio: 'Termina un mes en el top 3', bn_mejores: 'Termina un mes entre los puestos 4 y 50' };
+
 function badgeMedal(b, size = 52) {
   const t = badgeTier(b), id = artId('bd'), sh = medalShape(b);
   const gold = ['', '#c9a640', '#e8b830', '#ffd24a'][t], goldHi = ['', '#efe0a8', '#ffe58a', '#fff2b8'][t], goldLo = ['', '#6e5718', '#8a6410', '#9a6a08'][t];
@@ -6592,7 +7185,9 @@ function badgeMedal(b, size = 52) {
   const K = `url(#${id}k)`, G = `url(#${id}g)`, S = 'stroke="#050505" stroke-width="1.4" stroke-linejoin="round"';
   const scratch = d => `<path d="${d}" fill="url(#${id}h)"/>`;
   let a = '';
-  if (sh === 'star') {
+  if (HONOR_SHAPES.includes(sh)) {
+    a += honorMedalArt(sh, b, t, id, K, G, S);
+  } else if (sh === 'star') {
     const sq = 'M50 6L94 50L50 94L6 50Z';
     a += `<path d="${sq}" fill="${K}" ${S}/><path d="M50 14L86 50L50 86L14 50Z" fill="none" stroke="#7b8088" stroke-opacity=".6"/>`;
     a += `<path d="M50 18L58 42L82 50L58 58L50 82L42 58L18 50L42 42Z" fill="url(#${id}c)" ${S}/>${scratch('M50 18L58 42L82 50L58 58L50 82L42 58L18 50L42 42Z')}`;
@@ -6618,7 +7213,7 @@ function badgeMedal(b, size = 52) {
     a += [0, 90, 180, 270].map(arm).join('');
     a += `<circle cx="50" cy="50" r="34" fill="${K}" ${S}/><circle cx="50" cy="50" r="26" fill="url(#${id}c)"/><circle cx="50" cy="50" r="26" fill="url(#${id}t)"/><circle cx="50" cy="50" r="26" fill="none" stroke="#7b8088" stroke-opacity=".7" stroke-width="1.5"/>`;
   }
-  a += `<text x="50" y="${sh === 'tri' ? 58 : sh === 'wings' ? 60 : 62}" text-anchor="middle" font-size="${sh === 'tri' ? 22 : 26}" font-family="'Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',sans-serif" font-weight="700" fill="${G}" stroke="#000" stroke-width="1" paint-order="stroke">${esc(b.icon || '★')}</text>`;
+  if (!HONOR_SHAPES.includes(sh)) a += `<text x="50" y="${sh === 'tri' ? 58 : sh === 'wings' ? 60 : 62}" text-anchor="middle" font-size="${sh === 'tri' ? 22 : 26}" font-family="'Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',sans-serif" font-weight="700" fill="${G}" stroke="#000" stroke-width="1" paint-order="stroke">${esc(b.icon || '★')}</text>`;
   return `<svg class="badge-svg" viewBox="0 0 100 100" width="${size}" height="${size}"><defs>${defs}</defs><g filter="url(#${id}f)">${a}</g></svg>`;
 }
 function badgeCard(b, pr = P) {
@@ -6838,7 +7433,7 @@ function playerCardHTML(p, compact = false) {
   const tr = ((p.showcase || []).map(id => (p.trophies || []).find(t => t.id === id)).filter(Boolean)).concat((p.trophies || []).slice().sort((a, b) => TROPHY_ORDER.indexOf(a.tier) - TROPHY_ORDER.indexOf(b.tier))).filter((t, i, a) => a.indexOf(t) === i).slice(0, 3);
   const wr = s.matches ? Math.round(s.wins / s.matches * 100) : 0;
   const stat = (l, v, hi) => `<div class="pcx-st${hi ? ' hi' : ''}"><b>${v}</b><span>${l}</span></div>`;
-  return `<div class="pcx${compact ? ' sm' : ''}${String(p.banner).startsWith('top_') ? ' topbn' : ''}" style="--bn:${bannerCSS(cosmById(p.banner)).replace(/"/g, "'")}">
+  return `<div class="pcx${compact ? ' sm' : ''}${String(p.banner).startsWith('top_') ? ' topbn' : ''}${cosmCls(cosmById(p.banner)) === 'hbn' ? ' hbn' : ''}" style="--bn:${bannerCSS(cosmById(p.banner)).replace(/"/g, "'")}">
     ${String(p.banner).startsWith('top_') ? `<div class="pcx-plq" style="background-image:${topPlaqueURL(+String(p.banner).slice(4)).replace(/"/g, "'")}"></div>` : ''}<div class="pcx-top"><span class="pcx-lg">${logo ? `<img src="${logo}" alt="">` : ''}TACTICAL STRIKES NB</span><span class="pcx-reg">LATAM · T1</span></div>
     <div class="pcx-id">
       ${framed(cosmById(p.frame), `<div class="frm-in">${esc(p.user.slice(0, 2).toUpperCase())}</div>`, compact ? 52 : 64)}
@@ -7131,13 +7726,13 @@ function renderCosmShop() {
   const own = myCosm();
   $('shop-cosm').innerHTML = allCosm().filter(c => !c.id.endsWith('_base')).map(c => {
     const has = own.includes(c.id), pr = cosmPrice(c);
-    return `<div class="cz-shop">${cosmCard(c, has ? 'eq' : '')}<div class="crate-acts">${has ? '<span class="meta" style="color:#9aa4b0">✔ Tuyo · equípalo en PERFIL</span>' : `<button class="btn" data-czbuy="${esc(c.id)}">Comprar · ${fmt(pr)}</button>`}</div></div>`;
+    return `<div class="cz-shop${c.noshop ? ' honor' : ''}">${cosmCard(c, has ? 'eq' : '')}<div class="crate-acts">${has ? '<span class="meta" style="color:#9aa4b0">✔ Tuyo · equípalo en PERFIL</span>' : c.noshop ? `<span class="meta honor-how">🏅 No se vende · ${esc(HONOR_HOW[c.id] || 'Premio especial')}</span>` : `<button class="btn" data-czbuy="${esc(c.id)}">Comprar · ${fmt(pr)}</button>`}</div></div>`;
   }).join('');
 }
 document.addEventListener('click', e => {
   const q = e.target.closest('[data-czeq]'); if (q) { const c = cosmById(q.dataset.czeq); if (!c) return; if (c.kind === 'banner') P.banner = c.id; else P.frame = c.id; save(); sfx.click(); toast((c.kind === 'banner' ? 'Banner' : 'Marco') + ' equipado: ' + c.name); return renderLobby(); }
   const bb = e.target.closest('[data-czbuy]'); if (bb) { const id = bb.dataset.czbuy; return commit(() => {
-    const c = cosmById(id); if (!c || myCosm().includes(id)) return; const pr = cosmPrice(c);
+    const c = cosmById(id); if (!c || c.noshop || myCosm().includes(id)) return; const pr = cosmPrice(c);
     if (P.coins < pr) return toast('Necesitas ' + fmt(pr) + ' créditos');
     P.coins -= pr; burn('cosmetics', pr); P.cosm.push(id); if (c.kind === 'banner') P.banner = id; else P.frame = id;
     sfx.init(); sfx.buy(); toast('Compraste ' + c.name + ' y ya lo llevas puesto');
@@ -7210,7 +7805,7 @@ function renderExtra() {
   renderT1();
   $('tr-list').innerHTML = DB.tournaments.filter(t => t.type !== '1v1').map(t => {
     const inIt = t.participants.includes(meKey()), mgr = isOwner() || t.creator === meKey();
-    return `<div class="card" style="margin:0"><div class="row" style="justify-content:space-between;margin:0"><div><b style="font-size:17px">${esc(t.name)}</b> ${t.official ? '<span class="tag" style="background:var(--red)">OFICIAL</span>' : ''} <span class="tag" style="border:1px solid var(--line)">${t.status}</span><div class="meta" style="color:#888;font-size:12px">Premio ${fmt(t.prize)} créditos · creado por ${ppLink(t.creator)} · ${t.participants.length} inscritos${(t.finalist ? ' · Finalista: ' + ppLink(t.finalist) : '') + (t.winner ? ' · <b style="color:#fff">Campeón: ' + ppLink(t.winner) + '</b>' : '')}</div></div><div>${t.status === 'ABIERTO' ? (inIt ? `<button class="btn" data-tr="leave:${t.id}">Salir</button>` : `<button class="btn sel" data-tr="join:${t.id}">Inscribirme</button>`) : ''} ${mgr && t.status === 'ABIERTO' ? `<button class="btn" data-tr="end:${t.id}">Jugar final</button> <button class="btn" data-tr="del:${t.id}">Cancelar</button>` : ''}</div></div></div>`;
+    return `<div class="card" style="margin:0">${tourHero(t)}<div class="row" style="justify-content:space-between;margin:0"><div><b style="font-size:17px">${esc(t.name)}</b> ${t.official ? '<span class="tag" style="background:var(--red)">OFICIAL</span>' : ''} <span class="tag" style="border:1px solid var(--line)">${t.status}</span><div class="meta" style="color:#888;font-size:12px">Premio ${fmt(t.prize)} créditos · creado por ${ppLink(t.creator)} · ${t.participants.length} inscritos${(t.finalist ? ' · Finalista: ' + ppLink(t.finalist) : '') + (t.winner ? ' · <b style="color:#fff">Campeón: ' + ppLink(t.winner) + '</b>' : '')}</div></div><div>${t.status === 'ABIERTO' ? (inIt ? `<button class="btn" data-tr="leave:${t.id}">Salir</button>` : `<button class="btn sel" data-tr="join:${t.id}">Inscribirme</button>`) : ''} ${mgr && t.status === 'ABIERTO' ? `<button class="btn" data-tr="end:${t.id}">Jugar final</button> <button class="btn" data-tr="del:${t.id}">Cancelar</button>` : ''}</div></div></div>`;
   }).join('') || '<div class="meta" style="color:#777">No hay torneos publicados.</div>';
 }
 
@@ -7286,7 +7881,7 @@ function sharedOut() {
 }
 
 /* Recompensas para otro jugador: en la nube van a su buzón y las recoge al entrar */
-function applyGrant(pr, g) { if (g.coins) pr.coins = Math.max(0, (pr.coins || 0) + g.coins); if (g.mmr != null) pr.mmr = g.mmr; if (g.crates) addCrate(pr, g.crateId, g.crates); if (g.skin) pr.skins.push(g.skin); if (g.badge) giveBadge(pr, g.badge); if (g.trophy) { pr.trophies = pr.trophies || []; if (!pr.trophies.some(t => t.id === g.trophy.id)) pr.trophies.push(g.trophy); if (!(pr.showcase || []).length) pr.showcase = [g.trophy.id]; } if (g.cosm) { pr.cosm = pr.cosm || []; if (!pr.cosm.includes(g.cosm)) pr.cosm.push(g.cosm); } }
+function applyGrant(pr, g) { if (g.coins) pr.coins = Math.max(0, (pr.coins || 0) + g.coins); if (g.mmr != null) pr.mmr = g.mmr; if (g.crates) addCrate(pr, g.crateId, g.crates); if (g.skin) pr.skins.push(g.skin); if (g.badge) giveBadge(pr, g.badge); if (g.trophy) { pr.trophies = pr.trophies || []; if (!pr.trophies.some(t => t.id === g.trophy.id)) pr.trophies.push(g.trophy); if (!(pr.showcase || []).length) pr.showcase = [g.trophy.id]; pr.badges = pr.badges || []; trophyBadges(pr); } if (g.cosm) { pr.cosm = pr.cosm || []; if (!pr.cosm.includes(g.cosm)) pr.cosm.push(g.cosm); } }
 function grant(key, g) {
   if (!key || key.startsWith('npc:') || isBot(key)) return;
   if (key === DB.current) return applyGrant(P, g);
