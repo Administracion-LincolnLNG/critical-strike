@@ -1052,6 +1052,8 @@ html.no-anim .t-hero.k-live .th-tag{animation:none}
 .frm.fr-orn .frm-in{border-radius:50%!important}
 .frm.fr-orn::after{content:'';position:absolute;inset:-24%;background:var(--orn) center/100% 100% no-repeat;pointer-events:none;z-index:3}
 .cz-fr:has(.fr-orn){height:84px}
+.frm.fr-orn.orn-rob{background:linear-gradient(135deg,#e8ebef,#8a9099 40%,#2a2d33 65%,#b9bfc7)!important}
+.frm.fr-orn.orn-gal{background:linear-gradient(135deg,#b06bff,#4a6bff 50%,#120624)!important}
 </style>
 <style id="ui-simple">
 :focus-visible{outline:2px solid #ff3b3b!important;outline-offset:2px}
@@ -1105,6 +1107,48 @@ html.ui-simple #nav .nav-owner{background:transparent!important;color:#fff!impor
 html.ui-simple #nav .nav-owner.on{background:rgba(var(--acc),.18)!important;box-shadow:inset 0 -2px 0 var(--red)!important}
 /* HUD de partida: paneles sólidos y legibles */
 html.ui-simple #vitals,html.ui-simple #ammo,html.ui-simple #hints,html.ui-simple #feed div,html.ui-simple #score{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(10,11,13,.72)!important;border-color:rgba(255,255,255,.08)!important;box-shadow:none!important}
+</style>
+<style id="constancia">
+#hookbox{position:absolute;right:22px;bottom:112px;width:300px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;background:rgba(12,12,14,.84)!important;border:1px solid rgba(255,255,255,.1)}
+#hookbox .hk-row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#hookbox .label{color:#a3a7ae;font-size:11px}#hookbox b{font-size:14px}
+#hookbox .btn-red{padding:8px 14px;font-size:12px;min-width:84px}
+#hookbox .bar{margin-top:6px;height:7px}#hookbox .hk-note{font-size:11px;color:#c9c9c9;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}
+#hookbox .hk-pass{cursor:pointer;border-top:1px solid rgba(255,255,255,.08);padding-top:9px}#hookbox .hk-go{font-size:22px;color:var(--red-hi)}
+.hk-week{background:var(--red);color:#fff;font-weight:800;font-size:11px;letter-spacing:.06em;text-align:center;padding:5px;border-radius:8px}
+#hk-dbtn.pulse{animation:hkPulse 1.6s ease-in-out infinite}
+@keyframes hkPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,42,53,.6)}50%{box-shadow:0 0 0 8px rgba(255,42,53,0)}}
+html.no-anim #hk-dbtn.pulse{animation:none}
+@media (max-width:900px){#hookbox{display:none}}
+.dl-box{width:min(980px,95vw);max-height:92vh;overflow:auto;position:relative;text-align:left;padding:26px}
+.dl-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:18px}.dl-head h2{margin:4px 0 6px;font-size:26px}
+.dl-streak{margin-right:34px;text-align:center;border:2px solid var(--red);border-radius:16px;padding:8px 18px}.dl-streak b{display:block;font-family:Oxanium;font-size:34px;color:#fff}.dl-streak span{font-size:11px;color:#aaa}
+.dl-grid{display:grid;grid-template-columns:repeat(6,1fr) 1.5fr;gap:10px}
+.dl-day{position:relative;background:#141518;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px 8px;text-align:center;min-height:150px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.dl-day.today{border:2px solid var(--red);background:linear-gradient(180deg,rgba(255,42,53,.22),#141518 70%);box-shadow:0 0 24px rgba(255,42,53,.35)}
+.dl-day.got{opacity:.55}.dl-day.big{background:linear-gradient(180deg,#1d0a0c,#0b0b0d)}
+.dl-n{font-family:Oxanium;font-weight:800;font-size:12px;color:#fff;letter-spacing:.08em}
+.dl-t{font-size:11px;color:#ddd;line-height:1.35}.dl-ok{position:absolute;top:6px;right:8px;color:var(--red-hi);font-weight:900}
+.dl-foot{margin-top:18px;text-align:center}.dl-foot .btn-red{padding:12px 34px;font-size:15px}
+.pt-ic{font-size:26px;color:var(--red-hi);height:54px;display:grid;place-items:center}
+.pt-art{width:100%;display:grid;place-items:center;min-height:54px}.pt-art.bn{height:46px;border-radius:8px;background-size:cover!important;background-position:right center!important}
+.pt-art.fr .frm{margin:10px auto}
+.pass-card{background:linear-gradient(135deg,#140608,#0b0b0d 55%);border:1px solid rgba(255,42,53,.45);border-radius:18px;padding:16px 18px;margin:10px 0 16px}
+.pass-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}.pass-top h3{margin:2px 0 4px;font-size:22px}
+.pass-lvl{font-family:Oxanium;color:#fff}.pass-lvl b{font-size:44px}.pass-lvl span{font-size:16px;color:#aaa;margin-left:4px}
+.wk-on{color:#fff;background:var(--red);padding:1px 8px;border-radius:6px;margin-left:4px}
+.pass-bar{position:relative;height:18px;background:#1b1c20;border-radius:9px;overflow:hidden;margin:12px 0}
+.pass-bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#8c0f17,var(--red),#ff6a72)}
+.pass-bar span{position:relative;font-size:11px;font-weight:700;line-height:18px;padding-left:10px;color:#fff}
+.pass-all{margin-bottom:12px;padding:9px 18px!important;font-size:13px!important}
+.pass-track{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.pt{flex:0 0 118px;background:#141518;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px;text-align:center;display:flex;flex-direction:column;gap:5px;align-items:center}
+.pt.big{flex-basis:170px;background:linear-gradient(180deg,#24090c,#101012);border-color:rgba(255,42,53,.55)}
+.pt.ready{border:2px solid var(--red);box-shadow:0 0 16px rgba(255,42,53,.35)}.pt.got{opacity:.5}.pt.lock{opacity:.78}
+.pt-l{font-family:Oxanium;font-weight:900;font-size:13px;color:#fff;background:#000;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:1px 10px}
+.pt.ready .pt-l,.pt.got .pt-l{background:var(--red);border-color:var(--red)}
+.pt-t{font-size:11px;color:#ddd;line-height:1.3;min-height:28px}.pt-s{font-size:11px;color:#999}.pt .btn-red{padding:6px 10px;font-size:11px}
+.frm.fr-orn.orn-camp{background:linear-gradient(135deg,#ffffff,#ff2a35 45%,#0b0b0d 70%,#ffffff)!important}
 </style>
 </head>
 <body>
@@ -1189,6 +1233,11 @@ if(why){document.addEventListener('DOMContentLoaded',function(){var d=document.c
         <div class="bar" style="margin-top:4px"><i id="eq-crate" style="width:0"></i></div>
         <div style="font-size:12px;color:#aaa;margin-top:4px"><span id="eq-wins">0</span>/5 victorias</div>
       </div>
+      <div id="hookbox" class="panel">
+        <div class="hk-row"><div><div class="label">Recompensa diaria</div><b id="hk-daily">—</b></div><button class="btn-red" id="hk-dbtn" data-open-daily>COBRAR</button></div>
+        <div class="hk-row hk-pass" data-goch><div style="flex:1"><div class="label">Pase de Campaña · nivel <b id="hk-plvl">0</b></div><div class="bar"><i id="hk-pbar" style="width:0"></i></div><div class="hk-note" id="hk-pnote"></div></div><span class="hk-go">›</span></div>
+        <div id="hk-week" class="hk-week hidden"></div>
+      </div>
       <div id="playbox">
         <div class="srv">Partida local contra bots</div>
         <button id="btn-play" class="btn-red">JUGAR</button>
@@ -1247,6 +1296,7 @@ if(why){document.addEventListener('DOMContentLoaded',function(){var d=document.c
       <div class="drawer panel">
         <h2>RETOS <em>/</em> RECOMPENSAS</h2>
         <div class="sub">Juega partidas para avanzar en los retos y pulsa RECLAMAR para cobrar el premio. Los diarios cambian cada día a medianoche y los semanales cada lunes.</div>
+        <div id="pass-box"></div>
         <div class="ch-sum" id="ch-sum"></div>
         <div id="ch-list"></div>
         <div class="card" style="margin-top:16px"><h4>Insignias · clic en una conseguida para lucirla en tu perfil</h4><div class="badges" id="ch-badges"></div></div>
@@ -1739,6 +1789,7 @@ if(why){document.addEventListener('DOMContentLoaded',function(){var d=document.c
 </div>
 
 <!-- ================= OVERLAYS ================= -->
+<div id="daily-ov" class="overlay hidden"><div class="box panel dl-box"><button class="btn ci-x" id="daily-x" aria-label="Cerrar">✕</button><div id="daily-body"></div></div></div>
 <div id="crate-info" class="overlay hidden"><div class="box panel ci-box"><button class="btn ci-x" id="ci-close" aria-label="Cerrar">✕</button><div id="ci-body"></div></div></div>
 <div id="crate-ov" class="overlay hidden"><div class="box panel" style="width:min(1000px,94vw)">
   <h2 id="crate-title">CAJA DE <span style="color:var(--red)">SUMINISTRO</span></h2>
@@ -2010,14 +2061,63 @@ SKINS.push(
   { id: 'kq_k_garra',  crate: 'quebrado', w: 'knife', km: 'garra',   name: 'Dragón Dorado',      rarity: 'ESPECIAL', c1: '#0d0d0e', c2: '#ffd24a', c3: '#000000', pat: 'goldscale', gold: 2, rep: 4 },
   { id: 'kq_k_caz',    crate: 'quebrado', w: 'knife', km: 'cazador', name: 'Porcelana Quebrada', rarity: 'ESPECIAL', c1: '#f1efe9', c2: '#e7b64a', c3: '#b9b4a8', pat: 'kintsugi', base: 'marble', gold: 2, rep: 4 },
   { id: 'kq_g_moto',   crate: 'quebrado', w: 'gloves', gm: 'moto', name: 'Escama de Dragón', rarity: 'ESPECIAL', c1: '#7a0a12', c2: '#e7b64a', c3: '#1a0204', pat: 'goldscale', gold: 1, rep: 1 },
+  // 15-12-2026 · Caja Mecha (estilo ROBÓTICO): blindaje, juntas, rejillas, núcleos y luces
+  // Caja Volcán (7)
+  { id: 'vl_pistol',   crate: 'volcan', w: 'pistol',   name: 'Basalto',          rarity: 'RARA',       c1: '#1a1716', c2: '#ff3b1a', c3: '#ffb02e', pat: 'lava', style: 'lava' },
+  { id: 'vl_smg',      crate: 'volcan', w: 'smg',      name: 'Magma Vivo',       rarity: 'RARA',       c1: '#120d0c', c2: '#ff2a1a', c3: '#ff8a1a', pat: 'lava', style: 'lava' },
+  { id: 'vl_shotgun',  crate: 'volcan', w: 'shotgun',  name: 'Ceniza',           rarity: 'RARA',       c1: '#3a3634', c2: '#ff5a1a', c3: '#ffc46a', pat: 'lava', style: 'lava' },
+  { id: 'vl_rifle',    crate: 'volcan', w: 'rifle',    name: 'Erupción',         rarity: 'ÉPICA',      c1: '#0e0a0a', c2: '#ff1a1a', c3: '#ffd23a', pat: 'lava', style: 'lava', glow: true },
+  { id: 'vl_lmg',      crate: 'volcan', w: 'lmg',      name: 'Corazón de Lava',  rarity: 'LEGENDARIA', c1: '#0b0808', c2: '#ff2a35', c3: '#ffe08a', pat: 'lava', style: 'lava', glow: true },
+  { id: 'vl_sniper',   crate: 'volcan', w: 'sniper',   name: 'Obsidiana Ígnea',  rarity: 'MÍTICA',     c1: '#050405', c2: '#ff2a35', c3: '#ffffff', pat: 'lava', style: 'lava', glow: true },
+  { id: 'vl_k_caz',    crate: 'volcan', w: 'knife', km: 'cazador', name: 'Erupción', rarity: 'ESPECIAL', c1: '#0e0a0a', c2: '#ff1a1a', c3: '#ffd23a', pat: 'lava', style: 'lava', glow: true, rep: 4 },
+  // Caja Tinta Roja (7)
+  { id: 'tr_pistol',   crate: 'tinta', w: 'pistol',   name: 'Papel de Arroz',   rarity: 'RARA',       c1: '#ece6da', c2: '#111111', c3: '#e10f1a', pat: 'ink', style: 'gal' },
+  { id: 'tr_revolver', crate: 'tinta', w: 'revolver', name: 'Trazo Rojo',       rarity: 'RARA',       c1: '#f2efe8', c2: '#e10f1a', c3: '#111111', pat: 'ink', style: 'gal' },
+  { id: 'tr_smg',      crate: 'tinta', w: 'smg',      name: 'Tinta China',      rarity: 'RARA',       c1: '#0d0d0f', c2: '#f2efe8', c3: '#e10f1a', pat: 'ink', style: 'gal' },
+  { id: 'tr_dmr',      crate: 'tinta', w: 'dmr',      name: 'Caligrafía',       rarity: 'ÉPICA',      c1: '#ece6da', c2: '#111111', c3: '#e10f1a', pat: 'ink', style: 'gal', seal: true },
+  { id: 'tr_rifle',    crate: 'tinta', w: 'rifle',    name: 'Laca Carmesí',     rarity: 'LEGENDARIA', c1: '#7a0a10', c2: '#0b0b0d', c3: '#f2efe8', pat: 'ink', style: 'gal', seal: true },
+  { id: 'tr_b50',      crate: 'tinta', w: 'b50',      name: 'Sello del Maestro', rarity: 'MÍTICA',    c1: '#f2efe8', c2: '#0b0b0d', c3: '#e10f1a', pat: 'ink', style: 'gal', seal: true, glow: true },
+  { id: 'tr_k_mar',    crate: 'tinta', w: 'knife', km: 'mariposa', name: 'Trazo Rojo', rarity: 'ESPECIAL', c1: '#f2efe8', c2: '#e10f1a', c3: '#111111', pat: 'ink', style: 'gal', rep: 4 },
+  // Caja Escarcha (6)
+  { id: 'es_pistol',   crate: 'escarcha', w: 'pistol',  name: 'Primera Helada',  rarity: 'RARA',       c1: '#cfe3ee', c2: '#7fd0ff', c3: '#ffffff', pat: 'frost', style: 'gal' },
+  { id: 'es_shotgun',  crate: 'escarcha', w: 'shotgun', name: 'Ventisca',        rarity: 'RARA',       c1: '#9fb8c8', c2: '#ffffff', c3: '#ffffff', pat: 'frost', style: 'gal' },
+  { id: 'es_smg',      crate: 'escarcha', w: 'smg',     name: 'Hielo Negro',     rarity: 'ÉPICA',      c1: '#0b1118', c2: '#7fd0ff', c3: '#dff4ff', pat: 'frost', style: 'gal', glow: true },
+  { id: 'es_rifle',    crate: 'escarcha', w: 'rifle',   name: 'Glaciar Eterno',  rarity: 'LEGENDARIA', c1: '#5d8fb0', c2: '#dff4ff', c3: '#ffffff', pat: 'frost', style: 'gal', glow: true },
+  { id: 'es_sniper',   crate: 'escarcha', w: 'sniper',  name: 'Cero Absoluto',   rarity: 'MÍTICA',     c1: '#05080c', c2: '#ff2a35', c3: '#ffffff', pat: 'frost', style: 'gal', glow: true },
+  { id: 'es_g_exp',    crate: 'escarcha', w: 'gloves', gm: 'explorador', name: 'Hielo Negro', rarity: 'ESPECIAL', c1: '#0b1118', c2: '#7fd0ff', c3: '#dff4ff', pat: 'frost', style: 'gal', glow: true, rep: 3 },
+  { id: 'mc_pistol',   crate: 'mecha', w: 'pistol',   name: 'Unidad NB-07',      rarity: 'RARA',       c1: '#5a5f68', c2: '#ff2a35', c3: '#f2c14e', pat: 'mecha', style: 'rob' },
+  { id: 'mc_shotgun',  crate: 'mecha', w: 'shotgun',  name: 'Unidad NB-07',      rarity: 'RARA',       c1: '#5a5f68', c2: '#ff2a35', c3: '#f2c14e', pat: 'mecha', style: 'rob' },
+  { id: 'mc_smg',      crate: 'mecha', w: 'smg',      name: 'Chasis Blanco',     rarity: 'RARA',       c1: '#d9dce1', c2: '#ff2a35', c3: '#151517', pat: 'mecha', style: 'rob' },
+  { id: 'mc_revolver', crate: 'mecha', w: 'revolver', name: 'Núcleo Rojo',       rarity: 'ÉPICA',      c1: '#2a2c31', c2: '#ff2a35', pat: 'hexcore', style: 'rob', glow: true },
+  { id: 'mc_lmg',      crate: 'mecha', w: 'lmg',      name: 'Chasis Blanco',     rarity: 'ÉPICA',      c1: '#d9dce1', c2: '#ff2a35', c3: '#151517', pat: 'mecha', style: 'rob' },
+  { id: 'mc_dmr',      crate: 'mecha', w: 'dmr',      name: 'Exoesqueleto',      rarity: 'ÉPICA',      c1: '#1d1f23', c2: '#36d8ff', c3: '#f2c14e', pat: 'mecha', style: 'rob', glow: true },
+  { id: 'mc_rifle',    crate: 'mecha', w: 'rifle',    name: 'Núcleo Rojo',       rarity: 'LEGENDARIA', c1: '#2a2c31', c2: '#ff2a35', pat: 'hexcore', style: 'rob', glow: true },
+  { id: 'mc_b50',      crate: 'mecha', w: 'b50',      name: 'Titán Industrial',  rarity: 'LEGENDARIA', c1: '#3d4148', c2: '#ffb21a', c3: '#ffb21a', pat: 'mecha', style: 'rob', glow: true },
+  { id: 'mc_sniper',   crate: 'mecha', w: 'sniper',   name: 'Protocolo Omega',   rarity: 'MÍTICA',     c1: '#141518', c2: '#36d8ff', pat: 'hexcore', style: 'rob', glow: true },
+  { id: 'mc_k_tac',    crate: 'mecha', w: 'knife', km: 'tactico',  name: 'Protocolo Omega', rarity: 'ESPECIAL', c1: '#141518', c2: '#36d8ff', pat: 'hexcore', style: 'rob', glow: true, rep: 4 },
+  { id: 'mc_k_esq',    crate: 'mecha', w: 'knife', km: 'esqueleto', name: 'Unidad NB-07',  rarity: 'ESPECIAL', c1: '#5a5f68', c2: '#ff2a35', c3: '#f2c14e', pat: 'mecha', style: 'rob', glow: true, rep: 4 },
+  { id: 'mc_g_dep',    crate: 'mecha', w: 'gloves', gm: 'deportivos', name: 'Núcleo Rojo', rarity: 'ESPECIAL', c1: '#2a2c31', c2: '#ff2a35', pat: 'hexcore', style: 'rob', glow: true, rep: 3 },
+  // 15-12-2026 · Caja Nebulosa (estilo GALÁCTICO): nebulosas, estrellas, galaxias y planetas
+  { id: 'nb_pistol',   crate: 'nebulosa', w: 'pistol',   name: 'Polvo Estelar',      rarity: 'RARA',       c1: '#05040c', c2: '#4a6bff', c3: '#b06bff', pat: 'nebula', style: 'gal' },
+  { id: 'nb_smg',      crate: 'nebulosa', w: 'smg',      name: 'Nebulosa Carmesí',   rarity: 'RARA',       c1: '#070205', c2: '#e10f1a', c3: '#ff7a4a', pat: 'nebula', style: 'gal' },
+  { id: 'nb_shotgun',  crate: 'nebulosa', w: 'shotgun',  name: 'Polvo Estelar',      rarity: 'RARA',       c1: '#05040c', c2: '#4a6bff', c3: '#b06bff', pat: 'nebula', style: 'gal' },
+  { id: 'nb_revolver', crate: 'nebulosa', w: 'revolver', name: 'Aurora Boreal',      rarity: 'ÉPICA',      c1: '#020a0a', c2: '#2bffb0', c3: '#4a6bff', pat: 'nebula', style: 'gal' },
+  { id: 'nb_dmr',      crate: 'nebulosa', w: 'dmr',      name: 'Nebulosa Carmesí',   rarity: 'ÉPICA',      c1: '#070205', c2: '#e10f1a', c3: '#ff7a4a', pat: 'nebula', style: 'gal' },
+  { id: 'nb_lmg',      crate: 'nebulosa', w: 'lmg',      name: 'Vía Láctea',         rarity: 'ÉPICA',      c1: '#04040a', c2: '#6a5cff', c3: '#ffd9a8', pat: 'galaxy', style: 'gal' },
+  { id: 'nb_rifle',    crate: 'nebulosa', w: 'rifle',    name: 'Vía Láctea',         rarity: 'LEGENDARIA', c1: '#04040a', c2: '#6a5cff', c3: '#ffd9a8', pat: 'galaxy', style: 'gal', glow: true },
+  { id: 'nb_b50',      crate: 'nebulosa', w: 'b50',      name: 'Horizonte de Sucesos', rarity: 'LEGENDARIA', c1: '#020203', c2: '#ff7a1a', c3: '#b06bff', pat: 'galaxy', style: 'gal', glow: true },
+  { id: 'nb_sniper',   crate: 'nebulosa', w: 'sniper',   name: 'Supernova',          rarity: 'MÍTICA',     c1: '#0a0206', c2: '#ff2a6a', c3: '#ffd24a', pat: 'galaxy', style: 'gal', glow: true },
+  { id: 'nb_k_mar',    crate: 'nebulosa', w: 'knife', km: 'mariposa', name: 'Supernova',     rarity: 'ESPECIAL', c1: '#0a0206', c2: '#ff2a6a', c3: '#ffd24a', pat: 'galaxy', style: 'gal', glow: true, rep: 3 },
+  { id: 'nb_k_gan',    crate: 'nebulosa', w: 'knife', km: 'gancho',   name: 'Aurora Boreal', rarity: 'ESPECIAL', c1: '#020a0a', c2: '#2bffb0', c3: '#4a6bff', pat: 'nebula', style: 'gal', glow: true, rep: 3 },
+  { id: 'nb_g_exp',    crate: 'nebulosa', w: 'gloves', gm: 'explorador', name: 'Vía Láctea', rarity: 'ESPECIAL', c1: '#04040a', c2: '#6a5cff', c3: '#ffd9a8', pat: 'galaxy', style: 'gal', rep: 2 },
   // ---- Caja Obsidiana (edición limitada: 999 cajas, suministro descendente) ----
-  { id: 'pl_rifle',   crate: 'torneo', w: 'rifle',   name: 'Pro League · Neón',     rarity: 'MÍTICA', c1: '#06100a', c2: '#39ff7a', c3: '#b6ff3a', pat: 'proleague', supply: 500 },
-  { id: 'pl_dmr',     crate: 'torneo', w: 'dmr',     name: 'Pro League · Neón',     rarity: 'MÍTICA', c1: '#06100a', c2: '#39ff7a', c3: '#20e0b0', pat: 'proleague', supply: 500 },
-  { id: 'pl_smg',     crate: 'torneo', w: 'smg',     name: 'Pro League · Neón',     rarity: 'MÍTICA', c1: '#06100a', c2: '#5cff3a', c3: '#00d6a0', pat: 'proleague', supply: 500 },
-  { id: 'pl_shotgun', crate: 'torneo', w: 'shotgun', name: 'Pro League · Neón',     rarity: 'MÍTICA', c1: '#06100a', c2: '#39ff7a', c3: '#c8ff3a', pat: 'proleague', supply: 500 },
+  { id: 'pl_rifle',   crate: 'torneo', w: 'rifle',   name: 'Pro League · Neón',     rarity: 'LEGENDARIA', c1: '#06100a', c2: '#39ff7a', c3: '#b6ff3a', pat: 'proleague', supply: 500 },
+  { id: 'pl_dmr',     crate: 'torneo', w: 'dmr',     name: 'Pro League · Neón',     rarity: 'ÉPICA', c1: '#06100a', c2: '#39ff7a', c3: '#20e0b0', pat: 'proleague', supply: 500 },
+  { id: 'pl_smg',     crate: 'torneo', w: 'smg',     name: 'Pro League · Neón',     rarity: 'RARA', c1: '#06100a', c2: '#5cff3a', c3: '#00d6a0', pat: 'proleague', supply: 500 },
+  { id: 'pl_shotgun', crate: 'torneo', w: 'shotgun', name: 'Pro League · Neón',     rarity: 'RARA', c1: '#06100a', c2: '#39ff7a', c3: '#c8ff3a', pat: 'proleague', supply: 500 },
   { id: 'pl_sniper',  crate: 'torneo', w: 'sniper',  name: 'Pro League · Neón',     rarity: 'MÍTICA', c1: '#06100a', c2: '#2bff8a', c3: '#b6ff3a', pat: 'proleague', supply: 500 },
-  { id: 'pl_lmg',     crate: 'torneo', w: 'lmg',     name: 'Pro League · Neón',     rarity: 'MÍTICA', c1: '#06100a', c2: '#39ff7a', c3: '#18c8a0', pat: 'proleague', supply: 500 },
-  { id: 'pl_knife',   crate: 'torneo', w: 'knife', km: 'cazador', name: 'Pro League · Neón', rarity: 'MÍTICA', c1: '#06100a', c2: '#39ff7a', c3: '#b6ff3a', pat: 'proleague', supply: 500 },
+  { id: 'pl_lmg',     crate: 'torneo', w: 'lmg',     name: 'Pro League · Neón',     rarity: 'ÉPICA', c1: '#06100a', c2: '#39ff7a', c3: '#18c8a0', pat: 'proleague', supply: 500 },
+  { id: 'pl_knife',   crate: 'torneo', w: 'knife', km: 'cazador', name: 'Pro League · Neón', rarity: 'ESPECIAL', c1: '#06100a', c2: '#39ff7a', c3: '#b6ff3a', pat: 'proleague', supply: 500 },
   { id: 'ob_pistol',  crate: 'obsidiana', w: 'pistol',  name: 'Obsidiana',          rarity: 'COMÚN',      c1: '#2a2622', c2: '#e2bd63', utex: 'obsidiana', rep: 2, supply: OBS_SUPPLY['COMÚN'] },
   { id: 'ob_smg',     crate: 'obsidiana', w: 'smg',     name: 'Obsidiana',          rarity: 'RARA',       c1: '#2a2622', c2: '#e2bd63', utex: 'obsidiana', rep: 3, supply: OBS_SUPPLY['RARA'] },
   { id: 'ob_shotgun', crate: 'obsidiana', w: 'shotgun', name: 'Obsidiana',          rarity: 'RARA',       c1: '#2a2622', c2: '#e2bd63', utex: 'obsidiana', rep: 3, supply: OBS_SUPPLY['RARA'] },
@@ -2029,40 +2129,40 @@ SKINS.push(
   { id: 'ob_k_garra', crate: 'obsidiana', w: 'knife', km: 'garra',   name: 'Obsidiana', rarity: 'ESPECIAL', c1: '#2a2622', c2: '#ffd24a', utex: 'obsidiana', rep: 1, supply: OBS_SUPPLY['ESPECIAL'] },
   { id: 'ob_g_moto',  crate: 'obsidiana', w: 'gloves', gm: 'moto',   name: 'Obsidiana', rarity: 'ESPECIAL', c1: '#2a2622', c2: '#e2bd63', utex: 'obsidiana', rep: 1, supply: OBS_SUPPLY['ESPECIAL'] },
   // Caja Guantera: solo guantes, de Rara a ★ (4 modelos)
-  { id: 'fl_bay_bosque',   crate: 'filos', w: 'knife', km: 'bayoneta', name: 'Bosque Nocturno',  rarity: 'RARA',       c1: '#2c3324', c2: '#11140e', pat: 'camo' },
-  { id: 'fl_mar_acero',    crate: 'filos', w: 'knife', km: 'mariposa', name: 'Acero Pulido',     rarity: 'RARA',       c1: '#9aa1a8', c2: '#3a3f44', pat: 'solid' },
-  { id: 'fl_ple_carbono',  crate: 'filos', w: 'knife', km: 'plegable', name: 'Carbono',          rarity: 'RARA',       c1: '#1c1c1c', c2: '#3a3a3a', pat: 'carbon' },
-  { id: 'fl_gan_rio',      crate: 'filos', w: 'knife', km: 'gancho',   name: 'Piedra de Río',    rarity: 'ÉPICA',      c1: '#6b6f6a', c2: '#2d302c', pat: 'topo' },
-  { id: 'fl_caz_damasco',  crate: 'filos', w: 'knife', km: 'cazador',  name: 'Damasco',          rarity: 'ÉPICA',      c1: '#3a3632', c2: '#c9c2b6', pat: 'damascus' },
-  { id: 'fl_emp_hex',      crate: 'filos', w: 'knife', km: 'empuje',   name: 'Panal',            rarity: 'ÉPICA',      c1: '#1e2126', c2: '#9aa3ad', pat: 'hex' },
-  { id: 'fl_est_rojo',     crate: 'filos', w: 'knife', km: 'estilete', name: 'Lacre',            rarity: 'LEGENDARIA', c1: '#8c1010', c2: '#f2f2f2', pat: 'waves' },
-  { id: 'fl_esq_oro',      crate: 'filos', w: 'knife', km: 'esqueleto', name: 'Oro Viejo',       rarity: 'LEGENDARIA', c1: '#b8923c', c2: '#3a2c12', pat: 'scales' },
-  { id: 'fl_mar_fade',     crate: 'filos', w: 'knife', km: 'mariposa', name: 'Atardecer',        rarity: 'MÍTICA',     c1: '#ff2424', c2: '#f2b233', c3: '#2a1a40', pat: 'fade3' },
-  { id: 'fl_caz_obsidiana', crate: 'filos', w: 'knife', km: 'cazador', name: 'Obsidiana',        rarity: 'MÍTICA',     c1: '#2a2622', c2: '#e2bd63', utex: 'obsidiana', rep: 2 },
+  { id: 'fl_bay_bosque',   crate: 'filos', w: 'knife', km: 'bayoneta', name: 'Bosque Nocturno',  rarity: 'ESPECIAL', supply: 1000,       c1: '#2c3324', c2: '#11140e', pat: 'camo' },
+  { id: 'fl_mar_acero',    crate: 'filos', w: 'knife', km: 'mariposa', name: 'Acero Pulido',     rarity: 'ESPECIAL', supply: 1000,       c1: '#9aa1a8', c2: '#3a3f44', pat: 'solid' },
+  { id: 'fl_ple_carbono',  crate: 'filos', w: 'knife', km: 'plegable', name: 'Carbono',          rarity: 'ESPECIAL', supply: 1000,       c1: '#1c1c1c', c2: '#3a3a3a', pat: 'carbon' },
+  { id: 'fl_gan_rio',      crate: 'filos', w: 'knife', km: 'gancho',   name: 'Piedra de Río',    rarity: 'ESPECIAL', supply: 500,      c1: '#6b6f6a', c2: '#2d302c', pat: 'topo' },
+  { id: 'fl_caz_damasco',  crate: 'filos', w: 'knife', km: 'cazador',  name: 'Damasco',          rarity: 'ESPECIAL', supply: 500,      c1: '#3a3632', c2: '#c9c2b6', pat: 'damascus' },
+  { id: 'fl_emp_hex',      crate: 'filos', w: 'knife', km: 'empuje',   name: 'Panal',            rarity: 'ESPECIAL', supply: 500,      c1: '#1e2126', c2: '#9aa3ad', pat: 'hex' },
+  { id: 'fl_est_rojo',     crate: 'filos', w: 'knife', km: 'estilete', name: 'Lacre',            rarity: 'ESPECIAL', supply: 50, c1: '#8c1010', c2: '#f2f2f2', pat: 'waves' },
+  { id: 'fl_esq_oro',      crate: 'filos', w: 'knife', km: 'esqueleto', name: 'Oro Viejo',       rarity: 'ESPECIAL', supply: 50, c1: '#b8923c', c2: '#3a2c12', pat: 'scales' },
+  { id: 'fl_mar_fade',     crate: 'filos', w: 'knife', km: 'mariposa', name: 'Atardecer',        rarity: 'ESPECIAL', supply: 25,     c1: '#ff2424', c2: '#f2b233', c3: '#2a1a40', pat: 'fade3' },
+  { id: 'fl_caz_obsidiana', crate: 'filos', w: 'knife', km: 'cazador', name: 'Obsidiana',        rarity: 'ESPECIAL', supply: 25,     c1: '#2a2622', c2: '#e2bd63', utex: 'obsidiana', rep: 2 },
   { id: 'fl_bay_imperial', crate: 'filos', w: 'knife', km: 'bayoneta', name: 'Escama Imperial',  rarity: 'ESPECIAL',   c1: '#e8b84a', c2: '#fff4d0', upl: TEX_IMPERIAL, rep: 2 },
-  { id: 'gt_tac_arena',    crate: 'guantera', w: 'gloves', gm: 'tacticos',   name: 'Arena de Patrulla',  rarity: 'RARA',       c1: '#8a7550', c2: '#4e4030', pat: 'camo' },
-  { id: 'gt_dep_ciudad',   crate: 'guantera', w: 'gloves', gm: 'deportivos', name: 'Ciudad Gris',        rarity: 'RARA',       c1: '#5a6068', c2: '#24282e', pat: 'digital' },
-  { id: 'gt_exp_pantano',  crate: 'guantera', w: 'gloves', gm: 'explorador', name: 'Pantano',            rarity: 'RARA',       c1: '#3c4628', c2: '#1c2214', c3: '#6a7a3a', pat: 'moss' },
-  { id: 'gt_moto_hex',     crate: 'guantera', w: 'gloves', gm: 'moto',       name: 'Panal de Acero',     rarity: 'ÉPICA',      c1: '#1e2126', c2: '#9aa3ad', pat: 'hex' },
-  { id: 'gt_tac_circuito', crate: 'guantera', w: 'gloves', gm: 'tacticos',   name: 'Circuito Dorado',    rarity: 'ÉPICA',      c1: '#0d0e10', c2: '#f2b233', pat: 'circuit', glow: true },
-  { id: 'gt_dep_neon',     crate: 'guantera', w: 'gloves', gm: 'deportivos', name: 'Franja Neón',        rarity: 'ÉPICA',      c1: '#101418', c2: '#25e0ff', pat: 'stripes', patAlpha: 0.85 },
-  { id: 'gt_exp_damasco',  crate: 'guantera', w: 'gloves', gm: 'explorador', name: 'Damasco',            rarity: 'LEGENDARIA', c1: '#3a3632', c2: '#c9c2b6', pat: 'damascus' },
-  { id: 'gt_moto_cristal', crate: 'guantera', w: 'gloves', gm: 'moto',       name: 'Cristal Roto',       rarity: 'LEGENDARIA', c1: '#16121e', c2: '#b48cff', c3: '#ffffff', pat: 'shards' },
-  { id: 'gt_dep_tigre',    crate: 'guantera', w: 'gloves', gm: 'deportivos', name: 'Tigre Dorado',       rarity: 'LEGENDARIA', c1: '#f2b233', c2: '#141009', pat: 'tiger' },
-  { id: 'gt_tac_imperial', crate: 'guantera', w: 'gloves', gm: 'tacticos',   name: 'Escama Imperial',    rarity: 'MÍTICA',     c1: '#e8b84a', c2: '#fff4d0', upl: TEX_IMPERIAL, rep: 2 },
-  { id: 'gt_moto_filigrana', crate: 'guantera', w: 'gloves', gm: 'moto',     name: 'Filigrana',          rarity: 'MÍTICA',     c1: '#e8d9a8', c2: '#ffffff', utex: 'filigrana', rep: 1 },
+  { id: 'gt_tac_arena',    crate: 'guantera', w: 'gloves', gm: 'tacticos',   name: 'Arena de Patrulla',  rarity: 'ESPECIAL', supply: 1000,       c1: '#8a7550', c2: '#4e4030', pat: 'camo' },
+  { id: 'gt_dep_ciudad',   crate: 'guantera', w: 'gloves', gm: 'deportivos', name: 'Ciudad Gris',        rarity: 'ESPECIAL', supply: 1000,       c1: '#5a6068', c2: '#24282e', pat: 'digital' },
+  { id: 'gt_exp_pantano',  crate: 'guantera', w: 'gloves', gm: 'explorador', name: 'Pantano',            rarity: 'ESPECIAL', supply: 1000,       c1: '#3c4628', c2: '#1c2214', c3: '#6a7a3a', pat: 'moss' },
+  { id: 'gt_moto_hex',     crate: 'guantera', w: 'gloves', gm: 'moto',       name: 'Panal de Acero',     rarity: 'ESPECIAL', supply: 500,      c1: '#1e2126', c2: '#9aa3ad', pat: 'hex' },
+  { id: 'gt_tac_circuito', crate: 'guantera', w: 'gloves', gm: 'tacticos',   name: 'Circuito Dorado',    rarity: 'ESPECIAL', supply: 500,      c1: '#0d0e10', c2: '#f2b233', pat: 'circuit', glow: true },
+  { id: 'gt_dep_neon',     crate: 'guantera', w: 'gloves', gm: 'deportivos', name: 'Franja Neón',        rarity: 'ESPECIAL', supply: 500,      c1: '#101418', c2: '#25e0ff', pat: 'stripes', patAlpha: 0.85 },
+  { id: 'gt_exp_damasco',  crate: 'guantera', w: 'gloves', gm: 'explorador', name: 'Damasco',            rarity: 'ESPECIAL', supply: 50, c1: '#3a3632', c2: '#c9c2b6', pat: 'damascus' },
+  { id: 'gt_moto_cristal', crate: 'guantera', w: 'gloves', gm: 'moto',       name: 'Cristal Roto',       rarity: 'ESPECIAL', supply: 50, c1: '#16121e', c2: '#b48cff', c3: '#ffffff', pat: 'shards' },
+  { id: 'gt_dep_tigre',    crate: 'guantera', w: 'gloves', gm: 'deportivos', name: 'Tigre Dorado',       rarity: 'ESPECIAL', supply: 50, c1: '#f2b233', c2: '#141009', pat: 'tiger' },
+  { id: 'gt_tac_imperial', crate: 'guantera', w: 'gloves', gm: 'tacticos',   name: 'Escama Imperial',    rarity: 'ESPECIAL', supply: 25,     c1: '#e8b84a', c2: '#fff4d0', upl: TEX_IMPERIAL, rep: 2 },
+  { id: 'gt_moto_filigrana', crate: 'guantera', w: 'gloves', gm: 'moto',     name: 'Filigrana',          rarity: 'ESPECIAL', supply: 25,     c1: '#e8d9a8', c2: '#ffffff', utex: 'filigrana', rep: 1 },
   { id: 'gt_exp_armadura', crate: 'guantera', w: 'gloves', gm: 'explorador', name: 'Armadura de Campeón', rarity: 'ESPECIAL',  c1: '#e2bd63', c2: '#ffffff', utex: 'armadura', rep: 1 }
 );
 SKINS.push(
   // ---- Caja Imperial: solo míticas, francotiradores y cuchillos ----
   { id: 'im_lanza',    crate: 'imperial', w: 'sniper', name: 'Escama Imperial',    rarity: 'MÍTICA', c1: '#e8b84a', c2: '#fff4d0', upl: TEX_IMPERIAL, rep: 3 },
   { id: 'im_b50',      crate: 'imperial', w: 'b50',    name: 'Tesoro del Dragón',  rarity: 'MÍTICA', c1: '#e8b84a', c2: '#ffd24a', upl: TEX_IMPERIAL, rep: 3, glow: true },
-  { id: 'im_dmr',      crate: 'imperial', w: 'dmr',    name: 'Oro Rosa',           rarity: 'MÍTICA', c1: '#ffb8a8', c2: '#ffd9cf', upl: TEX_IMPERIAL, rep: 3, tint: '#ffb8a8' },
-  { id: 'im_lanza_n',  crate: 'imperial', w: 'sniper', name: 'Oro Negro',          rarity: 'MÍTICA', c1: '#4a4036', c2: '#e8b84a', upl: TEX_IMPERIAL, rep: 3, tint: '#5a4c3c' },
-  { id: 'im_k_tac',    crate: 'imperial', w: 'knife', km: 'tactico', name: 'Escama Imperial',   rarity: 'MÍTICA', c1: '#e8b84a', c2: '#fff4d0', upl: TEX_IMPERIAL, rep: 1 },
-  { id: 'im_k_garra',  crate: 'imperial', w: 'knife', km: 'garra',   name: 'Oro Rosa',          rarity: 'MÍTICA', c1: '#ffb8a8', c2: '#ffd9cf', upl: TEX_IMPERIAL, rep: 1, tint: '#ffb8a8' },
-  { id: 'im_k_mach',   crate: 'imperial', w: 'knife', km: 'machete', name: 'Oro Negro',         rarity: 'MÍTICA', c1: '#4a4036', c2: '#e8b84a', upl: TEX_IMPERIAL, rep: 1, tint: '#5a4c3c' },
-  { id: 'im_k_daga',   crate: 'imperial', w: 'knife', km: 'daga',    name: 'Tesoro del Dragón', rarity: 'MÍTICA', c1: '#e8b84a', c2: '#ffd24a', upl: TEX_IMPERIAL, rep: 1, glow: true },
+  { id: 'im_dmr',      crate: 'imperial', w: 'dmr',    name: 'Oro Rosa',           rarity: 'ÉPICA', c1: '#ffb8a8', c2: '#ffd9cf', upl: TEX_IMPERIAL, rep: 3, tint: '#ffb8a8' },
+  { id: 'im_lanza_n',  crate: 'imperial', w: 'sniper', name: 'Oro Negro',          rarity: 'LEGENDARIA', c1: '#4a4036', c2: '#e8b84a', upl: TEX_IMPERIAL, rep: 3, tint: '#5a4c3c' },
+  { id: 'im_k_tac',    crate: 'imperial', w: 'knife', km: 'tactico', name: 'Escama Imperial',   rarity: 'ESPECIAL', supply: 25, c1: '#e8b84a', c2: '#fff4d0', upl: TEX_IMPERIAL, rep: 1 },
+  { id: 'im_k_garra',  crate: 'imperial', w: 'knife', km: 'garra',   name: 'Oro Rosa',          rarity: 'ESPECIAL', supply: 25, c1: '#ffb8a8', c2: '#ffd9cf', upl: TEX_IMPERIAL, rep: 1, tint: '#ffb8a8' },
+  { id: 'im_k_mach',   crate: 'imperial', w: 'knife', km: 'machete', name: 'Oro Negro',         rarity: 'ESPECIAL', supply: 25, c1: '#4a4036', c2: '#e8b84a', upl: TEX_IMPERIAL, rep: 1, tint: '#5a4c3c' },
+  { id: 'im_k_daga',   crate: 'imperial', w: 'knife', km: 'daga',    name: 'Tesoro del Dragón', rarity: 'ESPECIAL', supply: 25, c1: '#e8b84a', c2: '#ffd24a', upl: TEX_IMPERIAL, rep: 1, glow: true },
   // ---- Tormenta B50 y texturas nuevas ----
   { id: 'b50_grafito',  w: 'b50',     name: 'Tejido Grafito',   rarity: 'COMÚN',      c1: '#1b1e23', c2: '#3a4049', pat: 'weave' },
   { id: 'b50_trueno',   w: 'b50',     name: 'Trueno',           rarity: 'RARA',       c1: '#0f1622', c2: '#4da3ff', c3: '#e8eef5', pat: 'shards' },
@@ -2099,16 +2199,16 @@ SKINS.push(
   // ---- Objetos especiales de la Caja de Suministro ----
   { id: 'k_garra_tigre',   w: 'knife', km: 'garra',   name: 'Tigre Rojo', rarity: 'ESPECIAL', c1: '#ff2424', c2: '#0a0a0a', pat: 'tiger' },
   { id: 'k_tactico_senal', w: 'knife', km: 'tactico', name: 'Señal',      rarity: 'ESPECIAL', c1: '#050505', c2: '#ff4040', pat: 'circuit', glow: true },
-  { id: 'mys_k_garra',   crate: 'misterio', w: 'knife', km: 'garra',    name: 'Brasa Nocturna',      rarity: 'ÉPICA',      c1: '#1a0606', c2: '#ff3a1a', pat: 'tiger' },
-  { id: 'mys_k_tac',     crate: 'misterio', w: 'knife', km: 'tactico',  name: 'Asfalto Urbano',      rarity: 'RARA',       c1: '#3a3d42', c2: '#0f1012', pat: 'camo' },
-  { id: 'mys_k_mach',    crate: 'misterio', w: 'knife', km: 'machete',  name: 'Selva Húmeda',        rarity: 'RARA',       c1: '#243a1c', c2: '#8fb04a', pat: 'moss' },
-  { id: 'mys_k_daga',    crate: 'misterio', w: 'knife', km: 'daga',     name: 'Hielo Azul',          rarity: 'ÉPICA',      c1: '#dff4ff', c2: '#3a7ecf', pat: 'hex' },
-  { id: 'mys_k_bay',     crate: 'misterio', w: 'knife', km: 'bayoneta', name: 'Acero Forjado',       rarity: 'RARA',       c1: '#8a9099', c2: '#2a2e33', pat: 'carbon' },
-  { id: 'mys_k_mar',     crate: 'misterio', w: 'knife', km: 'mariposa', name: 'Violeta Eléctrica',   rarity: 'LEGENDARIA', c1: '#2a0f4a', c2: '#b48cff', c3: '#ffffff', pat: 'circuit', glow: true },
-  { id: 'mys_k_pleg',    crate: 'misterio', w: 'knife', km: 'plegable', name: 'Carbono Rojo',        rarity: 'ÉPICA',      c1: '#141414', c2: '#ff2424', pat: 'carbon' },
-  { id: 'mys_k_gan',     crate: 'misterio', w: 'knife', km: 'gancho',   name: 'Arena del Desierto',  rarity: 'RARA',       c1: '#d9b77a', c2: '#7a5a2c', pat: 'waves' },
-  { id: 'mys_k_caz',     crate: 'misterio', w: 'knife', km: 'cazador',  name: 'Dragón Dorado',       rarity: 'LEGENDARIA', c1: '#e2bd63', c2: '#3a2c12', pat: 'scales', glow: true },
-  { id: 'mys_k_emp',     crate: 'misterio', w: 'knife', km: 'empuje',   name: 'Mármol Negro',        rarity: 'MÍTICA',     c1: '#0a0a0a', c2: '#f2f2f2', pat: 'stripes', glow: true },
+  { id: 'mys_k_garra',   crate: 'misterio', w: 'knife', km: 'garra',    name: 'Brasa Nocturna',      rarity: 'ESPECIAL', supply: 500,      c1: '#1a0606', c2: '#ff3a1a', pat: 'tiger' },
+  { id: 'mys_k_tac',     crate: 'misterio', w: 'knife', km: 'tactico',  name: 'Asfalto Urbano',      rarity: 'ESPECIAL', supply: 1000,       c1: '#3a3d42', c2: '#0f1012', pat: 'camo' },
+  { id: 'mys_k_mach',    crate: 'misterio', w: 'knife', km: 'machete',  name: 'Selva Húmeda',        rarity: 'ESPECIAL', supply: 1000,       c1: '#243a1c', c2: '#8fb04a', pat: 'moss' },
+  { id: 'mys_k_daga',    crate: 'misterio', w: 'knife', km: 'daga',     name: 'Hielo Azul',          rarity: 'ESPECIAL', supply: 500,      c1: '#dff4ff', c2: '#3a7ecf', pat: 'hex' },
+  { id: 'mys_k_bay',     crate: 'misterio', w: 'knife', km: 'bayoneta', name: 'Acero Forjado',       rarity: 'ESPECIAL', supply: 1000,       c1: '#8a9099', c2: '#2a2e33', pat: 'carbon' },
+  { id: 'mys_k_mar',     crate: 'misterio', w: 'knife', km: 'mariposa', name: 'Violeta Eléctrica',   rarity: 'ESPECIAL', supply: 50, c1: '#2a0f4a', c2: '#b48cff', c3: '#ffffff', pat: 'circuit', glow: true },
+  { id: 'mys_k_pleg',    crate: 'misterio', w: 'knife', km: 'plegable', name: 'Carbono Rojo',        rarity: 'ESPECIAL', supply: 500,      c1: '#141414', c2: '#ff2424', pat: 'carbon' },
+  { id: 'mys_k_gan',     crate: 'misterio', w: 'knife', km: 'gancho',   name: 'Arena del Desierto',  rarity: 'ESPECIAL', supply: 1000,       c1: '#d9b77a', c2: '#7a5a2c', pat: 'waves' },
+  { id: 'mys_k_caz',     crate: 'misterio', w: 'knife', km: 'cazador',  name: 'Dragón Dorado',       rarity: 'ESPECIAL', supply: 50, c1: '#e2bd63', c2: '#3a2c12', pat: 'scales', glow: true },
+  { id: 'mys_k_emp',     crate: 'misterio', w: 'knife', km: 'empuje',   name: 'Mármol Negro',        rarity: 'ESPECIAL', supply: 25,     c1: '#0a0a0a', c2: '#f2f2f2', pat: 'stripes', glow: true },
   { id: 'g_tac_carbono',   w: 'gloves', gm: 'tacticos', name: 'Carbono',  rarity: 'ESPECIAL', c1: '#1c1c1c', c2: '#3a3a3a', pat: 'carbon' },
   { id: 'g_moto_asfalto',  w: 'gloves', gm: 'moto',   name: 'Asfalto Rojo', rarity: 'ESPECIAL', c1: '#2a2a2a', c2: '#ff2424', pat: 'stripes', patAlpha: 0.8 }
 );
@@ -2156,13 +2256,25 @@ const COSMETICS = [
   { id: 'fr_alas',     kind: 'frame',  name: 'Alas Doradas',       rarity: 'MÍTICA',     c1: '#ffd24a', c2: '#ffffff', mode: 'orn_wingsf' },
   { id: 'fr_laurel2',  kind: 'frame',  name: 'Laurel Imperial',    rarity: 'LEGENDARIA', c1: '#ffd24a', c2: '#e10f1a', mode: 'orn_laurelf' },
   { id: 'fr_quebrado', kind: 'frame',  name: 'Anillo Quebrado',    rarity: 'ÉPICA',      c1: '#ffd24a', c2: '#0b0b0c', mode: 'orn_kintf' },
+  // 15-12-2026 · colecciones ROBÓTICA y GALÁCTICA (animadas, diseño propio)
+  { id: 'bn_fiel',     kind: 'banner', name: 'Fiel al Frente',     rarity: 'LEGENDARIA', c1: '#ff2a35', c2: '#0b0b0d', mode: 'camp_fiel', noshop: true },
+  { id: 'bn_campana',  kind: 'banner', name: 'Estandarte de Campaña', rarity: 'MÍTICA', c1: '#ff2a35', c2: '#0b0b0d', mode: 'camp_flag', noshop: true },
+  { id: 'fr_campana',  kind: 'frame',  name: 'Galones de Campaña', rarity: 'MÍTICA',     c1: '#ff2a35', c2: '#ffffff', mode: 'orn_campf', noshop: true },
+  { id: 'bn_reactor',  kind: 'banner', name: 'Reactor Mecha',      rarity: 'MÍTICA',     c1: '#ff2a35', c2: '#0b0c0e', mode: 'orn_robcore' },
+  { id: 'bn_escaner',  kind: 'banner', name: 'Escáner Táctico',    rarity: 'LEGENDARIA', c1: '#36d8ff', c2: '#050708', mode: 'orn_robhud' },
+  { id: 'bn_nebulosa', kind: 'banner', name: 'Nebulosa Viva',      rarity: 'MÍTICA',     c1: '#b06bff', c2: '#05040c', mode: 'orn_galneb' },
+  { id: 'bn_salto',    kind: 'banner', name: 'Salto Hiperespacial', rarity: 'LEGENDARIA', c1: '#4a6bff', c2: '#020205', mode: 'orn_galwarp' },
+  { id: 'fr_engranaje', kind: 'frame', name: 'Engranaje Mecha',    rarity: 'MÍTICA',     c1: '#ff2a35', c2: '#9aa1aa', mode: 'orn_robringf' },
+  { id: 'fr_visor2',   kind: 'frame',  name: 'Visor Cibernético',  rarity: 'LEGENDARIA', c1: '#36d8ff', c2: '#9aa1aa', mode: 'orn_robvisorf' },
+  { id: 'fr_orbita',   kind: 'frame',  name: 'Órbita Planetaria',  rarity: 'MÍTICA',     c1: '#b06bff', c2: '#4a6bff', mode: 'orn_galorbitf' },
+  { id: 'fr_cometa',   kind: 'frame',  name: 'Cometa',             rarity: 'LEGENDARIA', c1: '#4a6bff', c2: '#ffffff', mode: 'orn_galstarf' },
   // Banners de honor: NO se venden; se ganan en torneos y en la clasificación mensual
   { id: 'bn_campeon',   kind: 'banner', name: 'Campeón de Torneo',  rarity: 'ESPECIAL',   c1: '#f2b233', c2: '#0b0806', mode: 'tchamp', noshop: true },
   { id: 'bn_finalista', kind: 'banner', name: 'Finalista de Torneo', rarity: 'ESPECIAL',  c1: '#c3cad3', c2: '#08090b', mode: 'tfinal', noshop: true },
   { id: 'bn_podio',     kind: 'banner', name: 'Podio Mensual',      rarity: 'ESPECIAL',   c1: '#f2b233', c2: '#120304', mode: 'tpodium', noshop: true },
   { id: 'bn_mejores',   kind: 'banner', name: 'Los Mejores',        rarity: 'ESPECIAL',   c1: '#ff4a52', c2: '#0a0a0b', mode: 'tbest', noshop: true }
 ];
-const COSM_ANIM = { aurora: 'aur', radar: 'cz-radar', glitch: 'cz-glitch', emblem: 'cz-shine', chev: 'cz-move', tchamp: 'hbn', tfinal: 'hbn', tpodium: 'hbn', tbest: 'hbn', eagle: 'hbn', constel: 'hbn', laurelbn: 'hbn', orn_crown: 'hbn', orn_deco: 'hbn', orn_kint: 'hbn', orn_jewel: 'hbn' };
+const COSM_ANIM = { camp_fiel: 'hbn', camp_flag: 'hbn', aurora: 'aur', radar: 'cz-radar', glitch: 'cz-glitch', emblem: 'cz-shine', chev: 'cz-move', tchamp: 'hbn', tfinal: 'hbn', tpodium: 'hbn', tbest: 'hbn', eagle: 'hbn', constel: 'hbn', laurelbn: 'hbn', orn_crown: 'hbn', orn_deco: 'hbn', orn_kint: 'hbn', orn_jewel: 'hbn', orn_robcore: 'hbn', orn_robhud: 'hbn', orn_galneb: 'hbn', orn_galwarp: 'hbn' };
 const cosmCls = c => (c && COSM_ANIM[c.mode]) || '';
 const cosmAnimated = c => !!(c && (COSM_ANIM[c.mode] || ['anim', 'scope', 'pulse', 'cmd'].includes(c.mode) || String(c.mode).startsWith('orn_')));
 const COSM_PRICE = { 'COMÚN': 0, 'RARA': 800, 'ÉPICA': 2000, 'LEGENDARIA': 5000, 'MÍTICA': 12000, 'ESPECIAL': 15000 };
@@ -2363,6 +2475,8 @@ function bannerCSS(b) {
     case 'top': return topBannerURL(b.pos);
     case 'tchamp': case 'tfinal': case 'tpodium': case 'tbest': case 'eagle': case 'constel': case 'laurelbn': return honorBannerURL(b);
     case 'orn_crown': case 'orn_deco': case 'orn_kint': case 'orn_jewel': return ornBannerURL(b);
+    case 'orn_robcore': case 'orn_robhud': case 'orn_galneb': case 'orn_galwarp': return techBannerURL(b);
+    case 'camp_fiel': case 'camp_flag': return campBannerURL(b);
     case 'topo': return `repeating-radial-gradient(circle at 18% 40%, ${b.c1}33 0 2px, transparent 2px 16px), repeating-radial-gradient(circle at 80% 70%, ${b.c1}22 0 2px, transparent 2px 20px), linear-gradient(135deg, ${b.c2}, #0b0f15)`;
     case 'stripes': return `repeating-linear-gradient(115deg, ${b.c1}55 0 14px, transparent 14px 34px), linear-gradient(120deg, ${b.c1}, ${b.c2} 60%, #0b0f15)`;
     case 'carbon': return `radial-gradient(circle at 85% 20%, ${b.c1}88, transparent 45%), repeating-linear-gradient(45deg, ${b.c2} 0 6px, #20262e 6px 12px)`;
@@ -2390,7 +2504,7 @@ function framed(f, inner, size = 64) {
     scope: [`repeating-conic-gradient(from var(--fa, 0deg), ${f.c2} 0 4deg, #2a2a2e 4deg 15deg)`, `0 0 0 2px ${f.c1}`, 'fr-scope'],
     cmd: [`conic-gradient(from var(--fa, 0deg), ${f.c1}, ${f.c2}, #0a0a0b, ${f.c1})`, `0 0 16px ${f.c1}99`, 'fr-cmd']
   };
-  if (String(f.mode).startsWith('orn_')) return `<div class="frm fr-orn" style="width:${size}px;height:${size}px;--orn:${ornFrameURL(f)}">${inner}</div>`;
+  if (String(f.mode).startsWith('orn_')) { const tech = /orn_(rob|gal)/.test(f.mode), camp = f.mode === 'orn_campf'; return `<div class="frm fr-orn ${tech ? (f.mode.includes('rob') ? 'orn-rob' : 'orn-gal') : camp ? 'orn-camp' : ''}" style="width:${size}px;height:${size}px;--orn:${camp ? campFrameURL(f) : tech ? techFrameURL(f) : ornFrameURL(f)}">${inner}</div>`; }
   if (NEWF[f.mode]) { const [nb, ns, cl] = NEWF[f.mode]; return `<div class="frm ${cl}" style="width:${size}px;height:${size}px;--fbg:${nb};--fc:${f.c1};box-shadow:${ns}">${inner}</div>`; }
   const bg = f.mode === 'anim' ? `conic-gradient(from 0deg, ${f.c1}, ${f.c2}, ${f.c1})` : f.mode === 'grad' ? `linear-gradient(135deg, ${f.c1}, ${f.c2})` : f.mode === 'double' ? `${f.c2}` : f.c1;
   const sh = f.mode === 'glow' ? `0 0 16px ${f.c1}, 0 0 4px ${f.c1}` : f.mode === 'double' ? `0 0 0 3px #0b0f15, 0 0 0 5px ${f.c1}` : f.mode === 'anim' ? `0 0 18px ${f.c1}88` : 'none';
@@ -2503,6 +2617,159 @@ function ornFrameURL(f) {
   }
   return (ornCache[key] = ornSvg(200, 200, b, 'xMidYMid meet'));
 }
+
+/* ===== 15-12-2026 · BANNERS, MARCOS Y LOGROS ROBÓTICOS Y GALÁCTICOS (SVG animado, diseño propio) ===== */
+const TECH_DEFS = `<linearGradient id='st' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#e8ebef'/><stop offset='.35' stop-color='#9aa1aa'/><stop offset='.6' stop-color='#3d4148'/><stop offset='.85' stop-color='#b9bfc7'/><stop offset='1' stop-color='#2a2d33'/></linearGradient>
+<filter id='tg' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='3' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter>
+<filter id='nb' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='28'/></filter>`;
+const techSvg = (W, H, body, par = 'xMaxYMid slice') => `url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W} ${H}' preserveAspectRatio='${par}'><defs>${ORN_DEFS}${TECH_DEFS}</defs>${body}</svg>`).replace(/'/g, '%27')}')`;
+function gearPath(cx, cy, R, r, n, tooth = 0.35) { let d = ''; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, b = (i + tooth) / n * Math.PI * 2, c = (i + 0.5) / n * Math.PI * 2, e = (i + 0.5 + tooth) / n * Math.PI * 2, p = (an, rr) => `${(cx + Math.cos(an) * rr).toFixed(1)} ${(cy + Math.sin(an) * rr).toFixed(1)}`;
+  d += (i ? 'L' : 'M') + p(a, r) + 'L' + p(b, R) + 'L' + p(c, R) + 'L' + p(e, r); } return d + 'Z'; }
+const techFrame = (W, H, col) => `<path d='M8 30V8H60M${W - 60} 8H${W - 8}V30M${W - 8} ${H - 30}V${H - 8}H${W - 60}M60 ${H - 8}H8V${H - 30}' fill='none' stroke='${col}' stroke-width='4' filter='url(#tg)'/><rect x='4' y='4' width='${W - 8}' height='${H - 8}' rx='8' fill='none' stroke='url(#st)' stroke-width='3'/>`;
+// Arte de constancia (rojo, blanco y negro): banners y marco exclusivos de la recompensa diaria y del Pase de Campaña
+function campChevrons(x, y, w, n, col) { let b = ''; for (let i = 0; i < n; i++) { const yy = y + i * w * 0.42; b += `<path d='M${x - w / 2} ${yy}L${x} ${yy + w * 0.32}L${x + w / 2} ${yy}L${x + w / 2} ${yy + w * 0.16}L${x} ${yy + w * 0.48}L${x - w / 2} ${yy + w * 0.16}Z' fill='${i % 2 ? '#ffffff' : col}' stroke='#000' stroke-width='1.5'/>`; } return b; }
+function campBannerURL(c) {
+  const key = 'cp:' + c.id + c.mode; if (ornCache[key]) return ornCache[key];
+  const W = 1200, H = 200, A = c.c1; let b = '';
+  b += `<defs><linearGradient id='sw' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#fff' stop-opacity='0'/><stop offset='.5' stop-color='#fff' stop-opacity='.35'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></linearGradient>
+    <pattern id='cpd' width='12' height='12' patternUnits='userSpaceOnUse'><circle cx='2' cy='2' r='1' fill='#fff' fill-opacity='.08'/></pattern></defs>
+    <rect width='${W}' height='${H}' fill='#0b0b0d'/><rect width='${W}' height='${H}' fill='url(#cpd)'/>`;
+  if (c.mode === 'camp_flag') {
+    b += `<path d='M640 0H1200V200H540Z' fill='${A}'/><path d='M610 0H640L540 200H510Z' fill='#fff'/><path d='M680 0H1200V200H580Z' fill='#000' fill-opacity='.18'/>`;
+    for (let i = 0; i < 9; i++) b += `<path d='M${700 + i * 60} 0h22l-100 200h-22Z' fill='#000' fill-opacity='.12'/>`;
+    b += `<g transform='translate(0 0)'>${campChevrons(1010, 36, 120, 3, '#0b0b0d')}</g>`;
+    b += `<circle cx='860' cy='100' r='56' fill='#0b0b0d' stroke='#fff' stroke-width='5'/><circle cx='860' cy='100' r='46' fill='none' stroke='${A}' stroke-width='3' stroke-dasharray='6 6'><animateTransform attributeName='transform' type='rotate' from='0 860 100' to='360 860 100' dur='14s' repeatCount='indefinite'/></circle>
+      <path d='${star5(860, 102, 30)}' fill='#fff' filter='url(#tg)'><animate attributeName='opacity' values='.75;1;.75' dur='2s' repeatCount='indefinite'/></path>`;
+    for (let i = 0; i < 4; i++) b += `<rect x='${40 + i * 120}' y='166' width='90' height='6' fill='${i ? '#ffffff' : A}' fill-opacity='${i ? .18 : .9}'/>`;
+    b += `<rect x='-300' y='0' width='240' height='${H}' fill='url(#sw)' transform='skewX(-20)'><animate attributeName='x' values='-300;1500' dur='3.2s' repeatCount='indefinite'/></rect>`;
+  } else { // camp_fiel: siete días que se encienden uno tras otro
+    b += `<path d='M0 0H1200V24H0Z' fill='${A}'/><path d='M0 176H1200V200H0Z' fill='${A}'/><path d='M0 24H1200V30H0ZM0 170H1200V176H0Z' fill='#fff'/>`;
+    for (let i = 0; i < 7; i++) {
+      const x = 470 + i * 100, last = i === 6;
+      b += `<g><rect x='${x}' y='${last ? 52 : 62}' width='${last ? 88 : 76}' height='${last ? 96 : 76}' rx='10' fill='#16171b' stroke='#fff' stroke-opacity='.35' stroke-width='2'/>
+        <rect x='${x}' y='${last ? 52 : 62}' width='${last ? 88 : 76}' height='${last ? 96 : 76}' rx='10' fill='${A}' opacity='0'><animate attributeName='opacity' values='0;0;1;1;0' keyTimes='0;${(i / 8).toFixed(3)};${((i + 0.6) / 8).toFixed(3)};.95;1' dur='5s' repeatCount='indefinite'/></rect>
+        ${last ? `<path d='${star5(x + 44, 102, 26)}' fill='#fff' filter='url(#tg)'/>` : `<path d='M${x + 22} ${100}l12 12l22 -26' fill='none' stroke='#fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/>`}</g>`;
+    }
+    b += `<rect x='-300' y='0' width='200' height='${H}' fill='url(#sw)' transform='skewX(-20)'><animate attributeName='x' values='-300;1500' dur='4s' repeatCount='indefinite'/></rect>`;
+  }
+  return (ornCache[key] = techSvg(W, H, b));
+}
+function campFrameURL(f) {
+  const key = 'cpf:' + f.id; if (ornCache[key]) return ornCache[key];
+  const A = f.c1; let b = '';
+  b += `<circle cx='100' cy='100' r='80' fill='none' stroke='#000' stroke-width='11'/><circle cx='100' cy='100' r='80' fill='none' stroke='#fff' stroke-width='6'/>`;
+  b += `<circle cx='100' cy='100' r='89' fill='none' stroke='${A}' stroke-width='5' stroke-dasharray='14 8'><animateTransform attributeName='transform' type='rotate' from='0 100 100' to='-360 100 100' dur='18s' repeatCount='indefinite'/></circle>`;
+  b += `<path d='M58 160L100 186L142 160L142 172L100 198L58 172Z' fill='${A}' stroke='#000' stroke-width='2'/><path d='M66 150L100 171L134 150L134 159L100 180L66 159Z' fill='#fff' stroke='#000' stroke-width='2'/>`;
+  b += `<path d='M18 92L2 100L18 108L30 100Z M182 92L198 100L182 108L170 100Z' fill='${A}' stroke='#000' stroke-width='2'/>`;
+  b += `<circle cx='100' cy='18' r='15' fill='#0b0b0d' stroke='#fff' stroke-width='3'/><path d='${star5(100, 19, 10)}' fill='${A}' filter='url(#tg)'><animate attributeName='opacity' values='.6;1;.6' dur='1.6s' repeatCount='indefinite'/></path>`;
+  return (ornCache[key] = techSvg(200, 200, b, 'xMidYMid meet'));
+}
+function techBannerURL(c) {
+  const key = 't:' + c.id + c.mode; if (ornCache[key]) return ornCache[key];
+  const W = 1200, H = 200, R = ornRnd((c.mode.length * 104729) % 2147483646 + 5), A = c.c1; let b = '';
+  if (c.mode === 'orn_robcore') {
+    b += `<defs><pattern id='hx' width='34' height='58.9' patternUnits='userSpaceOnUse'><path d='M17 0L34 9.8V29.4L17 39.3L0 29.4V9.8ZM17 39.3V58.9' fill='none' stroke='#ffffff' stroke-opacity='.07' stroke-width='1.2'/></pattern>
+      <radialGradient id='cg' cx='.5' cy='.5' r='.5'><stop offset='0' stop-color='#ffffff'/><stop offset='.25' stop-color='${A}'/><stop offset='1' stop-color='${A}' stop-opacity='0'/></radialGradient></defs>
+      <rect width='${W}' height='${H}' fill='#0b0c0e'/><rect width='${W}' height='${H}' fill='url(#hx)'/>`;
+    for (let i = 0; i < 12; i++) { let x = R() * (W - 300), y = 20 + R() * 160, d = `M${x.toFixed(0)} ${y.toFixed(0)}`; for (let k = 0; k < 5; k++) { if (k % 2) y = Math.max(16, Math.min(184, y + (R() - 0.5) * 120)); else x += 40 + R() * 120; d += `L${x.toFixed(0)} ${y.toFixed(0)}`; }
+      b += `<path d='${d}' fill='none' stroke='${A}' stroke-opacity='.35' stroke-width='2'/><circle cx='${x.toFixed(0)}' cy='${y.toFixed(0)}' r='4' fill='${A}'/>
+        <path d='${d}' fill='none' stroke='#fff' stroke-width='3' stroke-dasharray='14 700' stroke-linecap='round' filter='url(#tg)'><animate attributeName='stroke-dashoffset' values='714;0' dur='${1.6 + R() * 2}s' repeatCount='indefinite'/></path>`; }
+    const cx = W - 130, cy = 100;
+    b += `<g><path d='${gearPath(cx, cy, 86, 74, 22)}' fill='url(#st)' stroke='#000' stroke-width='2'/><animateTransform attributeName='transform' type='rotate' from='0 ${cx} ${cy}' to='360 ${cx} ${cy}' dur='14s' repeatCount='indefinite'/></g>
+      <circle cx='${cx}' cy='${cy}' r='66' fill='#16181c' stroke='#000' stroke-width='3'/>
+      <g><path d='${gearPath(cx, cy, 58, 50, 14, 0.4)}' fill='#2a2d33' stroke='${A}' stroke-opacity='.6'/><animateTransform attributeName='transform' type='rotate' from='360 ${cx} ${cy}' to='0 ${cx} ${cy}' dur='8s' repeatCount='indefinite'/></g>
+      <circle cx='${cx}' cy='${cy}' r='34' fill='url(#cg)'><animate attributeName='r' values='30;38;30' dur='1.6s' repeatCount='indefinite'/></circle>
+      <circle cx='${cx}' cy='${cy}' r='12' fill='#fff' filter='url(#tg)'/>`;
+    b += `<rect x='0' y='0' width='${W}' height='3' fill='${A}' opacity='.5' filter='url(#tg)'><animate attributeName='y' values='10;190;10' dur='4s' repeatCount='indefinite'/></rect>`;
+    b += techFrame(W, H, A);
+  } else if (c.mode === 'orn_robhud') {
+    b += `<defs><pattern id='gr' width='24' height='24' patternUnits='userSpaceOnUse'><path d='M24 0H0V24' fill='none' stroke='${A}' stroke-opacity='.12'/></pattern></defs><rect width='${W}' height='${H}' fill='#050708'/><rect width='${W}' height='${H}' fill='url(#gr)'/>`;
+    for (let i = 0; i < 26; i++) { const x = 40 + i * 22, h = 20 + R() * 90; b += `<rect x='${x}' y='${170 - h}' width='14' height='${h}' fill='${A}' opacity='.55'><animate attributeName='height' values='${h};${10 + R() * 120};${h}' dur='${1 + R() * 1.5}s' repeatCount='indefinite'/><animate attributeName='y' values='${170 - h};${60 + R() * 100};${170 - h}' dur='${1 + R() * 1.5}s' repeatCount='indefinite'/></rect>`; }
+    let wave = 'M640 100'; for (let x = 640; x <= 960; x += 8) wave += `L${x} ${(100 + Math.sin(x * 0.06) * 30 * Math.sin(x * 0.011)).toFixed(1)}`;
+    b += `<path d='${wave}' fill='none' stroke='${A}' stroke-width='2.4' filter='url(#tg)' stroke-dasharray='600' ><animate attributeName='stroke-dashoffset' values='600;0;-600' dur='3s' repeatCount='indefinite'/></path>`;
+    const cx = W - 120, cy = 100; for (let k = 1; k <= 4; k++) b += `<circle cx='${cx}' cy='${cy}' r='${k * 20}' fill='none' stroke='${A}' stroke-opacity='${0.6 - k * 0.1}'/>`;
+    b += `<path d='M${cx - 84} ${cy}H${cx + 84}M${cx} ${cy - 84}V${cy + 84}' stroke='${A}' stroke-opacity='.4'/><g><path d='M${cx} ${cy}L${cx + 82} ${cy - 20}A84 84 0 0 1 ${cx + 84} ${cy}Z' fill='${A}' opacity='.45'/><path d='M${cx} ${cy}L${cx + 84} ${cy}' stroke='#fff' stroke-width='2' filter='url(#tg)'/><animateTransform attributeName='transform' type='rotate' from='0 ${cx} ${cy}' to='360 ${cx} ${cy}' dur='3s' repeatCount='indefinite'/></g>`;
+    for (let i = 0; i < 5; i++) { const a = R() * 6.28, r = 20 + R() * 60; b += `<circle cx='${(cx + Math.cos(a) * r).toFixed(0)}' cy='${(cy + Math.sin(a) * r).toFixed(0)}' r='4' fill='#ff2a35' filter='url(#tg)'><animate attributeName='opacity' values='0;1;0' dur='3s' begin='${(a / 6.28 * 3).toFixed(2)}s' repeatCount='indefinite'/></circle>`; }
+    b += techFrame(W, H, A);
+  } else if (c.mode === 'orn_galneb') {
+    b += `<rect width='${W}' height='${H}' fill='#05040c'/><g filter='url(#nb)'>`;
+    const cols = ['#b06bff', '#4a6bff', '#ff2a6a', '#2bffb0'];
+    for (let i = 0; i < 14; i++) b += `<ellipse cx='${(R() * W).toFixed(0)}' cy='${(R() * H).toFixed(0)}' rx='${60 + R() * 140}' ry='${30 + R() * 60}' fill='${cols[i % 4]}' opacity='${0.25 + R() * 0.3}'><animate attributeName='opacity' values='.2;.55;.2' dur='${5 + R() * 5}s' repeatCount='indefinite'/></ellipse>`;
+    b += `</g>`;
+    for (let i = 0; i < 160; i++) b += `<circle cx='${(R() * W).toFixed(0)}' cy='${(R() * H).toFixed(0)}' r='${(0.5 + R() * 1.3).toFixed(1)}' fill='#fff' opacity='${(0.3 + R() * 0.7).toFixed(2)}'/>`;
+    for (let i = 0; i < 18; i++) b += ornTw(R() * W, R() * H, 4 + R() * 6, 1.5 + R() * 2.5, R() * 3);
+    const px = W - 140, py = 100;
+    b += `<ellipse cx='${px}' cy='${py}' rx='118' ry='22' fill='none' stroke='#ffe0c0' stroke-opacity='.7' stroke-width='5' transform='rotate(-14 ${px} ${py})' clip-path='inset(0 0 50% 0)'/>
+      <defs><radialGradient id='pl' cx='.35' cy='.3' r='.75'><stop offset='0' stop-color='#ffe9ff'/><stop offset='.35' stop-color='#b06bff'/><stop offset='1' stop-color='#120624'/></radialGradient></defs>
+      <circle cx='${px}' cy='${py}' r='58' fill='url(#pl)'/><path d='M${px - 118} ${py + 28}A118 22 -14 0 0 ${px + 114} ${py - 28}' fill='none' stroke='#ffe0c0' stroke-opacity='.85' stroke-width='5'/>`;
+    b += `<path d='M0 0L120 40' stroke='#fff' stroke-width='2.4' stroke-linecap='round' filter='url(#tg)' opacity='0'><animateTransform attributeName='transform' type='translate' values='-100 -20;900 260' dur='3.5s' repeatCount='indefinite'/><animate attributeName='opacity' values='0;1;0' dur='3.5s' repeatCount='indefinite'/></path>`;
+    b += `<rect x='4' y='4' width='${W - 8}' height='${H - 8}' rx='10' fill='none' stroke='#b06bff' stroke-opacity='.6' stroke-width='2'/>`;
+  } else { // orn_galwarp
+    b += `<defs><radialGradient id='wc' cx='.85' cy='.5' r='.7'><stop offset='0' stop-color='#1a2a6a'/><stop offset='.5' stop-color='#070a1e'/><stop offset='1' stop-color='#020205'/></radialGradient></defs><rect width='${W}' height='${H}' fill='url(#wc)'/>`;
+    const cx = W - 160, cy = 100;
+    for (let i = 0; i < 90; i++) { const a = R() * 6.28, r0 = 10 + R() * 60, L = 60 + R() * 260, d = 0.6 + R() * 1.4, c0 = R() < 0.25 ? '#b06bff' : R() < 0.5 ? '#9cc4ff' : '#ffffff';
+      const x1 = cx + Math.cos(a) * r0, y1 = cy + Math.sin(a) * r0 * 0.5, x2 = cx + Math.cos(a) * (r0 + L), y2 = cy + Math.sin(a) * (r0 + L) * 0.5;
+      b += `<line x1='${x1.toFixed(0)}' y1='${y1.toFixed(0)}' x2='${x2.toFixed(0)}' y2='${y2.toFixed(0)}' stroke='${c0}' stroke-width='${(0.6 + R() * 1.6).toFixed(1)}' stroke-linecap='round' stroke-dasharray='${(L * 0.4).toFixed(0)} ${(L * 2).toFixed(0)}'><animate attributeName='stroke-dashoffset' values='${(L * 0.4).toFixed(0)};${(-L * 1.6).toFixed(0)}' dur='${d.toFixed(2)}s' repeatCount='indefinite'/></line>`; }
+    b += `<circle cx='${cx}' cy='${cy}' r='26' fill='#fff' filter='url(#tg)' opacity='.9'><animate attributeName='r' values='20;30;20' dur='1.2s' repeatCount='indefinite'/></circle>`;
+    b += `<rect x='4' y='4' width='${W - 8}' height='${H - 8}' rx='10' fill='none' stroke='#4a6bff' stroke-opacity='.7' stroke-width='2'/>`;
+  }
+  return (ornCache[key] = techSvg(W, H, b));
+}
+function techFrameURL(f) {
+  const key = 'tf:' + f.id + f.mode; if (ornCache[key]) return ornCache[key];
+  const A = f.c1; let b = '';
+  if (f.mode === 'orn_robringf') {
+    b += `<g><path d='${gearPath(100, 100, 92, 80, 24)} M100 30 A70 70 0 1 0 100 170 A70 70 0 1 0 100 30Z' fill='url(#st)' fill-rule='evenodd' stroke='#000' stroke-width='2'/><animateTransform attributeName='transform' type='rotate' from='0 100 100' to='360 100 100' dur='10s' repeatCount='indefinite'/></g>`;
+    b += `<circle cx='100' cy='100' r='76' fill='none' stroke='#16181c' stroke-width='8'/>`;
+    for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; b += `<circle cx='${(100 + Math.cos(a) * 76).toFixed(1)}' cy='${(100 + Math.sin(a) * 76).toFixed(1)}' r='3.6' fill='${A}' filter='url(#tg)'><animate attributeName='opacity' values='.2;1;.2' dur='1.6s' begin='${(i * 0.2).toFixed(1)}s' repeatCount='indefinite'/></circle>`; }
+    b += `<path d='M86 4H114L110 18H90Z' fill='url(#st)' stroke='#000'/><rect x='94' y='8' width='12' height='5' fill='${A}' filter='url(#tg)'/>`;
+  } else if (f.mode === 'orn_robvisorf') {
+    let hx = ''; for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + i * Math.PI / 3; hx += (i ? 'L' : 'M') + (100 + Math.cos(a) * 90).toFixed(1) + ' ' + (100 + Math.sin(a) * 90).toFixed(1); } hx += 'Z';
+    b += `<path d='${hx}' fill='none' stroke='#000' stroke-width='12'/><path d='${hx}' fill='none' stroke='url(#st)' stroke-width='7'/><path d='${hx}' fill='none' stroke='${A}' stroke-width='2' stroke-dasharray='40 500' filter='url(#tg)'><animate attributeName='stroke-dashoffset' values='540;0' dur='2.4s' repeatCount='indefinite'/></path>`;
+    b += `<path d='M30 40L8 22M170 40L192 22' stroke='url(#st)' stroke-width='5' stroke-linecap='round'/><circle cx='8' cy='22' r='5' fill='${A}' filter='url(#tg)'/><circle cx='192' cy='22' r='5' fill='${A}' filter='url(#tg)'><animate attributeName='opacity' values='1;.2;1' dur='1s' repeatCount='indefinite'/></circle>`;
+    b += `<rect x='70' y='182' width='60' height='10' rx='3' fill='#16181c' stroke='url(#st)' stroke-width='2'/><rect x='74' y='185' width='20' height='4' fill='${A}' filter='url(#tg)'><animate attributeName='width' values='8;52;8' dur='2s' repeatCount='indefinite'/></rect>`;
+  } else if (f.mode === 'orn_galorbitf') {
+    b += `<circle cx='100' cy='100' r='76' fill='none' stroke='${A}' stroke-opacity='.85' stroke-width='5' filter='url(#tg)'/><circle cx='100' cy='100' r='88' fill='none' stroke='#9cc4ff' stroke-opacity='.4' stroke-width='1.2' stroke-dasharray='2 6'/>`;
+    const planet = (r, dist, dur, col, ring) => `<g><circle cx='${100 + dist}' cy='100' r='${r}' fill='${col}' filter='url(#tg)'/>${ring ? `<ellipse cx='${100 + dist}' cy='100' rx='${r * 2}' ry='${r * 0.5}' fill='none' stroke='#ffe0c0' stroke-width='1.6' transform='rotate(-20 ${100 + dist} 100)'/>` : ''}<animateTransform attributeName='transform' type='rotate' from='0 100 100' to='360 100 100' dur='${dur}s' repeatCount='indefinite'/></g>`;
+    b += planet(9, 88, 9, '#b06bff', true) + planet(5, -76, 6, '#4a6bff', false) + planet(4, 88, 14, '#ff7a4a', false);
+    const R = ornRnd(99); for (let i = 0; i < 14; i++) b += ornTw(10 + R() * 180, 10 + R() * 180, 3 + R() * 4, 1.4 + R() * 2, R() * 2);
+  } else { // orn_galstarf
+    b += `<circle cx='100' cy='100' r='76' fill='none' stroke='${A}' stroke-opacity='.7' stroke-width='4'/>`;
+    b += `<g><circle cx='100' cy='100' r='80' fill='none' stroke='url(#cmt)' stroke-width='7' stroke-linecap='round' stroke-dasharray='150 400'/><circle cx='180' cy='100' r='7' fill='#fff' filter='url(#tg)'/><animateTransform attributeName='transform' type='rotate' from='0 100 100' to='360 100 100' dur='3s' repeatCount='indefinite'/></g>`;
+    b = `<defs><linearGradient id='cmt' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='${A}' stop-opacity='0'/><stop offset='1' stop-color='#ffffff'/></linearGradient></defs>` + b;
+    b += `<path d='${star4(100, 12, 13)}' fill='#fff' filter='url(#tg)'/><path d='${star4(100, 188, 8)}' fill='${A}' filter='url(#tg)'/>`;
+  }
+  return (ornCache[key] = techSvg(200, 200, b, 'xMidYMid meet'));
+}
+// Medallas de logro robóticas (tuerca hexagonal con núcleo) y galácticas (planeta con anillo y estrellas)
+function techMedalArt(sh, b, t, id) {
+  const glow = t >= 3 ? `<animate attributeName='opacity' values='.6;1;.6' dur='1.6s' repeatCount='indefinite'/>` : '';
+  if (sh === 'mecha') {
+    const L = t >= 3 ? '#ff2a35' : t >= 2 ? '#36d8ff' : '#e8ebef';
+    let hx = ''; for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + i * Math.PI / 3; hx += (i ? 'L' : 'M') + (50 + Math.cos(a) * 46).toFixed(1) + ' ' + (50 + Math.sin(a) * 46).toFixed(1); } hx += 'Z';
+    return `<defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8ebef"/><stop offset=".4" stop-color="#8a9099"/><stop offset=".65" stop-color="#3d4148"/><stop offset="1" stop-color="#b9bfc7"/></linearGradient>
+      <radialGradient id="${id}r" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${L}"/><stop offset="1" stop-color="${L}" stop-opacity="0"/></radialGradient></defs>
+      <path d="${gearPath(50, 50, 47, 41, 12, 0.4)}" fill="url(#${id}s)" stroke="#050505" stroke-width="1.4"/><path d="${hx}" transform="translate(50 50) scale(.72) translate(-50 -50)" fill="#16181c" stroke="#050505" stroke-width="2"/>
+      <circle cx="50" cy="50" r="22" fill="none" stroke="${L}" stroke-width="2" stroke-dasharray="6 4" opacity=".8"/><circle cx="50" cy="50" r="16" fill="url(#${id}r)">${glow}</circle>
+      ${[0, 1, 2, 3].map(i => { const a = Math.PI / 4 + i * Math.PI / 2; return `<circle cx="${(50 + Math.cos(a) * 30).toFixed(1)}" cy="${(50 + Math.sin(a) * 30).toFixed(1)}" r="2.6" fill="#cfd3d8" stroke="#050505" stroke-width=".8"/>`; }).join('')}
+      ${[...Array(Math.max(1, Math.min(5, b.stars || t)))].map((_, i, arr) => `<rect x="${50 - arr.length * 4 + i * 8 + 1}" y="88" width="6" height="4" rx="1" fill="${L}"/>`).join('')}`;
+  }
+  const P = t >= 3 ? ['#ffe9ff', '#ff2a6a', '#2a0414'] : t >= 2 ? ['#ffe9ff', '#b06bff', '#120624'] : ['#eaf2ff', '#4a6bff', '#050a1e'];
+  return `<defs><radialGradient id="${id}p" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="${P[0]}"/><stop offset=".4" stop-color="${P[1]}"/><stop offset="1" stop-color="${P[2]}"/></radialGradient>
+    <radialGradient id="${id}b" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1a1440"/><stop offset="1" stop-color="#03020a"/></radialGradient></defs>
+    <circle cx="50" cy="50" r="46" fill="url(#${id}b)" stroke="${P[1]}" stroke-width="2.4"/>
+    ${[[20, 26], [78, 22], [84, 70], [16, 72], [30, 86], [64, 12]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.1" fill="#fff"/>`).join('')}
+    <path d="M20 58A32 9 -15 0 0 82 40" fill="none" stroke="#ffe0c0" stroke-width="3" opacity=".9"/><circle cx="50" cy="50" r="20" fill="url(#${id}p)"/><path d="M82 40A32 9 -15 0 1 20 58" fill="none" stroke="#ffe0c0" stroke-width="3"/>
+    <path d="${star4(76, 24, 7)}" fill="#fff">${glow || `<animate attributeName='opacity' values='.4;1;.4' dur='2.4s' repeatCount='indefinite'/>`}</path>
+    ${[...Array(Math.max(1, Math.min(5, b.stars || t)))].map((_, i, arr) => `<path d="${star5(50 - (arr.length - 1) * 4.5 + i * 9, 90, 3.6)}" fill="${P[1]}" stroke="#050505" stroke-width=".5"/>`).join('')}`;
+}
+// cuántas skins distintas de una caja tiene el jugador
+const crateOwned = (pr, crate) => new Set((pr.skins || []).map(o => o.id).filter(i => (skinById(i) || {}).crate === crate)).size;
+function techBadgeProgress(pr, id) { const s = pr.stats || {};
+  const T = { mecha_ensamble: [crateOwned(pr, 'mecha'), 3], mecha_total: [crateOwned(pr, 'mecha'), 8], mecha_precision: [s.hits, 1500], mecha_exterminio: [s.kills, 2500],
+    galax_polvo: [crateOwned(pr, 'nebulosa'), 3], galax_constelacion: [crateOwned(pr, 'nebulosa'), 8], galax_viajero: [s.matches, 500], galax_supernova: [s.bestStreak, 20], galax_horizonte: [pr.level, 100] }[id];
+  return T ? [Math.min(T[0] || 0, T[1]), T[1]] : null; }
+function techCheckBadges(prof) { ['mecha_ensamble', 'mecha_total', 'mecha_precision', 'mecha_exterminio', 'galax_polvo', 'galax_constelacion', 'galax_viajero', 'galax_supernova', 'galax_horizonte'].forEach(k => { const p = techBadgeProgress(prof, k); if (p && p[0] >= p[1]) giveBadge(prof, k); }); }
 /* ===== ECONOMÍA =====
    Todo lo que da o cuesta créditos está aquí para que sea fácil de ajustar.
    Cajas por niveles: Básicas (muchas skins, baratas) → Especialistas (un solo tipo) → Premium → Edición limitada → Premios (no se venden). */
@@ -2511,11 +2778,14 @@ const ECON_BASE = {
   firstWin: 400,                             // primera victoria de cada día
   level: 250,                                // al subir de nivel
   winsToCrate: 5,                            // victorias para una Caja de Suministro gratis
-  streak2: 2, streak3: 1.5, streak4: 1.25    // racha: multiplicador con 2, 3 y 4+ victorias seguidas
+  streak2: 2, streak3: 1.5, streak4: 1.25,   // racha: multiplicador con 2, 3 y 4+ victorias seguidas
+  weekend: 2,                                // sábado y domingo: multiplicador de XP y de puntos del pase
+  passPP: 800,                               // puntos del Pase de Campaña por nivel
+  buyLimit: 500                              // máximo de cajas que cada jugador puede comprar de cada tipo de caja
 };
 const streakMult = n => n >= 4 ? ECON.streak4 : n === 3 ? ECON.streak3 : n === 2 ? ECON.streak2 : 1;
 const ECON = { ...ECON_BASE };                // el dueño puede cambiarlos en ♛ DUEÑO › Economía (DB.econCfg, compartido en la nube)
-const ECON_FIELDS = [['kill', 'Por baja', 0, 500], ['hs', 'Extra por tiro a la cabeza', 0, 500], ['win', 'Victoria', 0, 5000], ['loss', 'Derrota', 0, 5000], ['firstWin', 'Primera victoria del día', 0, 20000], ['level', 'Subir de nivel', 0, 20000], ['winsToCrate', 'Victorias por caja gratis', 1, 50], ['streak2', 'Racha: 2 victorias (×)', 1, 10], ['streak3', 'Racha: 3 victorias (×)', 1, 10], ['streak4', 'Racha: 4 o más (×)', 1, 10]];
+const ECON_FIELDS = [['kill', 'Por baja', 0, 500], ['hs', 'Extra por tiro a la cabeza', 0, 500], ['win', 'Victoria', 0, 5000], ['loss', 'Derrota', 0, 5000], ['firstWin', 'Primera victoria del día', 0, 20000], ['level', 'Subir de nivel', 0, 20000], ['winsToCrate', 'Victorias por caja gratis', 1, 50], ['weekend', 'Fin de semana: XP y pase (×)', 1, 5], ['passPP', 'Puntos del pase por nivel', 100, 10000], ['buyLimit', 'Límite de compra por jugador y caja', 1, 100000], ['streak2', 'Racha: 2 victorias (×)', 1, 10], ['streak3', 'Racha: 3 victorias (×)', 1, 10], ['streak4', 'Racha: 4 o más (×)', 1, 10]];
 function applyEconCfg() { const c = (typeof DB !== 'undefined' && DB.econCfg) || {}; Object.keys(ECON_BASE).forEach(k => { ECON[k] = c[k] != null && isFinite(c[k]) ? +c[k] : ECON_BASE[k]; }); }
 const CRATE_TIERS = {
   basica:       { name: 'Básicas',          short: 'BÁSICA',       desc: 'Muchas skins para todas las armas a precio bajo. La mejor forma de empezar.' },
@@ -2531,15 +2801,20 @@ const CRATES = [
   { id: 'suministro', tier: 'basica', name: 'Caja de Suministro', theme: 'Clásica · rojo y negro', price: 600, c1: '#ff2424', c2: '#151517', icon: '◆', desc: 'Las skins originales del arsenal y objetos especiales: cuchillo Garra, Táctico K1 y guantes.' },
   { id: 'naturaleza', tier: 'basica', name: 'Caja Naturaleza', theme: 'Bosque · musgo · piedra', price: 650, c1: '#5fae4f', c2: '#101a11', icon: '❦', desc: 'Hojas, musgo, corteza y relieve topográfico. Especiales: Machete Corto y guantes de explorador.' },
   { id: 'fade', tier: 'basica', name: 'Caja Fade', theme: 'Degradados y desteñidos', price: 700, c1: '#ffffff', c2: '#ff2424', icon: '◐', desc: 'Degradados de color, lavado ácido y espirales desteñidas. Especiales: Daga Fade y guantes deportivos.' },
-  { id: 'imperial', tier: 'premium', name: 'Caja Imperial', theme: 'Escamas de oro y diamantes · solo míticas', price: 9000, c1: '#e8b84a', c2: '#1a1206', icon: '♛', desc: 'Solo objetos MÍTICOS: francotiradores y cuchillos con escamas de oro y diamantes en cuatro acabados.' },
+  { id: 'imperial', tier: 'premium', name: 'Caja Imperial', theme: 'Escamas de oro y diamantes · de Rara a ★', price: 9000, c1: '#e8b84a', c2: '#1a1206', icon: '♛', items: ['jy_pistol', 'jy_shotgun', 'jy_smg'], desc: 'Francotiradores y cuchillos con escamas de oro y diamantes en cuatro acabados, más piezas de joyería. De Rara a Mítica, y cuchillos ★ Especiales.' },
   { id: 'joyas', tier: 'premium', name: 'Caja Joyas', theme: 'Filigrana · pavé · armadura dorada', price: 3500, c1: '#f2e2b0', c2: '#14110a', icon: '❖', desc: 'Diamantes con filigrana, pavé de brillantes y placas de armadura dorada para armas y cuchillos ★.' },
-  { id: 'guantera', tier: 'especialista', name: 'Caja Guantera', theme: 'Solo guantes · de Rara a ★', price: 1800, c1: '#c9ced6', c2: '#121418', icon: '◈', desc: 'Solo guantes: 12 acabados para los 4 modelos (táctico, deportivo, explorador y moto), desde camuflaje hasta Escama Imperial y Armadura de Campeón ★.' },
-  { id: 'filos', tier: 'especialista', name: 'Caja Filos', theme: 'Solo cuchillos · 8 modelos nuevos', price: 2200, c1: '#d8dde3', c2: '#1a1d22', icon: '✦', desc: 'Solo cuchillos: bayoneta, mariposa, navaja plegable, gancho de campo, cazador, dagas de empuje, estilete y esqueleto. De Rara a Escama Imperial ★.' },
-  { id: 'misterio', tier: 'especialista', name: 'Cuchillo Misterioso Aleatorio', theme: 'Un cuchillo al azar · 10 ramas', price: 1500, c1: '#7a5cff', c2: '#0b0a14', icon: '?', desc: 'Un cuchillo al azar entre 10 modelos, uno por rama: garra, táctico, machete, daga, bayoneta, mariposa, plegable, gancho, cazador y empuje.' },
+  { id: 'guantera', tier: 'especialista', name: 'Caja Guantera', theme: 'Guantes ★ y armas de Rara a Mítica', items: ['nat_helecho', 'nat_topo', 'nat_selva', 'nat_escamas', 'nat_raiz', 'es_sniper'], price: 1800, c1: '#c9ced6', c2: '#121418', icon: '◈', desc: 'Guantes ★ (12 acabados para los 4 modelos (táctico, deportivo, explorador y moto), desde camuflaje hasta Escama Imperial y Armadura de Campeón) y 6 armas de Rara a Mítica.' },
+  { id: 'filos', tier: 'especialista', name: 'Caja Filos', theme: 'Cuchillos ★ y armas de Rara a Mítica', items: ['fd_atardecer', 'fd_noche', 'nat_otono', 'fd_espiral', 'fd_carmesi', 'jy_b50'], price: 2200, c1: '#d8dde3', c2: '#1a1d22', icon: '✦', desc: 'Cuchillos ★: bayoneta, mariposa, navaja plegable, gancho de campo, cazador, dagas de empuje, estilete y esqueleto. También 6 armas de Rara a Mítica.' },
+  { id: 'misterio', tier: 'especialista', name: 'Cuchillo Misterioso Aleatorio', theme: 'Cuchillo ★ al azar o arma sorpresa', price: 1500, items: ['fd_hielo', 'nat_topo', 'fd_rojo', 'nat_escamas', 'jy_dmr', 'vl_sniper'], c1: '#7a5cff', c2: '#0b0a14', icon: '?', desc: 'Un cuchillo ★ al azar entre 10 modelos (garra, táctico, machete, daga, bayoneta, mariposa, plegable, gancho, cazador y empuje) o un arma sorpresa de Rara a Mítica.' },
   { id: 'corona', tier: 'premium', name: 'Caja Corona Dorada', theme: 'Laca, mármol y fibra con márgenes de oro', price: 6500, c1: '#ffd24a', c2: '#2a0306', icon: '♔', desc: 'Skins de lujo con marcos y filigrana de oro sobre laca carmesí, laca negra, mármol, fibra de carbono y escama imperial. Las míticas llevan cañón de oro pulido. Especiales: Mariposa, Bayoneta y guantes tácticos.' },
   { id: 'quebrado', tier: 'premium', name: 'Caja Oro Quebrado', theme: 'Porcelana y obsidiana unidas con oro · escamas de dragón', price: 4800, c1: '#e7b64a', c2: '#0b0b0c', icon: '✶', desc: 'Piezas quebradas y reparadas con vetas de oro, y escamas de dragón con borde dorado. Especiales: Garra, Cazador y guantes de motorista.' },
-  { id: 'torneo', tier: 'limitada', name: 'Caja de Torneo', theme: 'Serie Pro League · exclusiva · 500 cajas', price: 9000, stock: 500, c1: '#39ff7a', c2: '#06100a', icon: '★', desc: 'Exclusiva: skins MÍTICAS de la serie Pro League (neón, franjas y estrella con «PRO LEAGUE») para fusil, DMR, subfusil, escopeta, francotirador, ametralladora y cuchillo. Solo existen 500 cajas.' },
-  { id: 'mystic', tier: 'premio', name: 'Caja Mystic', theme: 'Premio de la clasificación · solo míticas y ★', price: 0, reward: true, rar: ['MÍTICA', 'ESPECIAL'], c1: '#b06bff', c2: '#0d0816', icon: '✧', desc: 'No se vende: solo la ganan los 3 primeros de la clasificación mensual. Contiene objetos MÍTICOS y especiales ★ de todas las cajas.' },
+  { id: 'volcan', tier: 'premium', name: 'Caja Volcán', theme: 'Roca volcánica con grietas de lava que brillan', price: 3900, c1: '#ff3b1a', c2: '#120d0c', icon: '▲', desc: 'Basalto y obsidiana partidos por ríos de lava. Especial: cuchillo Cazador «Erupción».' },
+  { id: 'tinta', tier: 'premium', name: 'Caja Tinta Roja', theme: 'Pincel y tinta sobre papel de arroz y laca', price: 3900, c1: '#e10f1a', c2: '#0b0b0d', icon: '✒', desc: 'Pinceladas rojas y negras, salpicaduras y sellos de maestro. Especial: cuchillo Mariposa «Trazo Rojo».' },
+  { id: 'escarcha', tier: 'premium', name: 'Caja Escarcha', theme: 'Hielo cristalino, copos y grietas de frío', price: 3900, c1: '#7fd0ff', c2: '#0b1118', icon: '❄', desc: 'Facetas de hielo, cristales de seis brazos y grietas finas. Especial: guantes de explorador «Hielo Negro».' },
+  { id: 'mecha', tier: 'premium', name: 'Caja Mecha', theme: 'Estilo robótico · blindaje, núcleos y luces', price: 5200, c1: '#ff2a35', c2: '#16181c', icon: '⚙', desc: 'Placas de blindaje con juntas, remaches, rejillas y tiras de luz, y núcleos de energía hexagonales. Especiales: Táctico K1, Esqueleto y guantes deportivos.' },
+  { id: 'nebulosa', tier: 'premium', name: 'Caja Nebulosa', theme: 'Estilo galáctico · nebulosas, galaxias y planetas', price: 5200, c1: '#8a6bff', c2: '#05040c', icon: '✺', desc: 'Nebulosas de colores, polvo de estrellas, galaxias espirales y planetas con anillos; las más raras brillan en la oscuridad. Especiales: Mariposa, Gancho de Campo y guantes de explorador.' },
+  { id: 'torneo', tier: 'limitada', name: 'Caja de Torneo', theme: 'Serie Pro League · exclusiva · 500 cajas', price: 9000, stock: 500, c1: '#39ff7a', c2: '#06100a', icon: '★', desc: 'Exclusiva: skins de la serie Pro League, de Rara a Mítica y cuchillo ★, (neón, franjas y estrella con «PRO LEAGUE») para fusil, DMR, subfusil, escopeta, francotirador, ametralladora y cuchillo. Solo existen 500 cajas.' },
+  { id: 'mystic', tier: 'premio', name: 'Caja Mystic', theme: 'Premio de la clasificación · Legendarias, Míticas y ★', price: 0, reward: true, rar: ['LEGENDARIA', 'MÍTICA', 'ESPECIAL'], c1: '#b06bff', c2: '#0d0816', icon: '✧', desc: 'No se vende: solo la ganan los 3 primeros de la clasificación mensual. Contiene objetos Legendarios, Míticos y especiales ★ de todas las cajas.' },
   { id: 'obsidiana', tier: 'limitada', name: 'Caja Obsidiana', theme: 'Edición limitada · 999 cajas', price: 5999, stock: 999, c1: '#e2bd63', c2: '#0a0908', icon: '◆', desc: 'Escamas negras con filos de oro y diamantes. Solo existen 999 cajas y cada skin tiene suministro limitado (Común 999 → ★ 25).' }
 ];
 
@@ -2619,6 +2894,125 @@ function drawGoldPattern(x, s, N, R) {
     }
   }
   x.globalAlpha = 1; x.lineCap = 'butt'; x.lineJoin = 'miter';
+}
+
+/* ===== 15-12-2026 · SKINS ROBÓTICAS Y GALÁCTICAS (diseño propio, todo procedural) =====
+   'mecha': placas de blindaje con juntas, remaches, rejillas, franjas de aviso y tiras de luz (c2).
+   'hexcore': placas hexagonales con núcleos de energía (c2). 'nebula': nubes de gas (c2, c3) y estrellas. 'galaxy': nebulosa con galaxias espirales y planetas con anillos.
+   s.style: 'rob' (metal oscuro con luces) o 'gal' (barniz brillante; las MÍTICAS brillan en la oscuridad con glow). */
+function techGlow(x, col, blur, fn) { x.save(); x.shadowColor = col; x.shadowBlur = blur; fn(); x.restore(); }
+/* 15-12-2026 · Cajas Volcán (lava entre roca), Tinta Roja (pincel sobre papel o laca) y Escarcha (hielo cristalino).
+   Todos los dibujos se repiten sin cortes (skWrap). */
+function drawElemPattern(x, s, N, R) {
+  const c1 = s.c1, c2 = s.c2, c3 = s.c3 || '#ffffff';
+  if (s.pat === 'lava') {
+    x.fillStyle = c1; x.fillRect(0, 0, N, N);
+    for (let i = 0; i < 900; i++) { x.globalAlpha = 0.05 + R() * 0.1; x.fillStyle = R() < 0.5 ? '#000' : skMix(c1, '#ffffff', 0.25); const r = 1 + R() * 4; x.beginPath(); x.arc(R() * N, R() * N, r, 0, 6.3); x.fill(); }
+    x.globalAlpha = 1;
+    // grietas: caminos que se ramifican, con brillo de lava
+    const cracks = [];
+    for (let k = 0; k < 14; k++) { let px = R() * N, py = R() * N, a = R() * 6.28; const pts = [[px, py]]; for (let j = 0; j < 9; j++) { a += (R() - 0.5) * 1.3; px += Math.cos(a) * (14 + R() * 26); py += Math.sin(a) * (14 + R() * 26); pts.push([px, py]); } cracks.push([pts, 1 + R() * 2]); }
+    const path = (pts, ox, oy) => { x.beginPath(); pts.forEach(([u, v], i) => i ? x.lineTo(u + ox, v + oy) : x.moveTo(u + ox, v + oy)); };
+    x.lineCap = 'round'; x.lineJoin = 'round';
+    skWrap(N, (ox, oy) => cracks.forEach(([pts, w]) => {
+      techGlow(x, c2, 22, () => { path(pts, ox, oy); x.strokeStyle = c2; x.lineWidth = w * 1.6; x.stroke(); });
+      path(pts, ox, oy); x.strokeStyle = c3; x.lineWidth = w; x.stroke();
+      path(pts, ox, oy); x.strokeStyle = '#fff6d0'; x.globalAlpha = 0.7; x.lineWidth = Math.max(0.8, w * 0.3); x.stroke(); x.globalAlpha = 1;
+    }));
+    // brasas
+    for (let i = 0; i < 40; i++) { const u = R() * N, v = R() * N; techGlow(x, c2, 8, () => { x.fillStyle = c3; x.beginPath(); x.arc(u, v, 0.8 + R() * 1.6, 0, 6.3); x.fill(); }); }
+  } else if (s.pat === 'ink') {
+    x.fillStyle = c1; x.fillRect(0, 0, N, N);
+    for (let i = 0; i < 1400; i++) { x.globalAlpha = 0.03 + R() * 0.04; x.fillStyle = R() < 0.5 ? '#000' : '#fff'; x.fillRect(R() * N, R() * N, 1 + R() * 2, 1 + R() * 6); }
+    x.globalAlpha = 1;
+    // pinceladas: trazos gruesos que se afinan, con salpicaduras
+    const strokes = [];
+    for (let k = 0; k < 6; k++) { const pts = []; let px = R() * N, py = R() * N, a = R() * 6.28; for (let j = 0; j < 14; j++) { a += (R() - 0.5) * 0.5; px += Math.cos(a) * 12; py += Math.sin(a) * 12; pts.push([px, py]); } strokes.push([pts, 10 + R() * 16, k % 3 === 0 ? c3 : c2]); }
+    skWrap(N, (ox, oy) => strokes.forEach(([pts, w, col]) => {
+      for (let j = 1; j < pts.length; j++) { const t = j / pts.length, ww = w * Math.sin(Math.PI * Math.min(1, t * 1.15)) + 1; x.strokeStyle = col; x.lineCap = 'round'; x.lineWidth = ww; x.globalAlpha = 0.92; x.beginPath(); x.moveTo(pts[j - 1][0] + ox, pts[j - 1][1] + oy); x.lineTo(pts[j][0] + ox, pts[j][1] + oy); x.stroke();
+        if (R() < 0.35) { x.globalAlpha = 0.5; x.lineWidth = 0.8; x.beginPath(); x.moveTo(pts[j][0] + ox + (R() - 0.5) * ww, pts[j][1] + oy + (R() - 0.5) * ww); x.lineTo(pts[j][0] + ox + (R() - 0.5) * ww * 2, pts[j][1] + oy + (R() - 0.5) * ww * 2); x.stroke(); } }
+      x.globalAlpha = 1;
+    }));
+    for (let i = 0; i < 70; i++) { const u = R() * N, v = R() * N, r = 0.6 + R() * R() * 5; x.fillStyle = R() < 0.7 ? c2 : c3; x.globalAlpha = 0.85; x.beginPath(); x.arc(u, v, r, 0, 6.3); x.fill(); }
+    x.globalAlpha = 1;
+    // sello
+    if (s.seal) { const u = N * 0.72, v = N * 0.2; x.fillStyle = c2; x.fillRect(u, v, 34, 34); x.strokeStyle = c1; x.lineWidth = 2.5; x.strokeRect(u + 5, v + 5, 24, 24); x.beginPath(); x.moveTo(u + 10, v + 17); x.lineTo(u + 24, v + 17); x.moveTo(u + 17, v + 10); x.lineTo(u + 17, v + 24); x.stroke(); }
+  } else { // frost
+    const g = x.createLinearGradient(0, 0, N, N); g.addColorStop(0, c1); g.addColorStop(0.5, skMix(c1, c3, 0.25)); g.addColorStop(1, c1); x.fillStyle = g; x.fillRect(0, 0, N, N);
+    // facetas de hielo (triángulos claros y oscuros)
+    for (let i = 0; i < 60; i++) { const u = R() * N, v = R() * N, r = 20 + R() * 50, a = R() * 6.28; x.globalAlpha = 0.06 + R() * 0.12; x.fillStyle = R() < 0.5 ? '#ffffff' : '#000814'; x.beginPath(); for (let k = 0; k < 3; k++) x.lineTo(u + Math.cos(a + k * 2.1) * r, v + Math.sin(a + k * 2.1) * r); x.fill(); }
+    x.globalAlpha = 1;
+    // copos/cristales de seis brazos
+    const flakes = []; for (let i = 0; i < 10; i++) flakes.push([R() * N, R() * N, 8 + R() * 18, R() * 1]);
+    skWrap(N, (ox, oy) => flakes.forEach(([u, v, r, rot]) => techGlow(x, c2, 10, () => {
+      x.strokeStyle = c3; x.lineWidth = 1.6; x.lineCap = 'round';
+      for (let k = 0; k < 6; k++) { const a = rot + k * Math.PI / 3, ex = u + ox + Math.cos(a) * r, ey = v + oy + Math.sin(a) * r; x.beginPath(); x.moveTo(u + ox, v + oy); x.lineTo(ex, ey); x.stroke();
+        [0.45, 0.7].forEach(t => { const bx = u + ox + Math.cos(a) * r * t, by = v + oy + Math.sin(a) * r * t, l = r * 0.25; [-0.6, 0.6].forEach(d => { x.beginPath(); x.moveTo(bx, by); x.lineTo(bx + Math.cos(a + d) * l, by + Math.sin(a + d) * l); x.stroke(); }); }); }
+    })));
+    // grietas finas
+    x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 0.8;
+    for (let k = 0; k < 14; k++) { let px = R() * N, py = R() * N; x.beginPath(); x.moveTo(px, py); for (let j = 0; j < 5; j++) { px += (R() - 0.5) * 50; py += (R() - 0.5) * 50; x.lineTo(px, py); } x.stroke(); }
+  }
+}
+function drawTechPattern(x, s, N, R) {
+  const c1 = s.c1, c2 = s.c2, c3 = s.c3 || '#ffffff';
+  if (s.pat === 'mecha') {
+    x.fillStyle = c1; x.fillRect(0, 0, N, N);
+    for (let i = 0; i < 500; i++) { const y = R() * N; x.globalAlpha = 0.03 + R() * 0.05; x.strokeStyle = R() < 0.5 ? '#fff' : '#000'; x.lineWidth = 0.5; x.beginPath(); x.moveTo(0, y); x.lineTo(N, y); x.stroke(); }
+    x.globalAlpha = 1;
+    const panels = []; const split = (px, py, w, h, d) => { if (d > 3 || (d > 1 && R() < 0.3) || w < 40 || h < 40) { panels.push([px, py, w, h]); return; }
+      if (w >= h) { const k = Math.round((0.35 + R() * 0.3) * w / 8) * 8; split(px, py, k, h, d + 1); split(px + k, py, w - k, h, d + 1); } else { const k = Math.round((0.35 + R() * 0.3) * h / 8) * 8; split(px, py, w, k, d + 1); split(px, py + k, w, h - k, d + 1); } };
+    split(0, 0, N, N, 0);
+    panels.forEach(([px, py, w, h], i) => {
+      const g = x.createLinearGradient(px, py, px, py + h); g.addColorStop(0, skMix(c1, '#ffffff', 0.08 + R() * 0.06)); g.addColorStop(1, skMix(c1, '#000000', 0.15 + R() * 0.15)); x.fillStyle = g; x.fillRect(px + 1.5, py + 1.5, w - 3, h - 3);
+      x.strokeStyle = 'rgba(0,0,0,.85)'; x.lineWidth = 2; x.strokeRect(px + 1, py + 1, w - 2, h - 2);
+      x.strokeStyle = 'rgba(255,255,255,.18)'; x.lineWidth = 1; x.beginPath(); x.moveTo(px + 2.5, py + h - 2.5); x.lineTo(px + 2.5, py + 2.5); x.lineTo(px + w - 2.5, py + 2.5); x.stroke();
+      [[px + 6, py + 6], [px + w - 6, py + 6], [px + 6, py + h - 6], [px + w - 6, py + h - 6]].forEach(([u, v]) => { const rg = x.createRadialGradient(u - 0.8, v - 0.8, 0, u, v, 2.6); rg.addColorStop(0, '#e8eaee'); rg.addColorStop(1, '#2a2c30'); x.fillStyle = rg; x.beginPath(); x.arc(u, v, 2.4, 0, 6.3); x.fill(); });
+      const f = R();
+      if (f < 0.28 && w > 50) { for (let k = 0; k < Math.min(7, (w - 24) / 7 | 0); k++) { x.fillStyle = '#050506'; x.fillRect(px + 12 + k * 7, py + h / 2 - 9, 4, 18); x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(px + 12 + k * 7, py + h / 2 + 8, 4, 1); } }
+      else if (f < 0.5 && w > 44) { const bw = w - 20, bh = 8, by = py + h - 16; x.save(); x.beginPath(); x.rect(px + 10, by, bw, bh); x.clip(); for (let k = -bh; k < bw + bh; k += 10) { x.fillStyle = s.c3 || '#e10f1a'; x.beginPath(); x.moveTo(px + 10 + k, by); x.lineTo(px + 15 + k, by); x.lineTo(px + 15 + k - bh, by + bh); x.lineTo(px + 10 + k - bh, by + bh); x.fill(); } x.restore(); }
+      else if (f < 0.78) { const lw = Math.max(16, w * 0.5), ly = py + 10 + R() * (h - 24); techGlow(x, c2, 10, () => { x.fillStyle = c2; x.fillRect(px + (w - lw) / 2, ly, lw, 3.2); }); x.fillStyle = '#ffffff'; x.globalAlpha = 0.7; x.fillRect(px + (w - lw) / 2 + 2, ly + 1, lw - 4, 1); x.globalAlpha = 1; }
+      else { x.font = '700 7px Oxanium, monospace'; x.fillStyle = 'rgba(255,255,255,.45)'; x.fillText('NB-' + String(10 + (R() * 89 | 0)), px + 10, py + 16); x.fillStyle = c2; x.globalAlpha = 0.8; x.fillRect(px + 10, py + 19, 14, 2); x.globalAlpha = 1; }
+    });
+  } else if (s.pat === 'hexcore') {
+    x.fillStyle = '#060607'; x.fillRect(0, 0, N, N);
+    const cw = N / 4, ch = N / 4, rx = cw / 2 - 2, ry = ch * 0.62;
+    const hex = (cx, cy, kx, ky) => { x.beginPath(); for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; x.lineTo(cx + Math.cos(a) * kx, cy + Math.sin(a) * ky); } x.closePath(); };
+    for (let j = -1; j <= 4; j++) for (let i = -1; i <= 4; i++) { const cx = i * cw + (j % 2 ? cw / 2 : 0) + cw / 2, cy = j * ch + ch / 2;
+      const g = x.createLinearGradient(cx, cy - ry, cx, cy + ry); g.addColorStop(0, skMix(c1, '#ffffff', 0.18)); g.addColorStop(0.5, c1); g.addColorStop(1, skMix(c1, '#000000', 0.45));
+      x.fillStyle = g; hex(cx, cy, rx, ry); x.fill(); x.strokeStyle = '#000'; x.lineWidth = 2; x.stroke();
+      x.strokeStyle = 'rgba(255,255,255,.16)'; x.lineWidth = 1; hex(cx, cy, rx - 4, ry - 4); x.stroke();
+      const lit = ((i * 7 + j * 13) & 3) === 0;
+      if (lit) techGlow(x, c2, 12, () => { x.fillStyle = c2; x.beginPath(); x.arc(cx, cy, 5, 0, 6.3); x.fill(); });
+      else { x.fillStyle = 'rgba(0,0,0,.5)'; x.beginPath(); x.arc(cx, cy, 4, 0, 6.3); x.fill(); x.strokeStyle = 'rgba(255,255,255,.2)'; x.stroke(); }
+    }
+    x.globalAlpha = 0.75; for (let k = 0; k < 8; k++) { let px = R() * N, py = R() * N; const pts = [[px, py]]; for (let m = 0; m < 4; m++) { if (m % 2) px += (R() - 0.5) * 80; else py += (R() - 0.5) * 80; pts.push([px, py]); }
+      skWrap(N, (ox, oy) => techGlow(x, c2, 6, () => { x.strokeStyle = c2; x.lineWidth = 1.2; x.beginPath(); pts.forEach(([u, v], q) => q ? x.lineTo(u + ox, v + oy) : x.moveTo(u + ox, v + oy)); x.stroke(); })); }
+    x.globalAlpha = 1;
+  } else { // nebula / galaxy
+    x.fillStyle = c1; x.fillRect(0, 0, N, N);
+    x.globalCompositeOperation = 'lighter';
+    const cols = [c2, c3, skMix(c2, c3, 0.5)];
+    for (let i = 0; i < 34; i++) { const cx = R() * N, cy = R() * N, r = 24 + R() * 80, col = cols[i % 3], al = 0.08 + R() * 0.16;
+      skWrap(N, (ox, oy) => { const g = x.createRadialGradient(cx + ox, cy + oy, 0, cx + ox, cy + oy, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); x.globalAlpha = al; x.fillStyle = g; x.fillRect(cx + ox - r, cy + oy - r, r * 2, r * 2); }); }
+    x.globalCompositeOperation = 'source-over';
+    for (let i = 0; i < 12; i++) { const cx = R() * N, cy = R() * N, r = 20 + R() * 40; skWrap(N, (ox, oy) => { const g = x.createRadialGradient(cx + ox, cy + oy, 0, cx + ox, cy + oy, r); g.addColorStop(0, 'rgba(0,0,0,.45)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.globalAlpha = 1; x.fillStyle = g; x.fillRect(cx + ox - r, cy + oy - r, r * 2, r * 2); }); }
+    for (let i = 0; i < 700; i++) { x.globalAlpha = 0.3 + R() * 0.7; x.fillStyle = R() < 0.8 ? '#ffffff' : R() < 0.5 ? '#bcd4ff' : '#ffe0c0'; const r = R() < 0.92 ? 0.5 : 1.1; x.fillRect(R() * N, R() * N, r, r); }
+    for (let i = 0; i < 16; i++) { const cx = R() * N, cy = R() * N, L = 4 + R() * 9; skWrap(N, (ox, oy) => { x.globalAlpha = 1; techGlow(x, '#ffffff', 8, () => { x.fillStyle = '#fff'; x.beginPath(); x.arc(cx + ox, cy + oy, 1.4, 0, 6.3); x.fill(); });
+      x.strokeStyle = 'rgba(255,255,255,.75)'; x.lineWidth = 0.7; x.beginPath(); x.moveTo(cx + ox - L, cy + oy); x.lineTo(cx + ox + L, cy + oy); x.moveTo(cx + ox, cy + oy - L); x.lineTo(cx + ox, cy + oy + L); x.stroke(); }); }
+    if (s.pat === 'galaxy') {
+      for (let gI = 0; gI < 2; gI++) { const cx = R() * N, cy = R() * N, rot = R() * 6.28, sc = 0.7 + R() * 0.5;
+        skWrap(N, (ox, oy) => { x.globalCompositeOperation = 'lighter'; for (let arm = 0; arm < 2; arm++) for (let k = 0; k < 120; k++) { const t = k / 120, a = rot + arm * Math.PI + t * 7, r = (3 + t * 38) * sc;
+            x.globalAlpha = (1 - t) * 0.5; x.fillStyle = k % 3 ? c3 : '#ffffff'; x.beginPath(); x.ellipse(cx + ox + Math.cos(a) * r, cy + oy + Math.sin(a) * r * 0.55, 2.4 * (1 - t) + 0.6, 1.6 * (1 - t) + 0.5, 0, 0, 6.3); x.fill(); }
+          const g = x.createRadialGradient(cx + ox, cy + oy, 0, cx + ox, cy + oy, 10 * sc); g.addColorStop(0, '#ffffff'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.globalAlpha = 0.9; x.fillStyle = g; x.fillRect(cx + ox - 12, cy + oy - 12, 24, 24); x.globalCompositeOperation = 'source-over'; }); }
+      for (let pI = 0; pI < 2; pI++) { const cx = R() * N, cy = R() * N, r = 9 + R() * 10, pc = pI ? c2 : skMix(c3, '#ffffff', 0.2);
+        skWrap(N, (ox, oy) => { x.globalAlpha = 1; const u = cx + ox, v = cy + oy;
+          x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 1.6; x.beginPath(); x.ellipse(u, v, r * 1.9, r * 0.45, -0.35, Math.PI, 2 * Math.PI); x.stroke();
+          const g = x.createRadialGradient(u - r * 0.4, v - r * 0.4, 1, u, v, r); g.addColorStop(0, skMix(pc, '#ffffff', 0.5)); g.addColorStop(0.6, pc); g.addColorStop(1, '#020205'); x.fillStyle = g; x.beginPath(); x.arc(u, v, r, 0, 6.3); x.fill();
+          x.beginPath(); x.ellipse(u, v, r * 1.9, r * 0.45, -0.35, 0, Math.PI); x.stroke(); }); }
+    }
+  }
+  x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
 }
 // Dibuja un estampado procedural (también se usa encima de las fotos)
 function drawPattern(x, s, N, R) {
@@ -2732,6 +3126,9 @@ function drawPattern(x, s, N, R) {
     } break;
     // 14-12-2026 · estampados con textura de fondo y márgenes dorados (diseño propio)
     case 'goldframe': case 'goldfil': case 'kintsugi': case 'goldscale': drawGoldPattern(x, s, N, R); break;
+    // 15-12-2026 · estilos ROBÓTICO y GALÁCTICO
+    case 'mecha': case 'hexcore': case 'nebula': case 'galaxy': drawTechPattern(x, s, N, R); break;
+    case 'lava': case 'ink': case 'frost': drawElemPattern(x, s, N, R); break;
     case 'circuit': x.globalAlpha = s.patAlpha || 1; x.lineWidth = 2; for (let i = 0; i < 46; i++) { let px = (R() * 16 | 0) * 16, py = (R() * 16 | 0) * 16; x.beginPath(); x.moveTo(px, py); for (let k = 0; k < 4; k++) { if (R() < .5) px += (R() < .5 ? -1 : 1) * 32; else py += (R() < .5 ? -1 : 1) * 32; x.lineTo(px, py); } x.stroke(); x.beginPath(); x.arc(px, py, 3.5, 0, 7); x.fill(); } break;
   }
   x.globalAlpha = 1;
@@ -2742,7 +3139,7 @@ function skMix(a, b, t) { const h = c => { c = String(c || '#000').replace('#', 
 // Dibuja algo 9 veces desplazado para que la textura se repita sin costuras
 function skWrap(N, fn) { for (let oy = -N; oy <= N; oy += N) for (let ox = -N; ox <= N; ox += N) fn(ox, oy); }
 // 14-12-2026 · capa de acabado común a todas las skins: variación suave de la pintura, grano fino y vetas de pulido
-const GOLD_PATS = ['goldframe', 'goldfil', 'kintsugi', 'goldscale'];
+const GOLD_PATS = ['goldframe', 'goldfil', 'kintsugi', 'goldscale', 'mecha', 'hexcore', 'nebula', 'galaxy', 'lava', 'ink', 'frost'];
 function skinFinish(x, s, N, R) {
   if (s.id === 'base') return;
   x.globalCompositeOperation = 'source-over';
@@ -2998,6 +3395,7 @@ let LOCAL_ACCTS = {}; try { LOCAL_ACCTS = (JSON.parse(localStorage.getItem(DB_KE
 if (!DB) DB = { accounts: {}, current: null, market: { listings: [], orders: [], last: {}, seeded: false }, clans: [], tournaments: [], customSkins: [], customWeapons: [], minted: {} };
 try { const old = JSON.parse(localStorage.getItem(SAVE_KEY)); if (old && !DB.accounts.__guest) DB.accounts.__guest = { user: 'Invitado', role: 'JUGADOR', guest: true, created: Date.now(), profile: old }; } catch (e) {}
 DB.customSkins.forEach(cs => { if (!SKINS.find(x => x.id === cs.id)) SKINS.push(cs); });
+SKINS.forEach(sk => { if ((sk.w === 'knife' || sk.w === 'gloves') && sk.rarity !== 'ESPECIAL') sk.rarity = 'ESPECIAL'; }); // guantes y cuchillos: siempre ★
 DB.customBadges = DB.customBadges || []; DB.customChallenges = DB.customChallenges || []; DB.customCrates = DB.customCrates || []; DB.customCosm = DB.customCosm || []; DB.econ = DB.econ || { burned: 0, src: {} };
 registerCustomWeapons();
 let P = DB.current && DB.accounts[DB.current] ? mergeProfile(DB.accounts[DB.current].profile) : defaultProfile();
@@ -3348,6 +3746,17 @@ function gunMaterials(sk, simple) {
     M.skin.roughness = 0.26; M.skin.metalness = 0.45; M.skin.clearcoat = simple ? 0 : 1; M.skin.clearcoatRoughness = 0.05; M.skin.envMapIntensity = 1.35;
     const gold = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(0xe7b64a).convertSRGBToLinear(), roughness: 0.18, metalness: 1, clearcoat: simple ? 0 : 0.6, clearcoatRoughness: 0.08, envMapIntensity: 1.8 });
     M.accent = gold; if (sk.gold >= 2) M.metal = gold;
+  }
+  if (sk.style === 'rob') { // metal oscuro mecanizado con luces
+    M.skin.roughness = 0.34; M.skin.metalness = 0.7; M.skin.clearcoat = simple ? 0 : 0.35; M.skin.envMapIntensity = 1.4;
+    M.accent = new THREE.MeshStandardMaterial({ color: sk.c2, emissive: sk.c2, emissiveIntensity: 0.9, roughness: 0.3, metalness: 0.2 });
+    M.metal = new THREE.MeshStandardMaterial({ color: new THREE.Color(0x3a3e45).convertSRGBToLinear(), roughness: 0.32, metalness: 0.95, envMapIntensity: 1.5 });
+  } else if (sk.style === 'lava') { // roca volcánica mate con lava que brilla
+    M.skin.roughness = 0.78; M.skin.metalness = 0.05; M.skin.clearcoat = 0; M.skin.emissive = new THREE.Color(0xffffff); M.skin.emissiveMap = M.skin.map; M.skin.emissiveIntensity = 0.1;
+    M.accent = new THREE.MeshStandardMaterial({ color: sk.c2, emissive: sk.c2, emissiveIntensity: 1, roughness: 0.4, metalness: 0.1 });
+  } else if (sk.style === 'gal') { // barniz profundo como cristal
+    M.skin.roughness = 0.2; M.skin.metalness = 0.15; M.skin.clearcoat = simple ? 0 : 1; M.skin.clearcoatRoughness = 0.03; M.skin.envMapIntensity = 1.2;
+    M.accent = new THREE.MeshStandardMaterial({ color: sk.c2, emissive: sk.c2, emissiveIntensity: 0.7, roughness: 0.25, metalness: 0.3 });
   }
   return M;
 }
@@ -5581,7 +5990,7 @@ function endMatch(win, reason) {
   if (game.phase === 'over') return;
   game.phase = 'over'; toggleBuy(false);
   if (document.pointerLockElement) document.exitPointerLock();
-  const xp = game.kills * 20 + game.hs * 10 + (win ? 150 : 50) + (game.mkXP || 0);
+  const wkX = weekendX(), xp = Math.round((game.kills * 20 + game.hs * 10 + (win ? 150 : 50) + (game.mkXP || 0)) * wkX);
   const today = new Date().toISOString().slice(0, 10), firstWin = win && P.lastWinDay !== today;
   if (firstWin) P.lastWinDay = today;
   P.winStreak = win ? (P.winStreak || 0) + 1 : 0;
@@ -5606,6 +6015,7 @@ function endMatch(win, reason) {
   let crateMsg = '';
   if (P.winsToCrate >= ECON.winsToCrate) { P.winsToCrate = 0; P.crates++; crateMsg = '¡Caja gratis desbloqueada!'; }
   P.coins += coins; P.mmr = Math.max(0, P.mmr + mmr); P.xp += xp;
+  const ps0 = passState().lvl; P.pass.pp += xp; const ps1 = passState().lvl;
   let lvlMsg = '';
   while (P.xp >= xpNeeded(P.level)) { P.xp -= xpNeeded(P.level); P.level++; P.coins += ECON.level; lvlMsg = `¡Subiste a nivel ${P.level}! (+${ECON.level} créditos)`; }
   applyLevelRewards(); checkBadges(P);
@@ -5618,6 +6028,8 @@ function endMatch(win, reason) {
     ['Bajas / Muertes', `${game.kills} / ${game.deaths}`], ['Tiros a la cabeza', game.hs], ['Precisión', acc + '%'],
     ['Experiencia', '+' + xp + ' XP'], ['Créditos', '+' + coins + (mult > 1 ? ` <span style="color:var(--red-hi)">(racha de ${P.winStreak} victorias ×${mult})</span>` : '') + (firstWin ? ` <span style="color:var(--red-hi)">(incluye +${ECON.firstWin} por la primera victoria del día)</span>` : '')], ['MMR', (mmr >= 0 ? '+' : '') + mmr + ' · ' + P.mmr + ' MMR'],
     [`<span class="rank-row">${rankSVG(P.mmr, 40)}<span>${esc(rankFor(P.mmr))}</span></span>`, rankInfo(P.mmr).label !== rkBefore.label ? (P.mmr > (P.mmr - mmr) ? '▲ ¡Subiste de rango!' : '▼ Bajaste de rango') : (rankInfo(P.mmr).next ? 'Próximo: ' + (rankInfo(P.mmr).next - P.mmr) + ' MMR' : '')],
+    ['Pase de Campaña', `+${fmt(xp)} puntos · nivel ${ps1} / ${PASS_MAX}` + (ps1 > ps0 ? ` <span style="color:var(--red-hi)">¡${ps1 - ps0 > 1 ? (ps1 - ps0) + ' niveles nuevos' : 'nivel nuevo'}! Reclámalo en RETOS</span>` : '')],
+    ...(wkX > 1 ? [['Fin de semana', `×${wkX} XP y puntos del pase`]] : []),
     ...(lvlMsg ? [[lvlMsg, '']] : []), ...(crateMsg ? [[crateMsg, '']] : []),
     ...chDone.map(c => ['✔ Reto completado: ' + c.name, 'Reclámalo en RETOS'])
   ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
@@ -6229,7 +6641,7 @@ function renderShop() {
     <span>Racha: <b>×${ECON.streak2}</b> con 2 victorias seguidas, <b>×${ECON.streak3}</b> con 3, <b>×${ECON.streak4}</b> con 4 o más${(P.winStreak || 0) > 0 ? ` <i>(llevas ${P.winStreak})</i>` : ''}</span><span>Caja de Suministro gratis cada <b>${ECON.winsToCrate}</b> victorias (llevas ${P.winsToCrate || 0})</span><span>Retos diarios y semanales en <b>RETOS</b></span></div>`;
   const c = crateById(shopSel), n = crateN(c.id);
   const ciHead = `<div class="ci-head"><div class="ci-art" style="background-image:url(${crateArt(c)})"></div><div style="flex:1;min-width:220px"><div class="label">${esc(c.theme || 'Caja especial')}</div><h2 style="margin:2px 0 6px">${esc(c.name)}</h2>
-    <span class="ci-own">Tienes <b>${n}</b> ${n === 1 ? 'caja' : 'cajas'}</span> <span class="meta" style="margin-left:8px">${crateItems(c).length} objetos posibles · ${fmt(P.coins)} créditos</span><div class="meta" style="margin-top:4px">${CRATE_TIERS[crateTier(c)].name} · valor medio de referencia ≈ <b style="color:#fff">${fmt(crateValue(c))}</b> créditos${c.price ? ` · precio ${fmt(c.price)}` : ''}</div></div></div>`;
+    <span class="ci-own">Tienes <b>${n}</b> ${n === 1 ? 'caja' : 'cajas'}</span>${c.reward ? '' : ` <span class="meta" style="margin-left:8px">Compradas ${fmt((P.crateBought || {})[c.id] || 0)} / ${fmt(ECON.buyLimit)}</span>`} <span class="meta" style="margin-left:8px">${crateItems(c).length} objetos posibles · ${fmt(P.coins)} créditos</span><div class="meta" style="margin-top:4px">${CRATE_TIERS[crateTier(c)].name} · valor medio de referencia ≈ <b style="color:#fff">${fmt(crateValue(c))}</b> créditos${c.price ? ` · precio ${fmt(c.price)}` : ''}</div></div></div>`;
   const detHTML = `<div class="shop-dh"><div><div class="label">Contenido de</div><h3>${esc(c.name)}</h3><div class="sub" style="margin:4px 0 0">${esc(c.desc || '')}</div></div>
     <div class="shop-dact"><div class="meta">Tienes <b style="color:#fff">${n}</b> · ${fmt(P.coins)} créditos${c.stock ? ` · Quedan <b style="color:#fff">${fmt(crateLeft(c))}</b> de ${fmt(c.stock)} cajas` : ''}</div><div class="row" style="margin:6px 0 0;justify-content:flex-end">${c.reward ? '<span class="tag" style="background:#3b2560">SOLO PREMIO DE LA CLASIFICACIÓN</span>' : `<button class="btn" data-crate-buy="${esc(c.id)}">Comprar · ${fmt(c.price)}</button><button class="btn" data-crate-buy5="${esc(c.id)}">×5 · ${fmt(c.price * 5)}</button>`}${n ? `<button class="btn-red" data-crate-open="${esc(c.id)}" style="padding:10px 20px">ABRIR ${esc(c.name.toUpperCase())}</button>` : ''}</div></div></div>
     ${crateOdds(c).map(([r, pct, list]) => `<div class="odds"><span style="color:${rarOf(r).color}">${rarOf(r).star ? '★ ' : ''}${r}</span><i><b style="width:${Math.max(2, pct)}%;background:${rarOf(r).color}"></b></i><span>${pct < 1 ? pct.toFixed(2) : pct.toFixed(1)} %</span></div>
@@ -6244,13 +6656,17 @@ $('ci-close').onclick = () => $('crate-info').classList.add('hidden');
 $('crate-info').addEventListener('click', e => { if (e.target.id === 'crate-info') $('crate-info').classList.add('hidden'); });
 document.addEventListener('keydown', e => { if (e.code === 'Escape' && !$('crate-info').classList.contains('hidden')) $('crate-info').classList.add('hidden'); });
 const crateLeft = c => c.stock ? Math.max(0, c.stock - ((DB.crateSold || {})[c.id] || 0)) : Infinity;
+const buyLeft = (c, pr = P) => Math.max(0, (ECON.buyLimit || 500) - ((pr.crateBought || {})[c.id] || 0));
 function buyCrate(id, qty = 1) {
   const c = crateById(id); if (!c) return;
   if (c.reward) return toast(c.name + ' no se vende: es un premio de la clasificación');
   if (crateLeft(c) <= 0) return toast(c.name + ' está agotada');
   if (crateLeft(c) < qty) return toast('Solo quedan ' + crateLeft(c) + ' cajas');
+  const lim = buyLeft(c);
+  if (lim <= 0) return toast('Llegaste al límite de ' + fmt(ECON.buyLimit) + ' ' + c.name + ' por jugador');
+  if (lim < qty) return toast('Solo puedes comprar ' + fmt(lim) + ' más de ' + c.name + ' (límite ' + fmt(ECON.buyLimit) + ' por jugador)');
   const cost = c.price * qty; if (P.coins < cost) return toast('Necesitas ' + fmt(cost) + ' créditos');
-  commit(() => { if (P.coins < cost || crateLeft(c) < qty) return; P.coins -= cost; burn('crates', cost); addCrate(P, id, qty); if (c.stock) { DB.crateSold = DB.crateSold || {}; DB.crateSold[id] = (DB.crateSold[id] || 0) + qty; } }); sfx.init(); sfx.buy(); toast('Compraste ' + qty + ' × ' + c.name);
+  commit(() => { if (P.coins < cost || crateLeft(c) < qty || buyLeft(c) < qty) return; P.coins -= cost; P.crateBought = P.crateBought || {}; P.crateBought[id] = (P.crateBought[id] || 0) + qty; burn('crates', cost); addCrate(P, id, qty); if (c.stock) { DB.crateSold = DB.crateSold || {}; DB.crateSold[id] = (DB.crateSold[id] || 0) + qty; } }); sfx.init(); sfx.buy(); toast('Compraste ' + qty + ' × ' + c.name);
 }
 
 // Apertura de caja con ruleta
@@ -6363,7 +6779,20 @@ const BADGES = [
   { id: 'estrella_mando',   icon: '★', stars: 4, name: 'Estrella de Mando',  desc: 'Alcanza el nivel 50' },
   { id: 'tres_estrellas',   icon: '★', stars: 3, name: 'Tres Estrellas',     desc: 'Gana 3 partidas sin morir' },
   { id: 'artificiero',      icon: '★', stars: 2, name: 'Artificiero',        desc: 'Gana 10 partidas en modo Bomba' },
-  { id: 'cinco_estrellas',  icon: '★', stars: 5, name: 'Cinco Estrellas',    desc: 'Racha de 15 bajas sin morir' }
+  { id: 'cinco_estrellas',  icon: '★', stars: 5, name: 'Cinco Estrellas',    desc: 'Racha de 15 bajas sin morir' },
+  // 15-12-2026 · logros ROBÓTICOS y GALÁCTICOS
+  { id: 'mecha_ensamble',   icon: '⚙', stars: 1, name: 'Ensamblaje',          desc: 'Consigue 3 skins distintas de la Caja Mecha' },
+  { id: 'mecha_total',      icon: '⚙', stars: 3, name: 'Ensamblaje Total',    desc: 'Consigue 8 skins distintas de la Caja Mecha' },
+  { id: 'mecha_precision',  icon: '⚙', stars: 2, name: 'Precisión de Máquina', desc: 'Acierta 1,500 disparos' },
+  { id: 'mecha_exterminio', icon: '⚙', stars: 4, name: 'Protocolo Exterminio', desc: 'Llega a 2,500 bajas' },
+  { id: 'galax_polvo',      icon: '✺', stars: 1, name: 'Polvo de Estrellas',  desc: 'Consigue 3 skins distintas de la Caja Nebulosa' },
+  { id: 'galax_constelacion', icon: '✺', stars: 3, name: 'Constelación Completa', desc: 'Consigue 8 skins distintas de la Caja Nebulosa' },
+  { id: 'galax_viajero',    icon: '✺', stars: 2, name: 'Viajero Estelar',     desc: 'Juega 500 partidas' },
+  { id: 'galax_supernova',  icon: '✺', stars: 5, name: 'Supernova',           desc: 'Racha de 20 bajas sin morir' },
+  { id: 'galax_horizonte',  icon: '✺', stars: 4, name: 'Horizonte de Sucesos', desc: 'Alcanza el nivel 100' },
+  { id: 'fiel_7',           icon: '★', stars: 3, name: 'Siete de Siete',      desc: 'Reclama la recompensa diaria 7 días seguidos' },
+  { id: 'fiel_30',          icon: '★', stars: 5, name: 'Constancia de Hierro', desc: 'Reclama la recompensa diaria 30 días seguidos' },
+  { id: 'campana_veterano', icon: '★', stars: 5, name: 'Veterano de Campaña', desc: 'Llega al nivel 30 del Pase de Campaña' }
 ];
 const badgeById = id => BADGES.find(b => b.id === id) || (DB.customBadges || []).find(b => b.id === id);
 const allBadges = () => BADGES.concat(DB.customBadges || []);
@@ -6391,6 +6820,7 @@ function checkBadges(prof) {
   if (s.hs >= 50) giveBadge(prof, 'headhunter');
   if (s.wins >= 10) giveBadge(prof, 'winner');
   if (prof.skins.length >= 10) giveBadge(prof, 'collector');
+  techCheckBadges(prof);
   if (prof.mmr >= RANK_ELITE.min) giveBadge(prof, 'elite');
   if (prof.mmr >= 840 * 3) giveBadge(prof, 'rank_teniente');
   if (prof.mmr >= 840 * 5) giveBadge(prof, 'rank_comandante');
@@ -7310,7 +7740,7 @@ function claimChallenge(id) {
   sfx.click(); toast('Reto completado: ' + c.name + ' · ' + rewardText(r));
 }
 // Nivel de cada insignia: 1 = blanca (básica) · 2 = roja · 3 = élite (negra y roja con brillo)
-const BADGE_TIER = { aguila_acero: 2, aguila_ojo: 2, aguila_nido: 2, aguila_imperial: 3, aguila_laureada: 3, aguila_suprema: 3, estrella_laurel: 2, estrella_oro: 3, estrella_servicio: 2, estrella_mando: 3, tres_estrellas: 2, artificiero: 2, cinco_estrellas: 3,
+const BADGE_TIER = { fiel_7: 2, fiel_30: 3, campana_veterano: 3, mecha_ensamble: 1, mecha_total: 3, mecha_precision: 2, mecha_exterminio: 3, galax_polvo: 1, galax_constelacion: 3, galax_viajero: 2, galax_supernova: 3, galax_horizonte: 3, aguila_acero: 2, aguila_ojo: 2, aguila_nido: 2, aguila_imperial: 3, aguila_laureada: 3, aguila_suprema: 3, estrella_laurel: 2, estrella_oro: 3, estrella_servicio: 2, estrella_mando: 3, tres_estrellas: 2, artificiero: 2, cinco_estrellas: 3,
   season_top: 3, best50: 2, top100: 1, founder: 3, champion: 3, finalist: 2, competitor: 1, elite: 3, legend: 3, streak10: 3, mvp: 3, special: 3,
   rank_teniente: 2, rank_comandante: 3, centurion: 2, headhunter: 2, winner: 2, flawless: 2, sniper50: 2, spray100: 2, veteran: 2, traveler: 2, level20: 2, tycoon: 2, challenger: 2, knife25: 2, crates10: 2 };
 const TIER_NAME = { 1: 'BÁSICA', 2: 'AVANZADA', 3: 'ÉLITE' };
@@ -7324,19 +7754,21 @@ function badgeProgress(pr, id) {
     knife1: [wk.k_knife, 1], knife25: [wk.k_knife, 25], crates10: [s.crates, 10], special: [s.special, 1],
     aguila_acero: [s.wins, 50], aguila_ojo: [s.hs, 250], aguila_nido: [(pr.trophies || []).length, 5], aguila_imperial: [s.kills, 1000], aguila_laureada: [(pr.trophies || []).filter(t => t.tier === 'campeon').length, 3],
     estrella_laurel: [s.bestWinStreak, 3], estrella_oro: [s.bestWinStreak, 5], estrella_servicio: [s.matches, 200], estrella_mando: [pr.level, 50], tres_estrellas: [s.flawless, 3], artificiero: [s.bombWins, 10], cinco_estrellas: [s.bestStreak, 15] }[id];
+  if (!P2) { const P3 = techBadgeProgress(pr, id); if (P3) return P3; }
   return P2 ? [Math.min(P2[0] || 0, P2[1]), P2[1]] : null;
 }
 // Medallón hexagonal de insignia: Básica = plata, Avanzada = bronce, Élite = oro con laureles y resplandor
 /* Logros: medallas de metal negro con detalles dorados y formas geométricas (diseño propio).
    Forma por categoría: torneos/clasificación = alas · dominio de armas = triángulo, engranaje o placa en X · progreso = estrella */
-const MEDAL_SHAPE = { champion: 'wings', finalist: 'wings', competitor: 'wings', season_top: 'wings', best50: 'wings', top100: 'wings', mvp: 'wings', clan: 'wings', founder: 'wings',
+const MEDAL_SHAPE = { fiel_7: 'stars', fiel_30: 'eagle', campana_veterano: 'laurel', champion: 'wings', finalist: 'wings', competitor: 'wings', season_top: 'wings', best50: 'wings', top100: 'wings', mvp: 'wings', clan: 'wings', founder: 'wings',
   sniper50: 'tri', shotgun30: 'tri', pistol30: 'tri', spray100: 'tri', knife1: 'tri', knife25: 'tri', headhunter: 'tri', sharp: 'tri',
   centurion: 'gear', veteran: 'gear', legend: 'gear', collector: 'gear', crates10: 'gear', tycoon: 'gear', traveler: 'gear',
   streak5: 'xplate', streak10: 'xplate', flawless: 'xplate', perfect: 'xplate', first_blood: 'xplate', winner: 'xplate',
   elite: 'star', level20: 'star', challenger: 'star', rank_teniente: 'star', rank_comandante: 'star', special: 'star',
   aguila_acero: 'eagle', aguila_ojo: 'eagle', aguila_nido: 'eagle', aguila_imperial: 'eagle', aguila_laureada: 'eagle', aguila_suprema: 'eagle',
-  estrella_laurel: 'laurel', estrella_oro: 'laurel', estrella_servicio: 'laurel', estrella_mando: 'laurel', tres_estrellas: 'stars', artificiero: 'stars', cinco_estrellas: 'stars' };
-const HONOR_SHAPES = ['eagle', 'laurel', 'stars'];
+  estrella_laurel: 'laurel', estrella_oro: 'laurel', estrella_servicio: 'laurel', estrella_mando: 'laurel', tres_estrellas: 'stars', artificiero: 'stars', cinco_estrellas: 'stars',
+  mecha_ensamble: 'mecha', mecha_total: 'mecha', mecha_precision: 'mecha', mecha_exterminio: 'mecha', galax_polvo: 'cosmos', galax_constelacion: 'cosmos', galax_viajero: 'cosmos', galax_supernova: 'cosmos', galax_horizonte: 'cosmos' };
+const HONOR_SHAPES = ['eagle', 'laurel', 'stars', 'mecha', 'cosmos'];
 function medalShape(b) { if (MEDAL_SHAPE[b.id]) return MEDAL_SHAPE[b.id]; let h = 0; for (const c of String(b.id)) h = (h * 31 + c.charCodeAt(0)) | 0; return ['star', 'wings', 'tri', 'gear', 'xplate'][Math.abs(h) % 5]; }
 /* =====================================================================
    12-12-2026 · LOGROS DE ESTRELLAS Y ÁGUILAS LAUREADAS + BANNERS DE HONOR
@@ -7397,6 +7829,7 @@ function medalShine(id, clip) {
 const CIRC = 'M50 4A46 46 0 1 1 49.9 4Z';
 // dibujo de las formas nuevas dentro de badgeMedal: águila laureada, estrella laureada y galones con estrellas
 function honorMedalArt(sh, b, t, id, K, G, S) {
+  if (sh === 'mecha' || sh === 'cosmos') return techMedalArt(sh, b, t, id);
   let a = '';
   const D = `url(#${id}c)`, nst = Math.max(1, Math.min(5, b.stars || t));
   if (sh === 'eagle') {
@@ -7580,6 +8013,129 @@ function badgeSummary(pr = P) {
   const all = allBadges(), n = all.filter(b => (pr.badges || []).includes(b.id)).length, el = all.filter(b => badgeTier(b) === 3 && (pr.badges || []).includes(b.id)).length;
   return `<span><b style="color:#fff">${n}</b> / ${all.length} insignias</span><div class="bar"><i style="width:${n / Math.max(1, all.length) * 100}%"></i></div><span>${el} de élite</span>`;
 }
+/* ---------- Recompensa diaria y Pase de Campaña ---------- */
+const ymd = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const dias = n => n + (n === 1 ? ' día' : ' días');
+const isWeekend = () => [0, 6].includes(new Date().getDay());
+const weekendX = () => isWeekend() ? Math.max(1, ECON.weekend || 1) : 1;
+// Día 6 alterna Caja Mecha / Caja Nebulosa cada semana. El banner del día 7 solo sale la primera vez (después, créditos).
+const DAILY_REWARDS = [{ coins: 500 }, { crate: 'suministro', n: 1 }, { coins: 800, xp: 300 }, { crate: 'fade', n: 1 }, { coins: 1500 }, { crate: 'mecha', alt: 'nebulosa', n: 1 }, { coins: 3000, crate: 'corona', n: 1, cosm: 'bn_fiel', dupCoins: 1000 }];
+const PASS_MAX = 30;
+const PASS_REWARDS = [
+  { coins: 300 }, { crate: 'suministro', n: 1 }, { coins: 400 }, { xp: 400 }, { crate: 'fade', n: 1 }, { coins: 600 }, { crate: 'suministro', n: 2 }, { coins: 700 }, { xp: 600 }, { cosm: 'bn_campana', coins: 1000, dupCoins: 2000 },
+  { coins: 800 }, { crate: 'filos', n: 1 }, { coins: 900 }, { xp: 800 }, { crate: 'guantera', n: 1 }, { coins: 1000 }, { crate: 'joyas', n: 1 }, { coins: 1100 }, { xp: 1000 }, { cosm: 'fr_campana', coins: 1500, dupCoins: 3000 },
+  { coins: 1200 }, { crate: 'mecha', n: 1 }, { coins: 1300 }, { crate: 'nebulosa', n: 1 }, { xp: 1500 }, { crate: 'quebrado', n: 1 }, { coins: 2000 }, { crate: 'corona', n: 1 }, { coins: 2500 }, { badge: 'campana_veterano', crate: 'corona', n: 2, coins: 5000 }
+];
+const MONTHS_ES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+const passSeason = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+function passState(pr = P) {
+  if (!pr.pass || pr.pass.s !== passSeason()) pr.pass = { s: passSeason(), pp: 0, cl: [] };
+  const per = Math.max(100, ECON.passPP || 800), lvl = Math.min(PASS_MAX, Math.floor(pr.pass.pp / per));
+  return { lvl, per, into: lvl >= PASS_MAX ? per : pr.pass.pp % per, cl: pr.pass.cl };
+}
+function passReady(pr = P) { const st = passState(pr); let n = 0; for (let i = 1; i <= st.lvl; i++) if (!st.cl.includes(i)) n++; return n; }
+function dailyState(pr = P) {
+  const d = pr.daily || {}, y = new Date(); y.setDate(y.getDate() - 1);
+  if (d.last === ymd()) return { done: true, idx: ((d.n || 1) - 1) % 7, streak: d.n || 1 };
+  const cont = d.last === ymd(y), streak = cont ? (d.n || 0) : 0;
+  return { done: false, idx: streak % 7, streak };
+}
+function addXP(x) { P.xp += x; while (P.xp >= xpNeeded(P.level)) { P.xp -= xpNeeded(P.level); P.level++; P.coins += ECON.level; } applyLevelRewards(); }
+function rewardParts(r) {
+  const o = [];
+  if (r.cosm && cosmById(r.cosm)) o.push({ ic: cosmById(r.cosm).kind === 'frame' ? '◎' : '▰', t: cosmById(r.cosm).name, big: 1 });
+  if (r.badge && badgeById(r.badge)) o.push({ ic: '★', t: 'Logro ' + badgeById(r.badge).name, big: 1 });
+  if (r.crate) { const c = crateById(r.crate); o.push({ ic: '▣', t: (r.n > 1 ? r.n + '× ' : '') + (c ? c.name : r.crate) + (r.alt && crateById(r.alt) ? ' o ' + crateById(r.alt).name : '') }); }
+  if (r.coins) o.push({ ic: '◆', t: fmt(r.coins) + ' créditos' });
+  if (r.xp) o.push({ ic: '✦', t: fmt(r.xp) + ' XP' });
+  return o;
+}
+function giveReward(r) {
+  r = { ...r };
+  if (r.cosm && (P.cosm || []).includes(r.cosm)) { r.coins = (r.coins || 0) + (r.dupCoins || 0); delete r.cosm; }
+  if (r.coins) P.coins += r.coins;
+  if (r.xp) addXP(r.xp);
+  if (r.crate && crateById(r.crate)) addCrate(P, r.crate, r.n || 1);
+  if (r.cosm && cosmById(r.cosm)) { P.cosm = P.cosm || []; P.cosm.push(r.cosm); }
+  if (r.badge) giveBadge(P, r.badge);
+  return rewardParts(r).map(x => x.t).join(' · ');
+}
+function claimDaily() {
+  const st = dailyState(); if (st.done) return;
+  const n = st.streak + 1, r = { ...DAILY_REWARDS[st.idx] };
+  if (r.alt) { if (Math.floor((n - 1) / 7) % 2) r.crate = r.alt; delete r.alt; }
+  P.daily = { last: ymd(), n, total: ((P.daily || {}).total || 0) + 1, best: Math.max(n, (P.daily || {}).best || 0) };
+  const txt = giveReward(r);
+  if (n >= 7) giveBadge(P, 'fiel_7'); if (n >= 30) giveBadge(P, 'fiel_30');
+  checkBadges(P); claimDaily.msg = 'Día ' + (st.idx + 1) + ': ' + txt;
+}
+function claimPass(l) {
+  const st = passState(); if (l > st.lvl || st.cl.includes(l)) return '';
+  P.pass.cl.push(l); return giveReward(PASS_REWARDS[l - 1]);
+}
+function claimPassAll() { const st = passState(); let n = 0; for (let i = 1; i <= st.lvl; i++) if (!P.pass.cl.includes(i)) { claimPass(i); n++; } checkBadges(P); claimPassAll.n = n; }
+function rewardTileArt(r) {
+  if (r.cosm && cosmById(r.cosm)) { const c = cosmById(r.cosm); return c.kind === 'frame' ? `<div class="pt-art fr">${framed(c, '<div class="frm-in">OP</div>', 40)}</div>` : `<div class="pt-art bn ${cosmCls(c)}" style="background:${bannerCSS(c)}"></div>`; }
+  if (r.badge && badgeById(r.badge)) return `<div class="pt-art md">${badgeMedal(badgeById(r.badge), 54)}</div>`;
+  if (r.crate) return `<div class="pt-ic">▣</div>`;
+  if (r.xp) return `<div class="pt-ic">✦</div>`;
+  return `<div class="pt-ic">◆</div>`;
+}
+function renderDaily() {
+  const st = dailyState(), box = $('daily-body'); if (!box) return;
+  const cur = st.done ? st.idx : st.idx, wk = Math.floor((st.done ? st.streak - 1 : st.streak) / 7) % 2;
+  box.innerHTML = `<div class="dl-head"><div><div class="label">RECOMPENSA DIARIA</div><h2>${st.done ? '¡Ya cobraste hoy!' : 'Tu premio de hoy está listo'}</h2>
+      <div class="meta">Entra cada día y la racha sube hasta el día 7. Si faltas un día, vuelve a empezar en el día 1.</div></div>
+      <div class="dl-streak"><b>${st.done ? st.streak : st.streak}</b><span>${st.streak === 1 ? 'día seguido' : 'días seguidos'}</span></div></div>
+    <div class="dl-grid">${DAILY_REWARDS.map((r0, i) => {
+      const r = { ...r0 }; if (r.alt) { if (wk) r.crate = r.alt; delete r.alt; }
+      if (r.cosm && (P.cosm || []).includes(r.cosm)) { r.coins = (r.coins || 0) + (r.dupCoins || 0); delete r.cosm; }
+      const got = i < cur || (st.done && i === cur), today = !st.done && i === cur;
+      return `<div class="dl-day ${got ? 'got' : ''} ${today ? 'today' : ''} ${i === 6 ? 'big' : ''}"><div class="dl-n">DÍA ${i + 1}</div>${rewardTileArt(r)}
+        <div class="dl-t">${rewardParts(r).map(x => esc(x.t)).join('<br>')}</div>${got ? '<div class="dl-ok">✔</div>' : ''}</div>`;
+    }).join('')}</div>
+    <div class="dl-foot">${st.done ? `<span class="meta">Vuelve mañana para el día ${(st.idx + 1) % 7 + 1}. Racha más larga: ${dias((P.daily || {}).best || st.streak)}.</span>` : '<button class="btn-red" data-daily-claim>RECLAMAR DÍA ' + (cur + 1) + '</button>'}</div>`;
+}
+function passHTML() {
+  const st = passState(), ready = passReady(), d = new Date(), end = new Date(d.getFullYear(), d.getMonth() + 1, 1), dl = Math.ceil((end - d) / 864e5);
+  const tile = (r, i) => {
+    const l = i + 1, got = st.cl.includes(l), ok = !got && l <= st.lvl, big = !!(r.cosm || r.badge);
+    return `<div class="pt ${got ? 'got' : ''} ${ok ? 'ready' : ''} ${l > st.lvl ? 'lock' : ''} ${big ? 'big' : ''}"><div class="pt-l">${l}</div>${rewardTileArt(r)}
+      <div class="pt-t">${rewardParts(r).map(x => esc(x.t)).join('<br>')}</div>${got ? '<div class="pt-s">✔ Cobrado</div>' : ok ? `<button class="btn-red" data-pass="${l}">RECLAMAR</button>` : '<div class="pt-s">🔒</div>'}</div>`;
+  };
+  return `<div class="pass-card"><div class="pass-top"><div><div class="label">PASE DE CAMPAÑA · GRATIS</div><h3>Temporada ${MONTHS_ES[d.getMonth()]}</h3>
+      <div class="meta">Cada partida suma puntos (los mismos que tu XP). ${fmt(st.per)} puntos = 1 nivel. Se reinicia en ${dl} ${dl === 1 ? 'día' : 'días'}.${isWeekend() && weekendX() > 1 ? ` <b class="wk-on">Fin de semana: ×${weekendX()} puntos</b>` : ''}</div></div>
+      <div class="pass-lvl"><b>${st.lvl}</b><span>/ ${PASS_MAX}</span></div></div>
+    <div class="pass-bar"><i style="width:${st.lvl >= PASS_MAX ? 100 : st.into / st.per * 100}%"></i><span>${st.lvl >= PASS_MAX ? 'Pase completado' : fmt(st.into) + ' / ' + fmt(st.per) + ' para el nivel ' + (st.lvl + 1)}</span></div>
+    ${ready ? `<button class="btn-red pass-all" data-pass="all">RECLAMAR TODO (${ready})</button>` : ''}
+    <div class="pass-track">${PASS_REWARDS.map(tile).join('')}</div></div>`;
+}
+function renderHook() {
+  if (!$('hookbox')) return;
+  const d = dailyState(), st = passState(), ready = passReady();
+  $('hk-daily').textContent = d.done ? 'Cobrada · vuelve mañana' : 'Día ' + (d.idx + 1) + ' listo para cobrar';
+  $('hk-dbtn').classList.toggle('pulse', !d.done); $('hk-dbtn').textContent = d.done ? 'VER' : 'COBRAR';
+  $('hk-plvl').textContent = st.lvl + ' / ' + PASS_MAX;
+  $('hk-pbar').style.width = (st.lvl >= PASS_MAX ? 100 : st.into / st.per * 100) + '%';
+  $('hk-pnote').textContent = ready ? ready + (ready === 1 ? ' nivel listo para reclamar' : ' niveles listos para reclamar') : st.lvl >= PASS_MAX ? 'Pase completado' : 'Próximo: ' + rewardParts(PASS_REWARDS[st.lvl]).map(x => x.t).join(' · ');
+  $('hk-week').classList.toggle('hidden', !(isWeekend() && weekendX() > 1)); $('hk-week').textContent = 'FIN DE SEMANA · ×' + weekendX() + ' XP Y PASE';
+  if ($('daily-ov') && !$('daily-ov').classList.contains('hidden')) renderDaily();
+  maybeDaily();
+}
+function maybeDaily() {
+  if (maybeDaily.k === ymd() || dailyState().done) return;
+  if (!$('auth') || !$('auth').classList.contains('hidden') || $('lobby').classList.contains('hidden') || typeof game !== 'undefined' && game.active) return;
+  maybeDaily.k = ymd(); setTimeout(() => { if (!dailyState().done) { renderDaily(); $('daily-ov').classList.remove('hidden'); } }, 700);
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-open-daily]')) { renderDaily(); $('daily-ov').classList.remove('hidden'); return; }
+  if (e.target.closest('#daily-x') || e.target.id === 'daily-ov') { $('daily-ov').classList.add('hidden'); return; }
+  if (e.target.closest('[data-daily-claim]')) { claimDaily.msg = ''; commit(() => claimDaily()).then(() => { renderDaily(); if (claimDaily.msg) { sfx.click(); toast('Recompensa diaria · ' + claimDaily.msg); } }); return; }
+  const pb = e.target.closest('[data-pass]'); if (!pb) return;
+  const v = pb.dataset.pass;
+  if (v === 'all') { claimPassAll.n = 0; commit(() => claimPassAll()).then(() => { if (claimPassAll.n) { sfx.click(); toast('Pase de Campaña: ' + claimPassAll.n + (claimPassAll.n === 1 ? ' nivel cobrado' : ' niveles cobrados')); } }); }
+  else { let t = ''; commit(() => { t = claimPass(+v); checkBadges(P); }).then(() => { if (t) { sfx.click(); toast('Pase nivel ' + v + ': ' + t); } }); }
+});
 function renderChallenges() {
   ensureChal();
   const live = activeChallenges(); let ready = 0;
@@ -7600,11 +8156,14 @@ function renderChallenges() {
     + grp('Eventos especiales', 'Publicados por el dueño del servidor', live.filter(c => c.per === 'event'))
     + grp('Logros permanentes', 'Una sola vez por cuenta', live.filter(c => c.per === 'perm'));
   $('ch-list').innerHTML = html || '<div class="meta" style="color:#777;margin-top:14px">No hay retos activos ahora mismo.</div>';
+  $('pass-box').innerHTML = passHTML(); ready += passReady();
+  { const tr = $('pass-box').querySelector('.pass-track'), f = tr && (tr.querySelector('.pt.ready') || tr.querySelector('.pt.lock')); if (tr && f) tr.scrollLeft = Math.max(0, f.offsetLeft - tr.offsetLeft - 12); }
   const all = allBadges();
   $('ch-sum').innerHTML = [['Listos para reclamar', ready], ['Retos completados', P.stats.chal || 0], ['Insignias', P.badges.filter(id => badgeById(id)).length + ' / ' + all.length], ['Nuevo día en', hLeft]]
     .map(([k, v]) => `<div><span class="label">${k}</span><b>${v}</b></div>`).join('');
   $('ch-badges').innerHTML = badgeGrid();
   $('chal-dot').textContent = ready; $('chal-dot').classList.toggle('hidden', !ready);
+  renderHook();
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-chal]'); if (!b) return;
@@ -7748,6 +8307,7 @@ function chatStart() {
 }
 function chatStop() { if (chat.unsub) { chat.unsub(); chat.unsub = null; } if (chat.presT) { clearInterval(chat.presT); chat.presT = null; } }
 $('fb-chat').onclick = () => { chat.open = !chat.open; $('chat-box').classList.toggle('hidden', !chat.open); if (chat.open) { chat.unread = 0; setTimeout(() => $('gc-in').focus(), 30); } chatRender(); };
+document.addEventListener('click', e => { if (e.target.closest('[data-goch]')) { const b = document.querySelector('#nav [data-tab="challenges"]'); if (b) b.click(); } });
 $('fb-online').onclick = () => { const d = document.querySelector('#nav [data-tab="profile"]'); if (d) d.click(); };
 $('gc-close').onclick = () => { chat.open = false; $('chat-box').classList.add('hidden'); };
 $('gc-form').onsubmit = e => { e.preventDefault(); const v = $('gc-in').value; $('gc-in').value = ''; chatSend(v); };
@@ -8222,6 +8782,7 @@ function applyWorld(d) {
   DB.customBadges = DB.customBadges || []; DB.customChallenges = DB.customChallenges || []; DB.customCrates = DB.customCrates || []; DB.customCosm = DB.customCosm || []; DB.econ = DB.econ || { burned: 0, src: {} };
   Object.keys(DB.accounts).forEach(k => DB.accounts[k].role = DB.accounts[k].bot ? 'BOT' : k === DB.owner ? 'DUEÑO' : (DB.roles[k] || 'JUGADOR'));
   DB.customSkins.forEach(cs => { if (!SKINS.find(x => x.id === cs.id)) SKINS.push(cs); });
+SKINS.forEach(sk => { if ((sk.w === 'knife' || sk.w === 'gloves') && sk.rarity !== 'ESPECIAL') sk.rarity = 'ESPECIAL'; }); // guantes y cuchillos: siempre ★
   registerCustomWeapons();
 }
 function sharedOut() {
