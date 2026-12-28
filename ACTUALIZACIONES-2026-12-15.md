@@ -64,3 +64,13 @@ Respaldo previo: `index.respaldo-2026-12-15-pre-rarezas.html`.
   - Caja Guantera y Caja Filos: guantes/cuchillos ★ más 6 armas de Rara a Mítica cada una.
 - Probabilidades por rareza (iguales en todas las cajas): Rara 55,3 % · Épica 26,5 % · Legendaria 11,1 % · Mítica 4,4 % · ★ Especial 2,7 %.
 - Después, a pedido del usuario («hazlas con todas»): «Cuchillo Misterioso» = cuchillo ★ o arma sorpresa de Rara a Mítica; Caja Mystic (premio) = Legendarias 61 %, Míticas 24 %, ★ 15 %.
+
+# Mapas con lomas (2026-12-15, 5ª tanda)
+
+Respaldo previo: `index.respaldo-2026-12-15-pre-lomas.html`. Capturas: `capturas/mapas/dunas-rojas-*.jpg`, `monte-nevado-*.jpg`.
+
+- **Dunas Rojas** (desierto al atardecer): una duna larga en el centro y otras alrededor, de hasta ~5,5 m. Rocas y arbustos secos.
+- **Monte Nevado** (nieve): un cerro central de ~6 m y colinas a los lados. Pinos con colisión en el tronco y rocas.
+- Relieve real: `MAPS[k].hills` + `terrainH(x, z)`. El jugador y los bots suben y bajan las lomas (`groundAt`). Las cajas se apoyan sobre el terreno. Una malla invisible del relieve bloquea balas y visión, así que las lomas sirven de cobertura.
+- Las zonas A/B, las salidas y los bordes quedan planos. Funcionan los 4 modos (incluido Bomba). Suelo natural sin losas (`texNatural`).
+- Los mapas viejos no cambian (`TERRAIN = null`).
