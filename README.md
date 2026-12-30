@@ -15,7 +15,7 @@ Shooter táctico competitivo en primera persona. Corre en el navegador (un solo 
 - **7 mapas:** Refinería 9, Glaciar, Carmesí, Puerto Ceniza, Ruinas Solares, Estación Cero y Almacén 7.
 - **Bots con IA** en tres dificultades.
 - **Anuncios de multi-baja** en el centro de la pantalla: Doble, Triple, Cuádruple baja e Imparable, con XP extra.
-- **Coop contra IA (BETA, en pruebas):** partidas entre amigos con un anfitrión P2P. Todavía no está activado en esta versión.
+- **Multijugador en línea:** salas de hasta 10 personas con código o enlace, en tres modos. Ver [MULTIJUGADOR-2026-12-28.md](MULTIJUGADOR-2026-12-28.md).
 
 | HUD en modo Bomba | Doble baja |
 |---|---|
@@ -115,7 +115,7 @@ En móvil el HUD se reorganiza (radar arriba a la izquierda, munición arriba a 
 
 ## Publicar la versión web
 1. Subir `index.html` a la raíz del repositorio y activar **GitHub Pages** (rama `main`, carpeta raíz).
-2. En Firebase (proyecto `tactical-strike-3d`): activar **Authentication** (correo y anónimo), crear **Firestore** y publicar las reglas de `firestore.rules`. El chat y la lista de jugadores en línea las necesitan.
+2. En Firebase (proyecto `tactical-strike-3d`): activar **Authentication** (correo y anónimo), crear **Firestore** y publicar las reglas de `firestore.rules`. El chat, la lista de jugadores en línea y las salas multijugador las necesitan.
 3. Añadir el dominio de GitHub Pages en *Authentication › Settings › Authorized domains*.
 
 Las claves públicas de Firebase van en el código; la seguridad la dan las reglas de Firestore. En el repositorio no hay contraseñas.
@@ -125,7 +125,7 @@ Las claves públicas de Firebase van en el código; la seguridad la dan las regl
 ## Lo que falta para Steam
 - **Licencias y marca:** registrar el nombre y el logo **TACTICAL STRIKES NB** y revisar los créditos CC0. No usar logos, nombres ni arte de ligas, marcas o juegos de terceros sin un permiso escrito.
 - **Empaquetado de escritorio:** envolver el juego con Electron o Tauri, integrar Steamworks (logros, amigos, nube) y preparar los instaladores para Windows, Linux y Steam Deck.
-- **Servidor de partidas:** un servidor dedicado con autoridad sobre los disparos (antitrampas), emparejamiento por MMR y regiones. Hoy las partidas son locales contra bots y el coop es P2P.
+- **Servidor de partidas:** un servidor dedicado con autoridad sobre los disparos (antitrampas), emparejamiento por MMR y regiones. Hoy las partidas en línea las dirige el navegador del anfitrión.
 - **Economía protegida:** mover las compras, cajas y premios a funciones de servidor (Cloud Functions) para que no se puedan manipular.
 - **Mando** (Gamepad API) y pruebas de los controles táctiles en móviles reales de gama baja.
 - **Contenido y pulido:** sonido y música propios, animaciones de personaje, más mapas, ajustes de accesibilidad y rendimiento en equipos modestos.
